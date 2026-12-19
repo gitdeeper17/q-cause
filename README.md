@@ -200,11 +200,7 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 | **Strong negative (AND)** | **1** | **50%** |
 | **Positive** | **0** | **0%** |
 
-<<<<<<< Updated upstream
-**Pass rate: 0/2 (0%) — Strong negative in both arms.**
-=======
 **Pass rate: 0 / 2 (0%). Strong negative in both arms.**
->>>>>>> Stashed changes
 
 ## Figures
 
