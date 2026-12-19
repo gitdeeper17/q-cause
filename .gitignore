@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp
+.tmp/
+.tmp_docs/
+*.tmp
+
+# Backups
+*.bak
+*.backup
+*.orig
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Archives
+*.zip
+
+# Test temp directories
+_test_temp/
+
+# Python package build artifacts
+*.egg-info/
+__pycache__/
+
+# Q-CAUSE specific
+.scratch/
+upload_qcause.py
+upload_qcause.py
+upload_qcause.py
+.scratch/

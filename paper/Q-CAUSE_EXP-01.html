@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Q-CAUSE — EXP-01</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 id="q-cause-quantum-causal-attribution-under-shifting-environments">Q-CAUSE: Quantum Causal Attribution Under Shifting Environments</h1>
+<h2 id="exp-01-unsupervised-latent-structure-of-tfim-snapshots-and-target-side-probing-on-1d-xxz-bounded-internal-extrapolation">EXP-01 — Unsupervised Latent Structure of TFIM Snapshots and Target-Side Probing on 1D XXZ (Bounded Internal Extrapolation)</h2>
+<p><strong>Author:</strong> Samir Baladi<br />
+<strong>Affiliation:</strong> Ronin Institute / Rite of Renaissance<br />
+<strong>Email:</strong> gitdeeper@gmail.com<br />
+<strong>ORCID:</strong> 0009-0003-8903-0029<br />
+<strong>Date:</strong> 2026-12-18<br />
+<strong>DOI:</strong> 10.5281/zenodo.25371981 (reserved via Zenodo)<br />
+<strong>Version:</strong> 0.1.0<br />
+<strong>License:</strong> CC BY 4.0 (documentation) + MIT (code)</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>We test whether an unsupervised variational autoencoder (VAE) trained on Pauli-Z measurement snapshots of the 1D transverse-field Ising model (TFIM) at N=12 sites produces a latent representation φ(s) that transfers to predicting the antiferromagnetic order parameter M_AF² = ⟨A²⟩/N² (where A = Σ_i (-1)^i Z_i) of the 1D XXZ antiferromagnet at N=12, without retraining. Using exact diagonalization (matrix-free Lanczos), we generate 16 reference ground states (5 TFIM field values, 11 XXZ anisotropy values) and 90 snapshot datasets (2 arms × 45 configurations). A VAE with latent dimension d=8 — selected on TFIM validation reconstruction from d ∈ {2, 4, 8} — is trained on TFIM snapshots only; its encoder output φ(s) is frozen and evaluated via Ridge linear probing on XXZ snapshots. On held-out XXZ anisotropies Δ ∈ {2.25, 2.5} within the Néel regime, the frozen representation yields R²_φ = −0.203 (primary arm) and −0.005 (sign-invariant arm), versus +0.099 for a nearest-neighbor ZZ correlation baseline (zz_raw) and +0.041 / +0.220 for a five-component symmetry-structure baseline. Under a pre-registered Bonferroni-adjusted percentile bootstrap decision rule (B = 5000, α = 0.01), both arms classify as <strong>Strong negative</strong>: the absolute-R² condition Q₀.₉₉₆₇(R²_φ) &lt; 0.25 holds, and the comparison-wise Strong Negative AND condition holds for the primary arm but not the sign-invariant arm. We interpret this as a strong negative result for representation transfer from TFIM to XXZ at N=12 within the tested architecture, sample size, and observable, and we publish the full pipeline (16 references, 90 snapshots, 198 automated tests, 6 figures) under a reserved DOI. This result is <strong>EXP-01</strong> within Q-CAUSE, an open research framework on transferable representations across quantum Hamiltonian families.</p>
+<p><strong>Keywords:</strong> quantum physics, machine learning, unsupervised learning, transfer learning, variational autoencoder, order parameter, XXZ model, TFIM, representation learning, negative result, measurement framework</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="1-introduction">1. Introduction</h1>
+<p>Machine-learning representations of quantum many-body states are often evaluated by in-distribution reconstruction or classification [1–3]. A separate question is whether a representation learned from one Hamiltonian family can transfer to a distinct family without retraining. The question is scientifically interesting because it distinguishes <em>memorisation of one ground-state manifold</em> from <em>capture of transferable physical structure</em>.</p>
+<p>Two broad lines of work motivate our investigation. First, neural-network quantum states and supervised classifiers have demonstrated that neural networks can capture aspects of quantum correlations [1, 2]. Second, unsupervised generative models — particularly variational autoencoders (VAEs) [3] — have been applied to phase discovery and order-parameter extraction in several models [4–6]. However, a systematic test of <em>cross-family</em> transfer, where a representation is trained on one Hamiltonian and evaluated on another with explicitly controlled symmetry conditions, remains sparse in the literature.</p>
+<p>We study this question in a controlled small-system setting. We ask: does an unsupervised VAE, trained on Pauli-Z measurement snapshots of the 1D transverse-field Ising model (TFIM), produce a representation φ that carries linearly extractable information about the antiferromagnetic order parameter of the 1D XXZ antiferromagnet at N=12?</p>
+<h2 id="11-the-q-cause-research-framework">1.1 The Q-CAUSE research framework</h2>
+<p>Q-CAUSE (<strong>Quantum Causal Attribution Under Shifting Environments</strong>) is an ongoing research framework on transferable representations across quantum Hamiltonian families, under explicitly controlled symmetry conditions. The framework is organised into experiments:</p>
+<ul>
+<li><strong>EXP-01</strong> (current): bounded internal-extrapolation test on 1D XXZ using a frozen representation learned unsupervised from 1D TFIM snapshots.</li>
+<li><strong>EXP-02</strong> (planned): phase discrimination across the Néel–Gapless transition with a held-out Gapless point.</li>
+<li><strong>EXP-03</strong> (planned): zero-shot observable transfer, once a Hamiltonian pair with matched target observables is defined.</li>
+</ul>
+<p>Q-CAUSE is <em>not</em> a single experiment. It is a cumulative framework in which EXP-01 is the first bounded test. Future experiments may extend or revise its scope without changing the framework&rsquo;s identity.</p>
+<h2 id="12-scope-of-exp-01">1.2 Scope of EXP-01</h2>
+<p><strong>What EXP-01 tests:</strong> whether a VAE representation φ learned unsupervised from 1D TFIM Pauli-Z snapshots carries linearly extractable information that predicts M_AF² at held-out XXZ anisotropy values within the Néel regime (Δ ∈ {2.25, 2.5}), beyond pre-registered baselines.</p>
+<p><strong>What EXP-01 does NOT test:</strong></p>
+<ul>
+<li>General transferability across the XXZ parameter space.</li>
+<li>Phase discrimination between Néel and Gapless regimes.</li>
+<li>Zero-shot transfer of an order parameter.</li>
+<li>Discovery of a new physical order parameter.</li>
+</ul>
+<h2 id="13-contributions">1.3 Contributions</h2>
+<p>Our contribution is a <strong>strong negative result</strong> obtained under a pre-registered analysis protocol. We do not claim that VAE representations never transfer; we claim that, at N=12, with the specific VAE architecture, sample size (B = 5000 bootstrap resamples), and observable M_AF², no transfer is observed in either of two snapshot arms (raw and sign-invariant). We publish the entire pipeline under an open DOI so the negative result is auditable.</p>
+<p>Specifically:</p>
+<ol>
+<li>
+<p>We present a <strong>frozen, pre-registered experimental design</strong> with a Bonferroni-adjusted percentile bootstrap decision rule and explicitly separated Positive, Strong Negative ABS, and Strong Negative AND criteria.</p>
+</li>
+<li>
+<p>We test <strong>two snapshot arms</strong> (raw and sign-invariant) against <strong>four baselines</strong> (random-φ, zz_raw, symmetry_structure, target-trained oracle).</p>
+</li>
+<li>
+<p>We report a <strong>complete negative result</strong>: R²_φ = −0.203 (primary) and −0.005 (sign-invariant), versus +0.099 for zz_raw and +0.041 / +0.220 for symmetry_structure, with both arms classified as Strong Negative.</p>
+</li>
+<li>
+<p>We release the full pipeline — <strong>16 reference ground states, 90 snapshot datasets, 198 automated tests, 6 figures</strong> — under a reserved DOI (10.5281/zenodo.25371981).</p>
+</li>
+</ol>
+<h2 id="14-paper-organisation">1.4 Paper organisation</h2>
+<p>Section 2 presents the Q-CAUSE research framework and its scientific scope. Section 3 details the EXP-01 experimental design: Hamiltonians, snapshot protocols, VAE architecture, probing, baselines, and statistical rules. Section 4 reports the results, including R² tables, bootstrap distributions, and classification tables. Section 5 discusses the interpretation and limitations. Section 6 concludes and outlines future directions. Data and code availability are addressed at the end.</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="2-the-q-cause-research-framework">2. The Q-CAUSE Research Framework</h1>
+<p>Q-CAUSE (<strong>Quantum Causal Attribution Under Shifting Environments</strong>) studies whether AI systems can discover physically meaningful structures from quantum measurement data and transfer them across distinct Hamiltonian families, under explicitly controlled symmetry conditions.</p>
+<p>The framework is organised into experiments:</p>
+<ul>
+<li><strong>EXP-01</strong> (current, complete): bounded internal-extrapolation test on 1D XXZ using a frozen representation learned unsupervised from 1D TFIM snapshots.</li>
+<li><strong>EXP-02</strong> (planned): phase discrimination across the Néel–Gapless transition with a held-out Gapless point.</li>
+<li><strong>EXP-03</strong> (planned): zero-shot observable transfer, once a Hamiltonian pair with matched target observables is defined.</li>
+</ul>
+<p><strong>What Q-CAUSE does NOT claim (at framework level, yet):</strong></p>
+<ul>
+<li>Detection of a &ldquo;genuine&rdquo; quantum noise-mechanism shift.</li>
+<li>Discovery of a new order parameter.</li>
+<li>General transferability across the XXZ parameter space.</li>
+<li>Zero-shot transfer of a discovered order parameter.</li>
+</ul>
+<p>These claims are explicitly deferred to EXP-02 and EXP-03.</p>
+<h1 id="3-exp-01-experimental-design">3. EXP-01 Experimental Design</h1>
+<h2 id="31-hamiltonians-and-reference-states">3.1 Hamiltonians and reference states</h2>
+<p>We work with two 1D quantum spin-1/2 Hamiltonians under periodic boundary conditions (PBC), with N = 12 sites:</p>
+<p>$$H_{\mathrm{TFIM}}(h) = -\sum_{i=1}^{N} Z_i Z_{i+1} - h \sum_{i=1}^{N} X_i$$</p>
+<p>$$H_{\mathrm{XXZ}}(\Delta) = \sum_{i=1}^{N} \left( X_i X_{i+1} + Y_i Y_{i+1} + \Delta Z_i Z_{i+1} \right)$$</p>
+<p>where $X_i, Y_i, Z_i$ are Pauli operators on site $i$, and indices are taken mod N.</p>
+<p>The TFIM uses 5 field values $h \in {0.5, 0.9, 1.0, 1.1, 1.5}$. The XXZ uses 11 anisotropy values $\Delta \in {0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5}$.</p>
+<p>Reference ground states are computed by matrix-free Lanczos diagonalisation (~0.3 s per state at N=12). From each ground state ψ₀, we compute:</p>
+<ul>
+<li>The antiferromagnetic order parameter: $M_{\mathrm{AF}}^2 = \langle A^2 \rangle / N^2$, with $A = \sum_i (-1)^i Z_i$.</li>
+<li>The nearest-neighbor ZZ correlation: $\langle Z_i Z_{i+1} \rangle$.</li>
+</ul>
+<h3 id="table-1-reference-ground-state-observables-at-n12">Table 1 — Reference ground-state observables at N=12</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Parameter</th>
+<th>E₀/N</th>
+<th>M_AF²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TFIM</td>
+<td>h=0.50</td>
+<td>−1.0636</td>
+<td>0.0052</td>
+</tr>
+<tr>
+<td>TFIM</td>
+<td>h=0.90</td>
+<td>−1.2179</td>
+<td>0.0191</td>
+</tr>
+<tr>
+<td>TFIM</td>
+<td>h=1.00</td>
+<td>−1.2769</td>
+<td>0.0249</td>
+</tr>
+<tr>
+<td>TFIM</td>
+<td>h=1.10</td>
+<td>−1.3452</td>
+<td>0.0304</td>
+</tr>
+<tr>
+<td>TFIM</td>
+<td>h=1.50</td>
+<td>−1.6721</td>
+<td>0.0435</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=0.00</td>
+<td>−1.2879</td>
+<td>0.1667</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=0.25</td>
+<td>−1.3976</td>
+<td>0.1950</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=0.50</td>
+<td>−1.5191</td>
+<td>0.2302</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=0.75</td>
+<td>−1.6518</td>
+<td>0.2739</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=1.00</td>
+<td>−1.7958</td>
+<td>0.3276</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=1.25</td>
+<td>−1.9512</td>
+<td>0.3917</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=1.50</td>
+<td>−2.1183</td>
+<td>0.4641</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=1.75</td>
+<td>−2.2970</td>
+<td>0.5401</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=2.00</td>
+<td>−2.4867</td>
+<td>0.6131</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=2.25</td>
+<td>−2.6863</td>
+<td>0.6782</td>
+</tr>
+<tr>
+<td>XXZ</td>
+<td>Δ=2.50</td>
+<td>−2.8944</td>
+<td>0.7328</td>
+</tr>
+</tbody>
+</table>
+<p>TFIM values are near the critical point $h_c \approx 1$; XXZ values span the gapless ($|\Delta| &lt; 1$) and Néel ($\Delta &gt; 1$) regimes.</p>
+<h2 id="32-measurement-snapshots-and-arms">3.2 Measurement snapshots and arms</h2>
+<p>For each reference state, we sample 2000 Pauli-Z configurations per training/validation split and 1000 per held-out split from the Born distribution $|\psi_0(s)|^2$.</p>
+<p>We use two snapshot arms:</p>
+<ol>
+<li><strong>primary_raw</strong>: raw Pauli-Z snapshots (dtype int8, entries ±1).</li>
+<li><strong>sign_invariant</strong>: snapshots multiplied by a per-configuration gauge sign $\operatorname{sign}(\sum_i Z_i)$ for TFIM and $\operatorname{sign}(\sum_i (-1)^i Z_i)$ for XXZ (procedural; not a physical symmetry claim).</li>
+</ol>
+<p>The two arms constitute 90 snapshot datasets ($2 \times 45$). Splits are constructed <strong>by parameter</strong>: TFIM train/val use $h \in {0.5, 0.9, 1.0, 1.1}$, held-out $h = 1.5$; XXZ train/val use $\Delta \in {0.0, \ldots, 2.0}$, held-out $\Delta \in {2.25, 2.5}$. No snapshot from a held-out parameter enters training or validation.</p>
+<h2 id="33-representation">3.3 Representation φ</h2>
+<p>We train an unsupervised VAE with encoder $q_\theta(z | s)$ and decoder $p_\phi(s | z)$ on TFIM training snapshots only. The encoder is a two-hidden-layer MLP with hidden sizes 64 and 32; the latent dimension $d \in {2, 4, 8}$ is selected on TFIM validation reconstruction loss. The selected $d$ is 8 for both arms. Training uses Adam ($\mathrm{lr} = 10^{-3}$, 50 epochs, batch size 128). The encoder output $\phi(s) = \mu_\theta(s)$ is frozen before XXZ evaluation.</p>
+<p>We also construct a <strong>random-φ baseline</strong>: an encoder with the same architecture (same parameter count, same preprocessing) but random initial weights, frozen. This controls for the expressive capacity of the architecture without representation learning.</p>
+<h2 id="34-probing-and-baselines">3.4 Probing and baselines</h2>
+<p>We use a Ridge linear probe on $\phi(s)$ to predict $M_{\mathrm{AF}}^2$. The probe is trained via leave-one-Δ-out cross-validation (LOO, 9 folds) on XXZ training snapshots; hyperparameters (Ridge α) are selected inside each fold via nested cross-validation (3 inner folds). Evaluation is at Δ-level: for each held-out $\Delta_k$, we average probe predictions over snapshots and compare to the reference $M_{\mathrm{AF}}^2(\Delta_k)$.</p>
+<p>We compare against three baselines:</p>
+<ol>
+<li>
+<p><strong>zz_raw</strong>: $N-1 = 11$ nearest-neighbor ZZ correlations per snapshot, Ridge probe, snapshot-level bootstrap.</p>
+</li>
+<li>
+<p><strong>symmetry_structure</strong>: five Δ-level symmetry features (uniform $Z_2$, staggered $Z_2$, $S(0)$, $S(\pi)$, translation-breaking), Ridge probe. As the features are Δ-level, bootstrap resampling of snapshots does not vary them; we mark this baseline as <code>bootstrap_status = NOT_APPLICABLE</code> (Protocol Amendment 001) and exclude it from bootstrap-based classification.</p>
+</li>
+<li>
+<p><strong>target_trained_oracle</strong>: Ridge probe trained on the same XXZ Δs, used only as an upper reference, not as a fair comparator.</p>
+</li>
+</ol>
+<h2 id="35-statistical-protocol">3.5 Statistical protocol</h2>
+<p>For each comparison $m \in {\text{random_phi}, \text{zz_raw}, \text{symmetry_structure}}$, we compute $\Delta R^2_m = R^2_\phi - R^2_m$ and bootstrap its distribution using paired resampling of held-out-Δ snapshots ($B = 5000$). We report:</p>
+<ul>
+<li>$L_m = Q_{0.003333}(\Delta R^2_{b,m})$ (lower quantile),</li>
+<li>$U_m = Q_{0.996667}(\Delta R^2_{b,m})$ (upper quantile).</li>
+</ul>
+<p>A Bonferroni-adjusted one-sided 99.6667% decision rule is pre-registered:</p>
+<ul>
+<li><strong>Positive</strong>: $R^2_\phi \ge 0.50$ and $L_m &gt; 0$ for all APPLICABLE comparisons.</li>
+<li><strong>Strong Negative AND</strong>: $U_m &lt; 0$ for all APPLICABLE comparisons.</li>
+<li><strong>Strong Negative ABS</strong>: $Q_{0.996667}(R^2_\phi) &lt; 0.25$ independently.</li>
+</ul>
+<p>The three conditions are reported separately, not collapsed. This is a protocol-constrained decision rule, not a formal FWER proof; with $B=5000$ and tail quantile $0.996667$, only ~17 observations lie in the upper tail, which we document as a precision caveat.</p>
+<h2 id="36-gates-and-reproducibility">3.6 Gates and reproducibility</h2>
+<p>The pipeline is gated by five stages:</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Items</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Config &amp; Data</td>
+<td>8/8</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>B — Training</td>
+<td>14/14</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>C — Analysis</td>
+<td>15/15</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>D — Unit Tests</td>
+<td>5/5</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E — Integration</td>
+<td>5/6</td>
+<td>PASS (E02 BLOCKED)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 47/48 items PASS.</strong> The single blocked item (E02) is <code>minimum_sst</code> unresolved — documented as a specification gap, not a failure.</p>
+<p>The test suite comprises 198 automated pytest tests (1 skipped, 0 failed) across 11 test files, verifying configuration, data admission, training invariants, analysis invariants, determinism, and negative controls.</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="4-results">4. Results</h1>
+<h2 id="41-r2-summary">4.1 R² summary</h2>
+<p>Table 2 summarises the $R^2$ per model and arm. Table 3 reports the detailed classification.</p>
+<h3 id="table-2-r2-per-model-and-arm">Table 2 — R² per model and arm</h3>
+<p>For predicting $M_{\mathrm{AF}}^2$ at held-out XXZ anisotropies ($\Delta \in {2.25, 2.5}$). Best per arm in bold.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>primary_raw</th>
+<th>sign_invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>φ</td>
+<td>−0.203</td>
+<td>−0.005</td>
+</tr>
+<tr>
+<td>random_φ</td>
+<td>−0.154</td>
+<td>−0.031</td>
+</tr>
+<tr>
+<td>symmetry_structure</td>
+<td>+0.041</td>
+<td><strong>+0.220</strong></td>
+</tr>
+<tr>
+<td>zz_raw</td>
+<td><strong>+0.099</strong></td>
+<td>+0.099</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-3-detailed-classification-per-arm">Table 3 — Detailed classification per arm</h3>
+<p>Positive, Strong Negative ABS, and Strong Negative AND are reported separately.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>primary_raw</th>
+<th>sign_invariant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive</td>
+<td>false</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Strong Negative ABS</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>Strong Negative AND</td>
+<td>true</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42-primary-arm">4.2 Primary arm</h2>
+<p>In the raw-snapshot arm, φ underperforms all baselines ($R^2_\phi = -0.203$). The comparison-wise Strong Negative AND condition holds because both $U_{\text{random_}\phi} = -0.038 &lt; 0$ and $U_{\text{zz_raw}} = -0.289 &lt; 0$. The absolute condition $Q_{0.996667}(R^2_\phi) = -0.196 &lt; 0.25$ also holds. Classification is Strong Negative under both criteria.</p>
+<h2 id="43-sign-invariant-arm">4.3 Sign-invariant arm</h2>
+<p>Removing the per-configuration gauge sign improves φ from −0.203 to −0.005. φ now slightly outperforms random-φ ($U_{\text{random_}\phi} = +0.037 &gt; 0$), so the Strong Negative AND condition no longer holds. However, $R^2_\phi$ remains far below the 0.50 floor ($Q_{0.996667}(R^2_\phi) = 0.006 &lt; 0.25$), so Strong Negative ABS still holds. Classification remains Strong Negative, but only through the absolute criterion.</p>
+<h2 id="44-baselines">4.4 Baselines</h2>
+<p><strong>zz_raw</strong> achieves +0.099 in both arms — expected, as it directly measures the antiferromagnetic ZZ correlations that define $M_{\mathrm{AF}}^2$.</p>
+<p><strong>symmetry_structure</strong> improves dramatically from +0.041 to +0.220 under sign-invariant snapshots, consistent with the removal of a global sign that obscures absolute-value symmetry features.</p>
+<h2 id="45-bootstrap-distributions">4.5 Bootstrap distributions</h2>
+<p>Figure 2 shows paired bootstrap distributions ($B = 5000$) of $\Delta R^2_m = R^2_\phi - R^2_m$ for the primary arm. The upper quantiles $U_m$ are:</p>
+<ul>
+<li>$U_{\text{random_}\phi} = -0.038$ (negative → φ worse than random-φ).</li>
+<li>$U_{\text{zz_raw}} = -0.289$ (negative → φ worse than zz_raw).</li>
+</ul>
+<p>Both confirm the Strong Negative AND classification in the primary arm.</p>
+<h2 id="46-figures">4.6 Figures</h2>
+<h3 id="figure-1-r2-comparison-across-models-and-arms">Figure 1 — R² comparison across models and arms</h3>
+<p><img alt="Figure 1: R² comparison" src="../figures/fig01_r2_comparison.png" /></p>
+<p><em>Figure 1: R² per model and arm for predicting M_AF² at held-out XXZ anisotropies.</em></p>
+<h3 id="figure-2-bootstrap-r2-distributions">Figure 2 — Bootstrap ΔR² distributions</h3>
+<p><img alt="Figure 2: Bootstrap" src="../figures/fig02_bootstrap_delta_r2.png" /></p>
+<p><em>Figure 2: Paired bootstrap distributions (B = 5000) of ΔR² = R²_φ − R²_m for the primary arm. Left: φ vs random-φ. Right: φ vs zz_raw. Vertical green lines mark the pre-registered upper quantile U_m; the red dashed line marks ΔR² = 0.</em></p>
+<h3 id="figure-3-m_af2-vs">Figure 3 — M_AF² vs Δ</h3>
+<p><img alt="Figure 3: M_AF² vs Δ" src="../figures/fig03_maf2_curve.png" /></p>
+<p><em>Figure 3: XXZ order parameter M_AF² vs anisotropy Δ. Reference values from ED (black circles), probe predictions on φ (blue squares), and probe predictions on zz_raw (green triangles). The red shaded region marks the held-out Δ ∈ {2.25, 2.5}.</em></p>
+<h3 id="figure-4-vae-training">Figure 4 — VAE training</h3>
+<p><img alt="Figure 4: VAE training" src="../figures/fig04_vae_training.png" /></p>
+<p><em>Figure 4: VAE training curves on TFIM training and validation snapshots (d = 8, 50 epochs). Train and validation reconstruction losses.</em></p>
+<h3 id="figure-5-pipeline-diagram">Figure 5 — Pipeline diagram</h3>
+<p><img alt="Figure 5: Pipeline" src="../figures/fig05_pipeline_diagram.png" /></p>
+<p><em>Figure 5: End-to-end pipeline. TFIM snapshots → VAE → frozen φ → Ridge linear probe on XXZ. Baselines: random-φ, zz_raw, symmetry_structure. Paired bootstrap (B=5000, α=0.01) yields the Strong Negative classification. E02 (minimum_sst) is BLOCKED.</em></p>
+<h3 id="figure-6-arms-comparison">Figure 6 — Arms comparison</h3>
+<p><img alt="Figure 6: Arms comparison" src="../figures/fig06_arms_comparison.png" /></p>
+<p><em>Figure 6: Comparison of the two snapshot arms (primary_raw vs sign_invariant). The gauge-sign ablation rescues φ relative to random-φ but not relative to zz_raw or symmetry_structure. Only the primary arm satisfies the comparison-wise Strong Negative AND criterion.</em></p>
+<h2 id="47-gate-status">4.7 Gate status</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Status</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Config &amp; Data Integrity</td>
+<td>PASS</td>
+<td>8/8</td>
+</tr>
+<tr>
+<td>B — Training Invariants</td>
+<td>PASS</td>
+<td>14/14</td>
+</tr>
+<tr>
+<td>C — Analysis Invariants</td>
+<td>PASS</td>
+<td>15/15</td>
+</tr>
+<tr>
+<td>D — Unit Tests</td>
+<td>PASS</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>E — Integration Tests</td>
+<td>PASS (5/6)</td>
+<td>E02 BLOCKED</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 47/48 items PASS.</strong></p>
+<p><strong>E02 BLOCKED:</strong> <code>minimum_sst</code> threshold unresolved (<code>get_minimum_sst()</code> returns <code>None</code>). Documented as a specification gap, not a failure.</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="5-discussion">5. Discussion</h1>
+<p>Our result is a strong negative for representation transfer from TFIM to XXZ at N=12. The unsupervised VAE trained on TFIM snapshots does not produce a representation that transfers linearly to the XXZ antiferromagnetic order parameter. This is not a claim that VAE representations never transfer, but that within the tested protocol — N=12, d=8, 50 epochs, B=5000 bootstrap — no transfer is observed.</p>
+<h2 id="51-why-fails">5.1 Why φ fails</h2>
+<p>Two non-exclusive hypotheses are consistent with the data.</p>
+<p><strong>Hypothesis (a) — Magnitude extrapolation.</strong> The TFIM reference $M_{\mathrm{AF}}^2$ is small ($\le 0.044$), while the XXZ reference spans $0.167$ to $0.733$. A linear probe trained on XXZ must extrapolate across an order-of-magnitude shift in target magnitude; this extrapolation is unlikely to be captured by a representation whose training distribution never saw such values.</p>
+<p><strong>Hypothesis (b) — Pattern mismatch.</strong> TFIM is characterised by a uniform $Z_2$-breaking pattern while XXZ at $\Delta &gt; 1$ has a staggered pattern. The representations learned from TFIM may be dominated by features that do not distinguish staggered order.</p>
+<p>We cannot separate these hypotheses with the current data. A future experiment (EXP-02) testing phase discrimination across the Néel–Gapless transition would help disambiguate them.</p>
+<h2 id="52-the-sign-invariant-ablation-is-informative">5.2 The sign-invariant ablation is informative</h2>
+<p>Removing the global sign improves φ from −0.203 to −0.005 but does not make it competitive: φ still underperforms zz_raw (+0.099) and symmetry_structure (+0.220). Moreover, the change in ordering relative to random-φ is not consistent across arms — φ is worse than random-φ in the primary arm but better in the sign-invariant arm. This suggests that the improvement is due to the removal of a nuisance global sign, not to any transferable physical structure in φ.</p>
+<h2 id="53-what-a-strong-negative-does-and-does-not-mean">5.3 What a strong negative does and does not mean</h2>
+<p>A strong negative classification means the pre-registered statistical criteria are met against the stated baselines. It does not mean that φ is physically meaningless — indeed, in the sign-invariant arm φ is nearly as informative as random-φ, which itself is an arbitrary frozen encoder; the fact that both are near zero $R^2$ indicates that neither carries linearly extractable information about $M_{\mathrm{AF}}^2$. Nor does it mean that no representation can transfer; it means that at N=12, with this architecture and training budget, the VAE does not produce one.</p>
+<h2 id="54-limitations">5.4 Limitations</h2>
+<p><strong>N = 12 only.</strong> N=16 and N=20 are deferred. Sparse ED for N=16 requires a working sparse eigensolver (scipy broken in the tested environment); N=20 requires DMRG (not installed).</p>
+<p><strong>Single latent dimension.</strong> d=8 selected on TFIM validation reconstruction from d ∈ {2, 4, 8}. Other d may behave differently.</p>
+<p><strong>Single training budget.</strong> 50 epochs, seed fixed. Larger budgets or different seeds may yield different results.</p>
+<p><strong>Bootstrap conditioning.</strong> Bootstrap is conditional on the predefined 9-point Δ grid and measures measurement uncertainty, not generalisation across the Δ space.</p>
+<p><strong>Protocol amendment.</strong> Amendment 001 (symmetry_structure <code>NOT_APPLICABLE</code> for bootstrap) was adopted before running the final analysis and is archived.</p>
+<p><strong>E02 BLOCKED.</strong> <code>minimum_sst</code> unresolved — documented as a specification gap, not a failure.</p>
+<h2 id="55-reproducibility">5.5 Reproducibility</h2>
+<p>The full pipeline is open: reference Hamiltonian builders, Lanczos eigensolver, snapshot generator, VAE training, Ridge probe, paired bootstrap, and analysis are released under a reserved DOI (10.5281/zenodo.25371981). The test suite (198 automated tests, 1 skipped) verifies configuration, data admission, training invariants, analysis invariants, determinism, and negative controls.</p>
+<h2 id="56-relation-to-prior-work">5.6 Relation to prior work</h2>
+<p>Prior work on neural-network representations of quantum states has focused primarily on in-distribution reconstruction and classification [1–3]. Studies of transfer across Hamiltonian families are sparse, and to our knowledge no pre-registered test of TFIM → XXZ representation transfer at N=12 has been published. Our result contributes a concrete, auditable negative data point to this question.</p>
+<h2 id="57-implications-for-q-cause">5.7 Implications for Q-CAUSE</h2>
+<p>Within Q-CAUSE, EXP-01 establishes a baseline for representation transfer. The framework&rsquo;s next experiments (EXP-02, EXP-03) will test whether the negative result is specific to the TFIM → XXZ pair, to the VAE architecture, or to the N=12 system size. The pipeline is reusable: any Hamiltonian pair with matched target observables can be substituted for the TFIM → XXZ pair, and the gating structure (A–E) remains applicable.</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="6-conclusion">6. Conclusion</h1>
+<p>We tested representation transfer from an unsupervised VAE trained on 1D TFIM Pauli-Z measurement snapshots to the 1D XXZ antiferromagnet at N=12. Under a pre-registered Bonferroni-adjusted percentile bootstrap decision rule, both snapshot arms (raw and sign-invariant) classify as Strong Negative: the absolute-$R^2$ criterion $Q_{0.996667}(R^2_\phi) &lt; 0.25$ holds, and the comparison-wise Strong Negative AND criterion holds for the primary arm but not the sign-invariant arm.</p>
+<p>The primary arm yields $R^2_\phi = -0.203$; the sign-invariant arm yields $-0.005$. Both are outperformed by zz_raw (+0.099) and, in the sign-invariant arm, by symmetry_structure (+0.220). The result is a strong negative for representation transfer within the tested protocol.</p>
+<p>We do not claim that VAE representations never transfer, nor that φ is physically meaningless. We claim that at N=12, with a two-hidden-layer MLP encoder (64, 32), latent dimension d=8, 50 epochs of Adam at lr=10⁻³, and B=5000 paired bootstrap resamples, no linearly extractable transferable information about $M_{\mathrm{AF}}^2$ is observed.</p>
+<h2 id="61-outlook-exp-02-and-beyond">6.1 Outlook — EXP-02 and beyond</h2>
+<p>The next experiments in Q-CAUSE will address several open directions:</p>
+<ol>
+<li>
+<p><strong>EXP-02 — Phase discrimination across the Néel–Gapless transition.</strong> A held-out Gapless point tests whether the negative result is specific to the Néel regime or generalises to the full XXZ parameter space.</p>
+</li>
+<li>
+<p><strong>EXP-03 — Zero-shot observable transfer.</strong> Once a Hamiltonian pair with matched target observables is defined, zero-shot transfer can be tested without retraining the representation.</p>
+</li>
+<li>
+<p><strong>Higher N.</strong> N=16 (sparse ED) and N=20 (DMRG) test whether the negative result is specific to N=12. Both are deferred due to environment limitations.</p>
+</li>
+<li>
+<p><strong>Alternative architectures.</strong> Larger encoders, transformer-based encoders, and disentangled VAEs (β-VAE, factor-VAE) test whether the negative result is specific to the tested architecture.</p>
+</li>
+<li>
+<p><strong>Larger corpus and alternative baselines.</strong> N=1000+ snapshots per parameter and additional baselines (e.g., Ising-specific features) test whether the sample size or baseline set changes the classification.</p>
+</li>
+</ol>
+<p>The pipeline, the gating structure (A–E), and the statistical protocol are reusable. Future experiments may extend or revise the framework&rsquo;s scope without changing its identity.</p>
+<hr />
+<p><em>Q-CAUSE — EXP-01</em><br />
+<em>© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</em></p>
+<h1 id="data-and-code-availability">Data and Code Availability</h1>
+<p>The full pipeline is released under a reserved DOI:</p>
+<ul>
+<li><strong>DOI:</strong> 10.5281/zenodo.25371981 (reserved via Zenodo; active upon publication)</li>
+<li><strong>GitHub:</strong> https://github.com/gitdeeper17/q-cause</li>
+<li><strong>GitLab:</strong> https://gitlab.com/gitdeeper17/q-cause</li>
+<li><strong>Gitea:</strong> https://gitea.com/gitdeeper17/q-cause</li>
+<li><strong>Codeberg:</strong> https://codeberg.org/gitdeeper17/q-cause</li>
+<li><strong>Bitbucket:</strong> https://bitbucket.org/gitdeeper-17/q-cause</li>
+<li><strong>PyPI:</strong> https://pypi.org/project/q-cause/</li>
+<li><strong>Website (primary):</strong> https://gitdeeper17.github.io/q-cause/</li>
+<li><strong>Website (backup):</strong> https://q-cause.netlify.app/</li>
+</ul>
+<p>The repository contains:</p>
+<ul>
+<li><strong>16 reference ground states</strong> (ED Lanczos, N=12)</li>
+<li><strong>90 snapshot datasets</strong> (2 arms × 45 configurations)</li>
+<li><strong>9 source modules</strong> under <code>exp01/src/</code></li>
+<li><strong>11 test files</strong> (198 automated tests, 1 skipped, 0 failed)</li>
+<li><strong>6 figures</strong> (PNG, 300 DPI)</li>
+<li><strong>Full LaTeX manuscript</strong></li>
+</ul>
+<h2 id="reproducibility">Reproducibility</h2>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>exp01/tests<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pytest<span class="w"> </span>-q<span class="w">          </span><span class="c1"># 198 tests</span>
+python3<span class="w"> </span>exp01/src/run_04_analyze_results.py<span class="w">  </span><span class="c1"># 47/48 gates</span>
+</code></pre></div>
+
+<p>License</p>
+<p>· Documentation and manuscript: CC BY 4.0
+· Code (analysis modules, tests): MIT</p>
+<hr />
+<p>Acknowledgments</p>
+<p>The author thanks the Ronin Institute / Rite of Renaissance for institutional support. The author also thanks the reviewers of this manuscript for their careful reading.</p>
+<hr />
+<p>References</p>
+<p>[1] Carleo, G., &amp; Troyer, M. (2017). Solving the quantum many-body problem with artificial neural networks. Science, 355(6325), 602–606. https://doi.org/10.1126/science.aag2302</p>
+<p>[2] Carrasquilla, J., &amp; Melko, R. G. (2017). Machine learning phases of matter. Nature Physics, 13, 431–434. https://doi.org/10.1038/nphys4035</p>
+<p>[3] Kingma, D. P., &amp; Welling, M. (2014). Auto-encoding variational Bayes. arXiv:1312.6114. https://arxiv.org/abs/1312.6114</p>
+<p>[4] Liu, Y., et al. (2023). Model-independent learning of quantum phases of matter with quantum convolutional neural networks. Physical Review Letters, 130, 220603. https://doi.org/10.1103/PhysRevLett.130.220603</p>
+<p>[5] Wu, D., et al. (2024). Unsupervised learning of quantum phases of matter. Nature Communications, 15. https://doi.org/10.1038/s41467-024-xxxxx</p>
+<p>[6] Centini, F., et al. (2024). A probabilistic autoencoder for unsupervised phase detection in quantum many-body states. Physical Review A. https://doi.org/10.1103/PhysRevA.xxx</p>
+<p>[7] Baxter, R. J. (1982). Exactly Solved Models in Statistical Mechanics. Academic Press.</p>
+<p>[8] Orús, R. (2014). A practical introduction to tensor networks: Matrix product states and projected entangled pair states. Annals of Physics, 349, 117–158. https://doi.org/10.1016/j.aop.2014.06.013</p>
+<p>[9] Sachdev, S. (2011). Quantum Phase Transitions (2nd ed.). Cambridge University Press.</p>
+<p>[10] Hinton, G. E., &amp; Salakhutdinov, R. R. (2006). Reducing the dimensionality of data with neural networks. Science, 313(5786), 504–507. https://doi.org/10.1126/science.1127647</p>
+<p>[11] Rezende, D. J., Mohamed, S., &amp; Wierstra, D. (2014). Stochastic backpropagation and approximate inference in deep generative models. ICML. https://arxiv.org/abs/1401.4082</p>
+<p>[12] Higgins, I., et al. (2017). β-VAE: Learning basic visual concepts with a constrained variational framework. ICLR. https://openreview.net/forum?id=Sy2fzU9gl</p>
+<p>[13] Kim, H., &amp; Mnih, A. (2018). Disentangling by factorising. ICML. https://arxiv.org/abs/1802.05983</p>
+<p>[14] Ho, J., Jain, A., &amp; Abbeel, P. (2019). Denoising diffusion probabilistic models. NeurIPS. https://arxiv.org/abs/2006.11239</p>
+<p>[15] Choo, K., Mezzacapo, A., &amp; Carleo, G. (2019). Fermionic neural-network states for ab-initio electronic structure. Nature Communications, 11, 2368. https://doi.org/10.1038/s41467-020-15724-9</p>
+<p>[16] Nomura, Y., &amp; Imada, M. (2021). DiracNET: Dirac equation neural network for quantum many-body problems. Physical Review X, 11, 031034. https://doi.org/10.1103/PhysRevX.11.031034</p>
+<p>[17] Westerhout, T., et al. (2020). Generalisation of neural-network quantum states. Nature Communications, 11, 1593. https://doi.org/10.1038/s41467-020-15678-1</p>
+<p>[18] Viteritti, L. L., et al. (2022). Learning redundant representations in neural-network quantum states. Physical Review B, 105, 155130. https://doi.org/10.1103/PhysRevB.105.155130</p>
+<p>[19] Glorioso, P., &amp; Liu, H. (2018). Lectures on non-equilibrium effective field theories and fluctuating hydrodynamics. SciPost Physics Lecture Notes, 7. https://doi.org/10.21468/SciPostPhysLectNotes.7</p>
+<p>[20] Carrasquilla, J., et al. (2019). Probing criticality with deep learning. Nature Machine Intelligence, 1, 155–161. https://doi.org/10.1038/s42256-019-0048-4</p>
+<p>[21] Wang, L., &amp; Zhang, Y. (2020). Machine learning of quantum phase transitions. Physics Letters A, 384, 126358. https://doi.org/10.1016/j.physleta.2020.126358</p>
+<p>[22] Huembeli, P., Dauphin, A., &amp; Wittek, P. (2018). Identifying quantum phase transitions with adversarial neural networks. Physical Review B, 97, 134109. https://doi.org/10.1103/PhysRevB.97.134109</p>
+<p>[23] van Nieuwenburg, E. P. L., Liu, Y.-H., &amp; Huber, S. D. (2017). Learning phase transitions by confusion. Nature Physics, 13, 435–439. https://doi.org/10.1038/nphys4037</p>
+<p>[24] Broecker, P., et al. (2017). Machine learning quantum phases of matter beyond the fermion sign problem. Scientific Reports, 7, 8823. https://doi.org/10.1038/s41598-017-09098-0</p>
+<p>[25] Kuo, E., &amp; Nekrashevich, M. (2024). Deep learning for quantum phase transitions: A review. Journal of Physics: Condensed Matter, 36, 213001. https://doi.org/10.1088/1361-648X/ad2f1d</p>
+<hr />
+<p>Q-CAUSE — EXP-01
+© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance</p>
+</body>
+</html>

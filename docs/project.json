@@ -1,0 +1,102 @@
+{
+  "name": "Q-CAUSE",
+  "title": "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments",
+  "subtitle": "EXP-01 — Unsupervised Latent Structure of TFIM Snapshots and Target-Side Probing on 1D XXZ (Bounded Internal Extrapolation)",
+  "version": "0.1.0",
+  "date": "2026-12-18",
+  "status": "EXP-01 complete — Strong negative result (both arms); v0.2 deferred",
+  "ids": {
+    "figshare_doi": "10.6084/m9.figshare.35401129",
+    "figshare_url": "https://doi.org/10.6084/m9.figshare.35401129",
+    "zenodo_doi": "10.5281/zenodo.25371981",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.25371981",
+    "osf_doi": "10.17605/OSF.IO/4M35K",
+    "osf_url": "https://doi.org/10.17605/OSF.IO/4M35K",
+    "osf_id": "osf.io/4m35k",
+    "aspredicted": "https://aspredicted.org/aq8vq2.pdf",
+    "aspredicted_id": "332,897"
+  },
+  "repositories": {
+    "github": "https://github.com/gitdeeper17/q-cause",
+    "gitlab": "https://gitlab.com/gitdeeper17/q-cause",
+    "gitea": "https://gitea.com/gitdeeper17/q-cause",
+    "codeberg": "https://codeberg.org/gitdeeper17/q-cause",
+    "bitbucket": "https://bitbucket.org/gitdeeper-17/q-cause",
+    "pypi": "https://pypi.org/project/q-cause/"
+  },
+  "website": {
+    "primary": "https://gitdeeper17.github.io/q-cause/",
+    "backup": "https://q-cause.netlify.app/"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "orcid": "0009-0003-8903-0029",
+    "email": "gitdeeper@gmail.com",
+    "github": "gitdeeper17"
+  },
+  "license": "MIT OR CC-BY-4.0",
+  "summary": {
+    "reference_ground_states": 16,
+    "tfim_field_values": 5,
+    "xxz_anisotropy_values": 11,
+    "snapshot_datasets": 90,
+    "arms": 2,
+    "configurations": 45,
+    "system_size": 12,
+    "latent_dimension": 8,
+    "bootstrap_resamples": 5000,
+    "pytest_tests": 198,
+    "gates": {
+      "A_config_data": {"pass": 8, "total": 8, "status": "PASS"},
+      "B_training": {"pass": 14, "total": 14, "status": "PASS"},
+      "C_analysis": {"pass": 15, "total": 15, "status": "PASS"},
+      "D_unit_tests": {"pass": 5, "total": 5, "status": "PASS"},
+      "E_integration": {"pass": 5, "total": 6, "status": "PASS (E02 BLOCKED)"},
+      "total": {"pass": 47, "total": 48, "status": "PASS"}
+    },
+    "classification": "Strong negative (both arms)",
+    "r2_summary": {
+      "phi_primary": -0.203,
+      "phi_sign_invariant": -0.005,
+      "random_phi_primary": -0.154,
+      "random_phi_sign_invariant": -0.031,
+      "symmetry_structure_primary": 0.041,
+      "symmetry_structure_sign_invariant": 0.220,
+      "zz_raw_primary": 0.099,
+      "zz_raw_sign_invariant": 0.099
+    },
+    "detailed_classification": {
+      "positive": {"primary": false, "sign_invariant": false},
+      "strong_negative_abs": {"primary": true, "sign_invariant": true},
+      "strong_negative_and": {"primary": true, "sign_invariant": false}
+    }
+  },
+  "figures": [
+    "fig01_r2_comparison.png",
+    "fig02_bootstrap_delta_r2.png",
+    "fig03_maf2_curve.png",
+    "fig04_vae_training.png",
+    "fig05_pipeline_diagram.png",
+    "fig06_arms_comparison.png"
+  ],
+  "key_findings": [
+    "Strong negative (both arms) — VAE on TFIM does not transfer to XXZ at N=12",
+    "φ primary R² = -0.203; sign-invariant R² = -0.005",
+    "zz_raw +0.099 in both arms; symmetry_structure +0.041 → +0.220",
+    "47/48 gate items PASS (E02 BLOCKED — minimum_sst unresolved)",
+    "198 pytest tests, 1 skipped, 0 failed"
+  ],
+  "related_projects": [
+    {
+      "name": "LLMPolyPQC",
+      "doi": "10.6084/m9.figshare.35342395",
+      "url": "https://doi.org/10.6084/m9.figshare.35342395"
+    },
+    {
+      "name": "LLMCryptoDrift",
+      "doi": "10.5281/zenodo.25233092",
+      "url": "https://doi.org/10.5281/zenodo.25233092"
+    }
+  ]
+}

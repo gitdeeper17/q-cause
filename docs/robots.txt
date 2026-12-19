@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gitdeeper17.github.io/q-cause/sitemap.xml

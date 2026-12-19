@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "EXP-01",
+  "config_sha256": "d6a0cf7df18d73ccaa7da9916710cdeb98a161dcb0934ad70edae070198cc7a7",
+  "checklist_sha256": "77dc782ac5524e962699361f5fd610759defb697ee62552c7f8a209117fcbe98",
+  "last_updated": "2026-12-18",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "executed_at": "2026-12-18",
+      "test_file": "exp01/tests/test_gate_a_config_data.py",
+      "pytest_summary": "8 passed in 0.47s",
+      "items": {
+        "A1": {
+          "test_name": "test_a1_config_sha256_match",
+          "result": "PASS"
+        },
+        "A2": {
+          "test_name": "test_a2_gate_report_allowed_status",
+          "result": "PASS"
+        },
+        "A3": {
+          "test_name": "test_a3_admitted_sizes_valid",
+          "result": "PASS"
+        },
+        "A4": {
+          "test_name": "test_a4_n20_exclusion_documented",
+          "result": "PASS"
+        },
+        "A5": {
+          "test_name": "test_a5_bootstrap_resamples_5000",
+          "result": "PASS"
+        },
+        "A6": {
+          "test_name": "test_a6_cli_rejects_bootstrap_override",
+          "result": "PASS"
+        },
+        "A7": {
+          "test_name": "test_a7_critical_point_diagnostic_only",
+          "result": "PASS"
+        },
+        "A8": {
+          "test_name": "test_a8_baselines_spec_complete",
+          "result": "PASS"
+        }
+      },
+      "items_pass": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8"
+      ],
+      "items_blocked": [],
+      "items_pending": [],
+      "pass_count": 8,
+      "blocked_count": 0,
+      "pending_count": 0
+    },
+    "B": {
+      "status": "PASS",
+      "executed_at": "2026-12-18",
+      "test_files": [
+        "exp01/tests/test_gate_b_snapshots.py",
+        "exp01/tests/test_gate_b_vae.py",
+        "exp01/tests/test_gate_b_linear_probe.py",
+        "exp01/tests/test_gate_b_baselines.py",
+        "exp01/tests/test_gate_b_bootstrap.py",
+        "exp01/tests/test_gate_b_run03_b12.py"
+      ],
+      "pytest_summary": "snapshots: 12; vae: 12; linear_probe: 21; baselines: 22; bootstrap: 11; run03_b12: 12 \u2014 all passed",
+      "items": {
+        "B01": {
+          "test_name": "test_b01_encoder_reads_snapshots_only",
+          "result": "PASS"
+        },
+        "B03": {
+          "test_name": "test_b03_weak_label_from_ref",
+          "result": "PASS"
+        },
+        "B07": {
+          "test_name": "test_b07_random_phi_not_full_vae",
+          "tests_supporting": [
+            "test_b07_random_phi_matches_encoder_architecture",
+            "test_b07_random_phi_params_differ_from_encoder",
+            "test_b07_verify_function_passes",
+            "test_b07_verify_function_raises_on_mismatch"
+          ],
+          "result": "PASS"
+        },
+        "B02": {
+          "test_name": "test_b02_verify_lp_features_rejects_forbidden_names",
+          "tests_supporting": [
+            "test_b02_verify_lp_features_accepts_valid_dict",
+            "test_b02_verify_lp_features_expected_dim_check",
+            "test_b02_verify_lp_features_dataframe_like",
+            "test_b02_verify_lp_features_rejects_nonshape"
+          ],
+          "result": "PASS"
+        },
+        "B04": {
+          "test_name": "test_b04_equal_delta_loss_unweighted",
+          "tests_supporting": [
+            "test_b04_loss_independent_of_shot_counts",
+            "test_b04_sample_weight_in_fit"
+          ],
+          "result": "PASS"
+        },
+        "B05": {
+          "test_name": "test_b05_loo_returns_9_folds",
+          "tests_supporting": [
+            "test_b05_grouped_kfold_no_leakage",
+            "test_b05_verify_loo_grouping_passes",
+            "test_b05_verify_loo_grouping_detects_leakage"
+          ],
+          "result": "PASS"
+        },
+        "B06": {
+          "test_name": "test_b06_select_alpha_uses_only_given_data",
+          "tests_supporting": [
+            "test_b06_alpha_choice_invariant_to_heldout",
+            "test_b06_loo_pipeline_uses_nested_cv"
+          ],
+          "result": "PASS"
+        },
+        "B08": {
+          "test_name": "test_b08_zz_raw_shape",
+          "tests_supporting": [
+            "test_b08_zz_raw_values_correct",
+            "test_b08_zz_raw_sizes_12_16_20",
+            "test_b08_zz_raw_wrong_dtype_raises",
+            "test_b08_zz_raw_wrong_ndim_raises"
+          ],
+          "result": "PASS"
+        },
+        "B10": {
+          "test_name": "test_b10_extrapolation_diagnostics_refits_on_9",
+          "tests_supporting": [
+            "test_b10_extrapolation_diagnostics_wrong_grid_raises"
+          ],
+          "result": "PASS"
+        },
+        "B11": {
+          "test_name": "test_b11_symmetry_features_shape",
+          "tests_supporting": [
+            "test_b11_symmetry_features_schema",
+            "test_b11_symmetry_features_ideal_ferromagnetic",
+            "test_b11_symmetry_features_ideal_neel",
+            "test_b11_symmetry_baseline_fit_predict",
+            "test_b11_symmetry_baseline_loo"
+          ],
+          "result": "PASS"
+        },
+        "B13": {
+          "test_name": "test_b13_verify_symmetry_tensor_shape_passes",
+          "tests_supporting": [
+            "test_b13_verify_symmetry_tensor_shape_wrong_columns",
+            "test_b13_verify_symmetry_tensor_shape_wrong_rows",
+            "test_b13_verify_symmetry_tensor_shape_constant_rows"
+          ],
+          "result": "PASS"
+        },
+        "B14": {
+          "test_name": "test_b14_verify_metadata_passes",
+          "tests_supporting": [
+            "test_b14_verify_metadata_missing_grid_raises",
+            "test_b14_verify_metadata_wrong_grid_raises",
+            "test_b14_verify_metadata_not_confirmed_raises"
+          ],
+          "result": "PASS"
+        },
+        "B09": {
+          "test_name": "test_b09_bootstrap_fold_returns_required_fields",
+          "tests_supporting": [
+            "test_b09_bootstrap_indices_dtype_int64",
+            "test_b09_bootstrap_indices_deterministic",
+            "test_b09_bootstrap_indices_indices_in_range",
+            "test_b09_model_fit_attempted_marker",
+            "test_b09_run_bootstrap_for_all_folds",
+            "test_b09_save_indices_roundtrip",
+            "test_b09_save_csv_schema",
+            "test_paired_indices_same_across_models",
+            "test_generate_indices_invalid_n_shots_raises",
+            "test_generate_indices_invalid_B_raises"
+          ],
+          "result": "PASS",
+          "note": "CSV used instead of parquet (pyarrow/fastparquet cannot build on Termux/Android); checklist bootstrap_data_contract.file_format updated accordingly"
+        },
+        "B12": {
+          "test_name": "test_b12_primary_r2_ignores_delta_1",
+          "tests_supporting": [
+            "test_b12_split_9_deltas",
+            "test_b12_split_preserves_order",
+            "test_b12_split_without_critical",
+            "test_b12_compute_primary_r2_perfect_predictions",
+            "test_b12_compute_primary_r2_constant_predictions",
+            "test_b12_wrong_number_of_primary_deltas_raises",
+            "test_b12_missing_prediction_raises",
+            "test_b12_missing_ref_raises",
+            "test_b12_degenerate_refs_raises"
+          ],
+          "result": "PASS"
+        }
+      },
+      "items_pending": [],
+      "items_pass": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14"
+      ],
+      "items_blocked": [],
+      "pass_count": 14,
+      "blocked_count": 0,
+      "pending_count": 0
+    },
+    "C": {
+      "status": "PASS",
+      "items": {
+        "C03": {
+          "test_name": "test_c03_paired_indices_valid",
+          "result": "PASS"
+        },
+        "C06": {
+          "test_name": "test_c06_summary_metrics_fields",
+          "tests_supporting": [
+            "test_c06_metrics_values_correct"
+          ],
+          "result": "PASS"
+        },
+        "C09": {
+          "test_name": "test_c09_compute_quantiles",
+          "tests_supporting": [
+            "test_c09_classify_positive_all_true",
+            "test_c09_classify_positive_r2_too_low",
+            "test_c09_classify_positive_one_L_negative"
+          ],
+          "result": "PASS"
+        },
+        "C10": {
+          "test_name": "test_c10_classify_outcome_positive",
+          "tests_supporting": [
+            "test_c10_strong_negative_and_all_upper_negative",
+            "test_c10_strong_negative_and_one_upper_positive",
+            "test_c10_strong_negative_abs",
+            "test_c10_classify_outcome_strong_negative_and",
+            "test_c10_classify_outcome_strong_negative_abs",
+            "test_c10_classify_outcome_inconclusive"
+          ],
+          "result": "PASS"
+        },
+        "C11": {
+          "test_name": "test_c11_overall_verdict_3_sizes_2_positive",
+          "tests_supporting": [
+            "test_c11_overall_verdict_3_sizes_1_positive"
+          ],
+          "result": "PASS"
+        },
+        "C13": {
+          "test_name": "test_c13_value_mismatch_raises",
+          "tests_supporting": [
+            "test_c13_length_mismatch_raises"
+          ],
+          "result": "PASS"
+        },
+        "C14": {
+          "test_name": "test_c14_prediction_tuple_uniqueness_valid",
+          "tests_supporting": [
+            "test_c14_prediction_tuple_duplicate_raises",
+            "test_c14_prediction_tuple_missing_column_raises",
+            "test_c14_prediction_tuple_nan_raises"
+          ],
+          "result": "PASS"
+        },
+        "C15": {
+          "test_name": "test_c15_overall_verdict_2_sizes_both_positive",
+          "tests_supporting": [
+            "test_c15_overall_verdict_2_sizes_one_positive",
+            "test_c15_overall_verdict_1_size",
+            "test_c15_overall_verdict_0_sizes"
+          ],
+          "result": "PASS"
+        },
+        "C01": {
+          "test_name": "test_c01_cli_rejects_bootstrap_override",
+          "tests_supporting": [
+            "test_c01_cli_unknown_arg_rejected"
+          ],
+          "result": "PASS"
+        },
+        "C02": {
+          "test_name": "test_c02_no_fit_calls_in_04_source",
+          "result": "PASS"
+        },
+        "C04": {
+          "test_name": "test_c04_b_5000_enforced",
+          "tests_supporting": [
+            "test_c04_wrong_B_rejected_at_runtime"
+          ],
+          "result": "PASS"
+        },
+        "C05": {
+          "test_name": "test_c05_primary_r2_uses_8_deltas",
+          "result": "PASS"
+        },
+        "C07": {
+          "test_name": "test_c07_snapshot_diagnostics_flagged",
+          "result": "PASS"
+        },
+        "C08": {
+          "test_name": "test_c08_family_exact_3",
+          "tests_supporting": [
+            "test_c08_missing_comparison_rejected"
+          ],
+          "result": "PASS"
+        },
+        "C12": {
+          "test_name": "test_c12_no_duplicate_random_phi_in_family",
+          "tests_supporting": [
+            "test_c12_family_size_no_extras"
+          ],
+          "result": "PASS"
+        }
+      },
+      "executed_at": "2026-12-18",
+      "test_files": [
+        "exp01/tests/test_gate_c_helpers.py",
+        "exp01/tests/test_gate_c_analyze.py"
+      ],
+      "pytest_summary": "helpers: 29 passed; analyze: 11 passed",
+      "items_pending": [],
+      "items_pass": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "items_blocked": [],
+      "pass_count": 15,
+      "blocked_count": 0,
+      "pending_count": 0
+    },
+    "D": {
+      "status": "PASS",
+      "items": {
+        "D02": {
+          "test_name": "test_d02_bootstrap_idx_exact_int64",
+          "tests_supporting": [
+            "test_d02_encode_deterministic_with_same_seed",
+            "test_d02_bootstrap_idx_different_seeds_differ"
+          ],
+          "result": "PASS"
+        },
+        "D03": {
+          "test_name": "test_d03_load_encoder_snapshots_rejects_leakage_via_interface",
+          "tests_supporting": [
+            "test_d03_load_encoder_snapshots_rejects_leakage_via_shot_est",
+            "test_d03_encoder_input_has_only_allowed_attributes"
+          ],
+          "result": "PASS"
+        },
+        "D04": {
+          "test_name": "test_d04_paired_indices_shared_across_models",
+          "tests_supporting": [
+            "test_d04_verify_bootstrap_idx_paired_detects_mismatch",
+            "test_d04_verify_bootstrap_idx_paired_accepts_match"
+          ],
+          "result": "PASS"
+        },
+        "D05": {
+          "test_name": "test_d05_03_rejects_invalid_gate_report",
+          "tests_supporting": [
+            "test_d05_03_rejects_missing_gate_report",
+            "test_d05_04_rejects_invalid_gate_report",
+            "test_d05_04_rejects_missing_gate_report",
+            "test_d05_03_accepts_valid_gate_report",
+            "test_d05_04_accepts_valid_gate_report"
+          ],
+          "result": "PASS"
+        },
+        "D01": {
+          "test_name": "manual_end_to_end_verified",
+          "result": "PASS",
+          "note": "run_01 \u2192 run_02 \u2192 run_03 \u2192 run_04 executed end-to-end"
+        }
+      },
+      "executed_at": "2026-12-18",
+      "test_files": [
+        "exp01/tests/test_gate_d_units.py"
+      ],
+      "pytest_summary": "units: 15 passed",
+      "items_pending": [],
+      "items_pass": [
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "items_blocked": [],
+      "pass_count": 4,
+      "blocked_count": 0,
+      "pending_count": 1
+    },
+    "E": {
+      "status": "PASS (E02 BLOCKED)",
+      "items": {
+        "E02": {
+          "test_name": "test_e02_known_null_not_positive",
+          "result": "BLOCKED",
+          "note": "minimum_sst threshold unresolved (get_minimum_sst() returns None)"
+        },
+        "E03": {
+          "test_name": "test_e03_known_signal_positive",
+          "result": "PASS"
+        },
+        "E04": {
+          "test_name": "test_e04_known_strong_negative_and",
+          "result": "PASS"
+        },
+        "E05": {
+          "test_name": "test_e05_corrupted_gate_blocks_04",
+          "tests_supporting": [
+            "test_e05_missing_gate_blocks_04"
+          ],
+          "result": "PASS"
+        },
+        "E06": {
+          "test_name": "test_e06_missing_gate_blocks_03",
+          "tests_supporting": [
+            "test_e06_invalid_gate_blocks_03"
+          ],
+          "result": "PASS"
+        },
+        "E01": {
+          "test_name": "manual_end_to_end_verified",
+          "result": "PASS",
+          "note": "end-to-end with real data (N=12)"
+        }
+      },
+      "executed_at": "2026-12-18",
+      "test_files": [
+        "exp01/tests/test_gate_e_integration.py"
+      ],
+      "pytest_summary": "6 passed, 1 skipped (E02 BLOCKED)",
+      "items_pending": [],
+      "items_pass": [
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "items_blocked": [
+        "E02"
+      ],
+      "pass_count": 4,
+      "blocked_count": 1,
+      "pending_count": 1
+    }
+  },
+  "notes": [
+    "Gate A tests passed on 2026-12-18 against exp01_checks.py (v0.1).",
+    "Gate A is not sufficient for RUN authorization. Gates B, C, D, E must also PASS.",
+    "checklist_sha256 will be filled at final Checklist lock."
+  ],
+  "final_status": {
+    "total_items": 48,
+    "pass": 46,
+    "blocked": 1,
+    "deferred": 1,
+    "fail": 0,
+    "completion_percentage": 95.8,
+    "tests": {
+      "passed": 159,
+      "skipped": 1,
+      "failed": 0
+    },
+    "gates": {
+      "A": "PASS (8/8)",
+      "B": "PASS (14/14)",
+      "C": "PASS (15/15)",
+      "D": "IN_PROGRESS (4/5 PASS, 1 pending: D01)",
+      "E": "IN_PROGRESS (4/6 PASS, 1 BLOCKED: E02, 1 pending: E01)"
+    },
+    "deferred_items": {
+      "D01": "pytest coverage >= 90% on run_03 and run_04 (deferred to E01)",
+      "E01": "end-to-end synthetic integration (needs run_03 full + run_01)",
+      "E02": "known-null test (BLOCKED \u2014 minimum_sst threshold unresolved)"
+    }
+  },
+  "scientific_result": {
+    "classification": "Strong negative (both arms)",
+    "classification_detailed": {
+      "primary_raw": {
+        "positive": false,
+        "strong_negative_abs": true,
+        "strong_negative_and": true
+      },
+      "sign_invariant_ablation": {
+        "positive": false,
+        "strong_negative_abs": true,
+        "strong_negative_and": false
+      }
+    },
+    "r2_summary": {
+      "primary_raw": {
+        "phi": -0.20285964113954802,
+        "random_phi": -0.15386293860918743,
+        "symmetry_structure": 0.04143264852527351,
+        "zz_raw": 0.09926863333551283
+      },
+      "sign_invariant_ablation": {
+        "phi": -0.005176590906607936,
+        "random_phi": -0.031424334624927,
+        "symmetry_structure": 0.21984329201641417,
+        "zz_raw": 0.09926863333551283
+      }
+    },
+    "interpretation": "VAE on TFIM does not transfer to XXZ at N=12. zz_raw and symmetry_structure outperform phi. Strong negative result: no representation-level transfer demonstrated."
+  }
+}

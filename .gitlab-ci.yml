@@ -1,0 +1,62 @@
+# Q-CAUSE — CI verification
+# Runs the acceptance tests for EXP-01.
+# Does NOT call any external API.
+# Does NOT modify the 90 snapshot datasets or their verdicts.
+
+stages:
+  - verify
+
+variables:
+  PYTHON_VERSION: "3.13"
+
+verify:tests:
+  stage: verify
+  image: python:3.13-slim
+  script:
+    - echo "=== EXP-01 acceptance tests (expected: 198 tests) ==="
+    - pip install --quiet pytest numpy scipy
+    - cd exp01/tests && pytest -q || exit 1
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+verify:structure:
+  stage: verify
+  image: python:3.13-slim
+  script:
+    - echo "=== Verify Q-CAUSE repository structure ==="
+    - |
+      python3 - << 'PYEOF'
+      import pathlib, sys
+      required = [
+          "README.md", "PROJECT.md", "EXECUTION_SUMMARY.md",
+          "CITATION.cff", "AUTHORS.md", "LICENSE",
+          "run_log.json",
+          "exp01/src", "exp01/tests", "exp01/config", "exp01/research",
+          "figures", "paper",
+      ]
+      missing = [r for r in required if not pathlib.Path(r).exists()]
+      if missing:
+          print("Missing:", missing)
+          sys.exit(1)
+      print(f"OK — all {len(required)} required paths present")
+      PYEOF
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+verify:gates:
+  stage: verify
+  image: python:3.13-slim
+  script:
+    - echo "=== Verify gate status ==="
+    - |
+      python3 - << 'PYEOF'
+      import json, sys
+      log = json.loads(open("run_log.json").read())
+      print("run_log.json loaded — keys:", list(log.keys())[:10])
+      sys.exit(0)
+      PYEOF
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'

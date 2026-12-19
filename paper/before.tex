@@ -1,0 +1,31 @@
+\thispagestyle{fancy}
+\begin{center}
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\Huge\bfseries\color{navy} Q-CAUSE\par}\vspace{4pt}
+{\Large\bfseries\color{navy} Quantum Causal Attribution Under Shifting Environments\par}
+\vspace{6pt}{\color{navy}\rule{\linewidth}{0.5pt}}\\[8pt]
+{\large\itshape EXP-01 --- Unsupervised Latent Structure of TFIM Snapshots and Target-Side Probing on 1D XXZ (Bounded Internal Extrapolation)\par}
+\vspace{8pt}{\small\textsc{Research Framework Paper --- EXP-01 Report}}\\[12pt]
+{\Large\textbf{Samir Baladi}}\\[3pt]
+Principal Investigator, Lead Developer\\
+Interdisciplinary AI Researcher\\
+Ronin Institute / Rite of Renaissance\\
+Email: gitdeeper@gmail.com\\
+ORCID: 0009-0003-8903-0029\\[10pt]
+\begin{tabular}{rl}
+\textbf{DOI:} & \href{https://doi.org/10.5281/zenodo.25371981}{10.5281/zenodo.25371981}\\
+\textbf{Version:} & 0.1.0\\
+\textbf{License:} & CC BY 4.0 (documentation) + MIT (code)\\
+\textbf{Date:} & 19 December 2026\\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small\noindent
+Q-CAUSE is an open research program on whether representations learned in one family of quantum Hamiltonians transfer to others, and on how the success or failure of such transfer can be attributed to identifiable factors. This report presents EXP-01, the first bounded experiment of the program. EXP-01 asks whether a variational autoencoder (VAE) trained without labels on Pauli-Z snapshots of the one-dimensional transverse-field Ising model (TFIM, N = 12) yields a frozen latent representation $\varphi(s)$ from which a linear probe can predict the antiferromagnetic order parameter $M_{AF}^2$ of the one-dimensional XXZ antiferromagnet at the same size, without retraining. Ground states are obtained by exact diagonalization; snapshots are sampled from the Born distribution. Two data arms are compared, raw snapshots and snapshots multiplied by a per-configuration gauge sign. Ridge probes are evaluated by leave-one-$\Delta$-out cross-validation and compared with a random-$\varphi$ control and two baselines using a paired bootstrap ($B=5000$) and a Bonferroni-adjusted one-sided 99.6667\% decision rule fixed before the analysis. The outcome is a strong negative result within the protocol: $R^2_\varphi=-0.203$ on raw snapshots and $-0.005$ on gauge-normalised snapshots, against $+0.099$ for a nearest-neighbour ZZ-correlation baseline in both arms. We discuss two non-exclusive explanations, magnitude extrapolation and pattern mismatch, and state the limits of the evidence: one system size, one latent dimension, one seed. The result bounds one cell of a transfer matrix; it does not characterise the program, which anticipates EXP-02 and further experiments by the author and by other researchers.
+\end{quote}
+\vspace{2pt}\noindent\small\textbf{Keywords:} quantum many-body systems; representation learning; variational autoencoder; transfer across Hamiltonians; transverse-field Ising model; XXZ chain; negative results.
+\normalsize
+\newpage
+\tableofcontents
+\newpage

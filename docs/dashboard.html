@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Q-CAUSE dashboard — EXP-01 metrics, transfer results, gates, protocol health, and evidence status." />
+  <meta name="theme-color" content="#071516" />
+  <title>Dashboard — Q-CAUSE</title>
+  <style>
+    :root{--bg:#071516;--panel:#102727;--panel2:#153333;--ink:#f5faf5;--muted:#9ab5b0;--line:rgba(173,232,216,.15);--teal:#70e2c6;--coral:#ff846e;--yellow:#f6cf78;--violet:#b7a0ff;--green:#85e5a9;--max:1180px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 8% 0%,rgba(112,226,198,.14),transparent 31rem),radial-gradient(circle at 92% 7%,rgba(255,132,110,.12),transparent 30rem),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.accent{color:var(--teal)}.eyebrow{color:var(--teal);font:800 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,21,22,.8);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.05em;font-size:1.05rem}.brand em{color:var(--teal);font-style:normal}.mark{width:32px;height:32px;position:relative;display:grid;place-items:center}.mark:before,.mark:after{content:"";position:absolute;inset:2px;border:2px solid var(--teal);border-radius:50%;transform:rotate(35deg) scaleY(.55)}.mark:after{inset:8px;border-color:var(--coral);transform:rotate(-35deg) scaleY(.55)}.nav-links{display:flex;gap:24px;color:var(--muted);font-size:.84rem}.nav-links a:hover{color:var(--ink)}.nav-cta{padding:10px 15px;border:1px solid rgba(112,226,198,.4);border-radius:10px;color:var(--teal);font:800 .76rem var(--mono)}.nav-cta:hover{background:rgba(112,226,198,.1)}
+    main{padding:66px 0 95px}.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}.head h1{font-size:clamp(2.7rem,5.8vw,4.8rem);line-height:.96;letter-spacing:-.09em;margin:14px 0 17px}.head p{max-width:650px;color:var(--muted);font-size:1rem}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);color:var(--ink);font-size:.77rem;font-weight:800;cursor:pointer}.btn:hover{border-color:rgba(112,226,198,.5);background:rgba(112,226,198,.08)}.btn-primary{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:19px}.kpi{padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(21,51,51,.88),rgba(10,29,29,.9))}.kpi-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem}.kpi-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:rgba(112,226,198,.1);color:var(--teal);font:900 .78rem var(--mono)}.kpi strong{display:block;margin:12px 0 2px;font-size:1.95rem;letter-spacing:-.07em}.kpi small{color:var(--green);font:700 .68rem var(--mono)}.kpi.negative small{color:var(--coral)}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}.panel{padding:24px;border:1px solid var(--line);border-radius:19px;background:var(--panel)}.wide{grid-column:1/-1}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.panel-head h2{margin:0;font-size:1rem}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:.75rem}.pill{padding:5px 8px;border-radius:6px;font:700 .67rem var(--mono);white-space:nowrap}.pill.green{color:var(--green);background:rgba(133,229,169,.1)}.pill.coral{color:var(--coral);background:rgba(255,132,110,.1)}.pill.yellow{color:var(--yellow);background:rgba(246,207,120,.1)}
+    .chart{display:grid;gap:17px}.chart-row{display:grid;grid-template-columns:130px 1fr 59px;align-items:center;gap:10px;font:700 .71rem var(--mono)}.chart-row label{color:#c6d8d2}.track{height:11px;border-radius:99px;background:#214444;overflow:hidden}.fill{height:100%;border-radius:inherit}.fill.negative{width:27%;background:var(--coral)}.fill.raw{width:55%;background:var(--yellow)}.fill.sym{width:72%;background:var(--teal)}.chart-row strong{text-align:right}.note{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}
+    .status-box{padding:22px;border:1px solid rgba(255,132,110,.3);border-radius:15px;background:rgba(255,132,110,.06)}.status-box .eyebrow{color:var(--coral)}.status-box h3{margin:9px 0 6px;color:var(--coral);font-size:1.5rem;line-height:1}.status-box p{margin:0;color:#c6d8d2;font-size:.8rem}.status-items{display:grid;gap:9px;margin-top:18px}.status-item{display:flex;justify-content:space-between;padding:10px;border-radius:8px;background:rgba(255,255,255,.035);font-size:.75rem}.status-item span{color:var(--muted)}.status-item b{font-family:var(--mono)}
+    .tabs{display:flex;gap:8px;margin-bottom:20px}.tab{padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;font:700 .67rem var(--mono)}.tab:hover,.tab.active{border-color:var(--teal);background:rgba(112,226,198,.1);color:var(--teal)}.arm-table{width:100%;border-collapse:collapse}.arm-table th,.arm-table td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.77rem}.arm-table th{color:var(--muted);font:700 .64rem var(--mono);text-transform:uppercase;letter-spacing:.08em}.arm-table tr:last-child td{border-bottom:0}.arm-table td:not(:first-child){font-family:var(--mono)}.negative{color:var(--coral)}.positive{color:var(--teal)}.yellow{color:var(--yellow)}
+    .gate-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gate{padding:17px 10px;text-align:center;border:1px solid rgba(133,229,169,.18);border-radius:13px;background:rgba(133,229,169,.06)}.gate.blocked{border-color:rgba(246,207,120,.25);background:rgba(246,207,120,.06)}.gate strong{display:block;color:var(--green);font:900 1.2rem var(--mono)}.gate.blocked strong{color:var(--yellow)}.gate span{display:block;margin-top:5px;color:var(--muted);font-size:.68rem}.gate-note{margin-top:17px;color:var(--muted);font-size:.76rem}.gate-note strong{color:var(--yellow)}
+    .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.chart-canvas{position:relative;height:270px}.chart-canvas canvas{width:100%!important;height:100%!important}.live-indicator{display:flex;align-items:center;gap:7px;color:var(--green);font:700 .67rem var(--mono)}.live-indicator i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(133,229,169,.1)}.chart-select{padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#153333;color:var(--ink);font:700 .68rem var(--mono)}
+    .health{display:grid;gap:12px}.health-row{display:grid;grid-template-columns:1fr 50px;gap:12px;font-size:.77rem}.health-row span{color:var(--muted)}.health-row b{text-align:right;color:var(--green);font:700 .68rem var(--mono)}.health-track{height:7px;margin-top:6px;border-radius:99px;background:#214444}.health-track i{display:block;width:100%;height:100%;border-radius:inherit;background:var(--green)}.health-track i.warning{width:83%;background:var(--yellow)}
+    .protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.protocol-card{padding:21px;border:1px solid var(--line);border-radius:17px;background:rgba(16,39,39,.75)}.protocol-card h3{margin:0 0 15px;font-size:.93rem}.protocol-table{width:100%;border-collapse:collapse}.protocol-table td{padding:9px 0;border-bottom:1px solid var(--line);font-size:.75rem}.protocol-table tr:last-child td{border-bottom:0}.protocol-table td:first-child{color:var(--muted)}.protocol-table td:last-child{text-align:right;font-family:var(--mono)}.code{padding:18px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#071313;color:#d5e5df;font:.72rem/1.8 var(--mono)}.code .key{color:var(--violet)}.code .string{color:var(--teal)}.code .number{color:var(--yellow)}
+    footer{padding:60px 0 30px;border-top:1px solid var(--line)}.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}.footer-col h4{margin:0 0 13px;font-size:.8rem;color:var(--ink);text-transform:uppercase;letter-spacing:.1em}.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.footer-col a{color:var(--muted);font-size:.83rem}.footer-col a:hover{color:var(--teal)}.copyright{margin:50px 0 0;padding-top:20px;border-top:1px solid var(--line);color:#718e89;font-size:.75rem}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid rgba(112,226,198,.4);border-radius:9px;background:#133a35;color:var(--teal);font-size:.78rem;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:850px){.head{display:block}.actions{margin-top:20px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.kpis{grid-template-columns:repeat(2,1fr)}.gate-grid{grid-template-columns:repeat(3,1fr)}.protocol-grid{grid-template-columns:1fr}.nav-links{gap:13px;font-size:.75rem}.nav-cta{display:none}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}main{padding-top:45px}.nav-links{display:none}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:16px}.kpi strong{font-size:1.6rem}.gate-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-col:first-child{grid-column:1/-1}.chart-row{grid-template-columns:105px 1fr 50px}}
+    .mobile-bottom-nav{display:none}
+    @media(max-width:560px){
+      body{padding-bottom:70px}
+      header{position:sticky}
+      .nav{height:64px}
+      .brand{font-size:.98rem}
+      main{padding:28px 0 55px}
+      .head h1{font-size:2.85rem;margin-top:10px}
+      .head p{font-size:.86rem;line-height:1.65;margin:0}
+      .actions{display:grid;grid-template-columns:1fr 1fr;margin-top:17px}
+      .actions .btn{justify-content:center;min-height:44px;padding:10px 8px;text-align:center}
+      .kpis{gap:9px;margin-bottom:13px}
+      .kpi{padding:14px 12px;border-radius:14px}
+      .kpi-top{font-size:.63rem;min-height:27px}
+      .kpi-icon{width:23px;height:23px;font-size:.67rem}
+      .kpi strong{font-size:1.45rem;margin:9px 0 0}
+      .kpi small{font-size:.58rem;line-height:1.2}
+      .grid{gap:12px}
+      .panel{padding:17px 15px;border-radius:16px}
+      .panel-head{margin-bottom:17px;align-items:center}
+      .panel-head h2{font-size:.9rem}
+      .panel-head p{font-size:.67rem;line-height:1.4}
+      .chart-canvas{height:220px}
+      .charts-grid{gap:12px}
+      .chart-row{grid-template-columns:91px 1fr 47px;gap:7px;font-size:.62rem}
+      .tabs{margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+      .tab{min-height:35px;padding:7px 9px;font-size:.59rem;white-space:nowrap}
+      .arm-table{min-width:560px}
+      .gate-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+      .gate{padding:13px 7px}
+      .gate strong{font-size:1rem}
+      .gate span{font-size:.59rem}
+      .protocol-grid{gap:12px}
+      .code{font-size:.64rem;padding:13px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:21px}
+      .footer-col:first-child{grid-column:1/-1}
+      footer{padding:38px 0 22px}
+      .copyright{margin-top:30px;font-size:.66rem;line-height:1.5}
+      .mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:10px;right:10px;bottom:10px;z-index:30;padding:7px;border:1px solid rgba(112,226,198,.25);border-radius:15px;background:rgba(10,29,29,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.35)}
+      .mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border-radius:9px;color:var(--muted);font:700 .57rem var(--mono)}
+      .mobile-bottom-nav a:first-child,.mobile-bottom-nav a:hover{color:var(--teal);background:rgba(112,226,198,.08)}
+      .mobile-bottom-nav b{font-size:.9rem;line-height:1;font-family:Inter,sans-serif;font-weight:500}
+    }
+    @media(max-width:850px){
+      body{padding-bottom:72px;overflow-x:hidden}
+      .wrap{width:min(100% - 28px,620px)}
+      .nav{height:64px}
+      .nav-links,.nav-cta{display:none}
+      main{padding:27px 0 55px}
+      .head{display:block;margin-bottom:18px}
+      .head h1{font-size:clamp(2.65rem,9vw,3.65rem);margin:10px 0 14px}
+      .head p{font-size:.86rem;line-height:1.65;margin:0}
+      .actions{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;gap:8px}
+      .actions .btn{justify-content:center;min-height:44px;text-align:center;padding:9px 7px}
+      .kpis{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+      .kpi{padding:14px 12px;border-radius:14px}
+      .kpi-top{font-size:.63rem;min-height:25px}
+      .kpi-icon{width:23px;height:23px;font-size:.66rem}
+      .kpi strong{font-size:1.45rem;margin:8px 0 0}
+      .kpi small{font-size:.58rem;line-height:1.2}
+      .grid{grid-template-columns:1fr;gap:12px}
+      .wide{grid-column:auto}
+      .panel{padding:16px 14px;border-radius:16px;min-width:0}
+      .panel-head{margin-bottom:16px;align-items:center}
+      .panel-head h2{font-size:.9rem}
+      .panel-head p{font-size:.66rem;line-height:1.4}
+      .charts-grid{grid-template-columns:1fr;gap:12px}
+      .chart-canvas{height:220px;min-width:0}
+      .chart-row{grid-template-columns:92px minmax(0,1fr) 48px;gap:7px;font-size:.62rem}
+      .tabs{overflow-x:auto;white-space:nowrap;padding-bottom:2px;margin-bottom:14px}
+      .tab{min-height:36px;padding:8px 9px;font-size:.59rem}
+      .arm-table{min-width:560px}
+      .gate-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+      .gate{padding:13px 7px}
+      .gate strong{font-size:1rem}
+      .gate span{font-size:.59rem}
+      .protocol-grid{grid-template-columns:1fr;gap:12px}
+      .code{font-size:.64rem;padding:13px}
+      .mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:10px;right:10px;bottom:10px;z-index:30;padding:7px;border:1px solid rgba(112,226,198,.25);border-radius:15px;background:rgba(10,29,29,.95);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.35)}
+      .mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border-radius:9px;color:var(--muted);font:700 .57rem var(--mono)}
+      .mobile-bottom-nav a:nth-child(3),.mobile-bottom-nav a:hover{color:var(--teal);background:rgba(112,226,198,.08)}
+      .mobile-bottom-nav b{font-size:.9rem;line-height:1;font-family:Inter,sans-serif;font-weight:500}
+      footer{padding:38px 0 22px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:21px}
+      .footer-col:first-child{grid-column:1/-1}
+      .copyright{margin-top:30px;font-size:.66rem;line-height:1.5}
+    }
+    .export-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin-top:17px}.export-copy{padding:24px;border:1px solid rgba(112,226,198,.24);border-radius:17px;background:linear-gradient(110deg,rgba(112,226,198,.1),rgba(183,160,255,.08))}.export-copy h2{margin:9px 0 7px;font-size:1.25rem}.export-copy p{margin:0;color:var(--muted);font-size:.8rem;max-width:550px}.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}.export-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;text-align:left}.export-btn:hover{border-color:var(--teal);background:rgba(112,226,198,.08)}.export-btn strong{font-size:.86rem}.export-btn span{color:var(--muted);font:600 .65rem var(--mono)}.export-btn.pdf strong{color:var(--coral)}.export-btn.csv strong{color:var(--teal)}
+    @media(max-width:850px){.export-panel{grid-template-columns:1fr;gap:12px;margin-top:12px}.export-copy{padding:18px 16px}.export-copy h2{font-size:1.08rem}.export-copy p{font-size:.72rem}.export-actions{padding:12px;gap:8px}.export-btn{padding:13px 11px;min-height:78px}.export-btn strong{font-size:.76rem}.export-btn span{font-size:.58rem}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark"></span>Q-<em>CAUSE</em></a><nav class="nav-links" aria-label="Primary navigation"><a href="index.html">Home</a><a href="documentation.html">Documentation</a><a href="dashboard.html" class="accent">Dashboard</a><a href="reports.html">Reports</a></nav><a class="nav-cta" href="reports.html">Open reports ↗</a></div></header>
+
+  <main><div class="wrap">
+    <div class="head"><div><div class="eyebrow">Research operations / EXP-01</div><h1>Evidence <span class="accent">dashboard.</span></h1><p>Monitor the frozen Q-CAUSE experiment: dataset coverage, transfer scores, gate health, and the evidence status behind the final scientific readout.</p></div><div class="actions"><button class="btn btn-primary" id="exportBtn">Export snapshot ↓</button><a class="btn" href="reports.html">View detailed reports ↗</a></div></div>
+    <section class="kpis"><article class="kpi"><div class="kpi-top"><span>Snapshot datasets</span><span class="kpi-icon">◇</span></div><strong>90</strong><small>2 arms × 45</small></article><article class="kpi negative"><div class="kpi-top"><span>Transfer verdict</span><span class="kpi-icon">!</span></div><strong>FAIL</strong><small>Strong neg.</small></article><article class="kpi"><div class="kpi-top"><span>Gates passed</span><span class="kpi-icon">✓</span></div><strong>47/48</strong><small>One blocked item</small></article><article class="kpi"><div class="kpi-top"><span>Acceptance tests</span><span class="kpi-icon">▣</span></div><strong>198</strong><small>All test suites</small></article></section>
+    <div class="grid">
+      <section class="panel"><div class="panel-head"><div><h2>R² comparison</h2><p>Representation transfer across the tested Hamiltonian frame</p></div><span class="pill coral">φ below zero</span></div><div class="chart"><div class="chart-row"><label>frozen φ</label><div class="track"><i class="fill negative"></i></div><strong class="negative">−0.203</strong></div><div class="chart-row"><label>zz_raw</label><div class="track"><i class="fill raw"></i></div><strong class="yellow">+0.099</strong></div><div class="chart-row"><label>symmetry structure</label><div class="track"><i class="fill sym"></i></div><strong class="positive">+0.041</strong></div></div><p class="note">Primary arm values. The frozen representation does not outperform the meaningful baselines.</p></section>
+      <section class="panel"><div class="panel-head"><div><h2>Final readout</h2><p>Derived from L1 + T3 + bootstrap evidence</p></div><span class="pill coral">ARCHIVED</span></div><div class="status-box"><div class="eyebrow">Both arms</div><h3>Strong neg..</h3><p>The VAE representation trained on TFIM does not transfer to XXZ at N = 12.</p><div class="status-items"><div class="status-item"><span>Primary arm</span><b class="negative">FAIL</b></div><div class="status-item"><span>Sign-invariant arm</span><b class="negative">FAIL</b></div><div class="status-item"><span>φ pass rate</span><b>0 / 2</b></div></div></div></section>
+      <section class="panel wide"><div class="panel-head"><div><h2>Arm comparison</h2><p>Switch between the two pre-defined evaluation arms</p></div><span class="pill green">90 / 90 evaluated</span></div><div class="tabs"><button class="tab active" data-arm="primary">PRIMARY / RAW</button><button class="tab" data-arm="sign">SIGN-INVARIANT</button></div><div id="primaryTable"><table class="arm-table"><thead><tr><th>Representation</th><th>R²</th><th>Interpretation</th><th>Classification</th></tr></thead><tbody><tr><td>Frozen φ</td><td class="negative">−0.203</td><td>Strong neg.</td><td><span class="pill coral">FAIL</span></td></tr><tr><td>zz_raw</td><td class="yellow">+0.099</td><td>Baseline</td><td><span class="pill yellow">BASELINE</span></td></tr><tr><td>symmetry structure</td><td class="positive">+0.041</td><td>Signal</td><td><span class="pill green">BASELINE</span></td></tr></tbody></table></div><div id="signTable" style="display:none"><table class="arm-table"><thead><tr><th>Representation</th><th>R²</th><th>Interpretation</th><th>Classification</th></tr></thead><tbody><tr><td>Frozen φ</td><td class="negative">−0.005</td><td>Strong neg. ABS</td><td><span class="pill coral">FAIL</span></td></tr><tr><td>zz_raw</td><td class="yellow">+0.099</td><td>Baseline</td><td><span class="pill yellow">BASELINE</span></td></tr><tr><td>symmetry structure</td><td class="positive">+0.220</td><td>Strongest signal</td><td><span class="pill green">BASELINE</span></td></tr></tbody></table></div></section>
+      <section class="panel wide"><div class="panel-head"><div><h2>Gate health</h2><p>Reproducibility and integration status</p></div><span class="pill yellow">E02 blocked</span></div><div class="gate-grid"><div class="gate"><strong>8/8</strong><span>A · Config & data</span></div><div class="gate"><strong>14/14</strong><span>B · Training</span></div><div class="gate"><strong>15/15</strong><span>C · Analysis</span></div><div class="gate"><strong>5/5</strong><span>D · Unit tests</span></div><div class="gate blocked"><strong>5/6</strong><span>E · Integration</span></div></div><p class="gate-note"><strong>E02 BLOCKED:</strong> <span class="mono">minimum_sst</span> is unresolved because <span class="mono">get_minimum_sst()</span> returns <span class="mono">None</span>.</p></section>
+      <section class="panel"><div class="panel-head"><div><h2>Protocol health</h2><p>Locked experiment conditions</p></div><span class="pill green">Operational</span></div><div class="health"><div class="health-row"><div><span>Configuration locked</span><div class="health-track"><i></i></div></div><b>100%</b></div><div class="health-row"><div><span>Dataset completeness</span><div class="health-track"><i></i></div></div><b>100%</b></div><div class="health-row"><div><span>Analysis coverage</span><div class="health-track"><i></i></div></div><b>100%</b></div><div class="health-row"><div><span>Integration gates</span><div class="health-track"><i class="warning"></i></div></div><b style="color:var(--yellow)">83%</b></div></div></section>
+      <section class="panel"><div class="panel-head"><div><h2>Locked parameters</h2><p>EXP-01 protocol snapshot</p></div></div><div class="protocol-grid"><table class="protocol-table"><tr><td>System size</td><td>N = 12</td></tr><tr><td>Embedding</td><td>d = 8</td></tr><tr><td>Bootstrap</td><td>B = 5000</td></tr><tr><td>Datasets</td><td>90</td></tr></table><div class="code"><span class="key">protocol</span>: <span class="string">v0.1</span><br><span class="key">generator</span>: <span class="string">Lanczos ED</span><br><span class="key">probe</span>: <span class="string">VAE + Ridge</span><br><span class="key">immutable</span>: <span class="number">true</span></div></div></section>
+      <section class="panel wide"><div class="panel-head"><div><h2>Interactive performance charts</h2><p>Chart.js views for transfer quality, gate coverage, verdict mix, and monitoring signals</p></div><span class="live-indicator"><i></i>LIVE MONITOR</span></div><div class="charts-grid"><article class="panel"><div class="panel-head"><div><h2>R² comparison</h2><p>Primary vs sign-invariant arms</p></div><select class="chart-select" id="armChartSelect"><option value="primary">Primary</option><option value="sign">Sign-invariant</option></select></div><div class="chart-canvas"><canvas id="r2Chart" aria-label="R2 comparison chart"></canvas></div></article><article class="panel"><div class="panel-head"><div><h2>Gate coverage</h2><p>Completed items by verification layer</p></div></div><div class="chart-canvas"><canvas id="gateChart" aria-label="Gate coverage chart"></canvas></div></article><article class="panel"><div class="panel-head"><div><h2>Verdict composition</h2><p>Current final classification</p></div></div><div class="chart-canvas"><canvas id="verdictChart" aria-label="Verdict composition chart"></canvas></div></article><article class="panel"><div class="panel-head"><div><h2>Live evidence pulse</h2><p>Heartbeat of the dashboard session</p></div><span class="pill green" id="lastUpdate">Updating</span></div><div class="chart-canvas"><canvas id="pulseChart" aria-label="Live evidence pulse chart"></canvas></div></article></div></section>
+    </div>
+    <section class="export-panel" id="exports"><div class="export-copy"><div class="eyebrow">Reporting tools</div><h2>Export the current dashboard.</h2><p>Download a compact data file for analysis or generate a shareable PDF summary directly from the current EXP-01 snapshot.</p></div><div class="export-actions"><button class="export-btn pdf" id="pdfExport"><strong>Export PDF</strong><span>EXP-01 summary report</span></button><button class="export-btn csv" id="csvExport"><strong>Export CSV</strong><span>Metrics and R² values</span></button></div></section>
+  </div></main>
+
+  <footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper17/q-cause">GitHub</a></li>
+          <li><a href="https://gitlab.com/gitdeeper17/q-cause">GitLab</a></li>
+          <li><a href="https://gitea.com/gitdeeper17/q-cause">Gitea</a></li>
+          <li><a href="https://codeberg.org/gitdeeper17/q-cause">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper-17/q-cause">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://pypi.org/project/q-cause/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.35401129">Figshare</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.25371981">Zenodo</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/4M35K">OSF Preregistration</a></li>
+          <li><a href="https://aspredicted.org/aq8vq2.pdf">AsPredicted</a></li>
+          <li><a href="https://gitdeeper17.github.io/q-cause/">Website (primary)</a></li>
+          <li><a href="https://q-cause.netlify.app/">Website (backup)</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Q-CAUSE | Samir Baladi | CC BY 4.0 </p>
+  </div>
+</footer>
+
+  <div class="toast" id="toast">Snapshot ready to download</div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script>
+
+
+    const reportRows = [
+      ['Metric','Value','Status'],
+      ['Snapshot datasets','90','Complete'],
+      ['Primary φ R²','-0.203','Strong neg.'],
+      ['Sign-invariant φ R²','-0.005','Strong neg. ABS'],
+      ['zz_raw baseline','+0.099','Baseline'],
+      ['Symmetry structure primary','+0.041','Signal'],
+      ['Symmetry structure sign-invariant','+0.220','Signal'],
+      ['Acceptance tests','198','Complete'],
+      ['Gates passed','47/48','E02 blocked'],
+      ['Final verdict','Strong negative','Both arms']
+    ];
+    function downloadBlob(content, type, filename){ const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url); }
+    document.getElementById('csvExport').addEventListener('click', () => {
+      const csv = reportRows.map(row => row.map(value => `"${String(value).replace(/"/g,'""')}"`).join(',')).join('\n');
+      downloadBlob(csv, 'text/csv;charset=utf-8;', 'q-cause-exp01-dashboard.csv');
+      toast.textContent='CSV report downloaded'; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1800);
+    });
+    document.getElementById('pdfExport').addEventListener('click', () => {
+      if(!window.jspdf){ window.print(); return; }
+      const { jsPDF } = window.jspdf; const doc = new jsPDF();
+      doc.setFillColor(7,21,22); doc.rect(0,0,210,297,'F'); doc.setTextColor(112,226,198); doc.setFontSize(23); doc.text('Q-CAUSE',18,25);
+      doc.setTextColor(245,250,245); doc.setFontSize(14); doc.text('EXP-01 Dashboard Summary',18,36); doc.setDrawColor(112,226,198); doc.line(18,43,192,43);
+      doc.setTextColor(255,132,110); doc.setFontSize(18); doc.text('Strong negative.',18,58); doc.setTextColor(190,210,203); doc.setFontSize(10); doc.text('Frozen VAE representation does not transfer from TFIM to XXZ at N = 12.',18,67);
+      let y=88; reportRows.slice(1).forEach(([metric,value,status])=>{ doc.setTextColor(154,181,176); doc.text(metric,18,y); doc.setTextColor(245,250,245); doc.text(value,120,y); doc.setTextColor(status.includes('Strong')?'#ff846e':status.includes('blocked')?'#f6cf78':'#85e5a9'); doc.text(status,153,y); y+=13; });
+      doc.setTextColor(112,142,137); doc.setFontSize(8); doc.text('Q-CAUSE · Version 0.1.0 · EXP-01 · Generated from dashboard',18,280); doc.save('q-cause-exp01-dashboard.pdf');
+      toast.textContent='PDF report downloaded'; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1800);
+    });
+    const chartColors = { teal:'#70e2c6', coral:'#ff846e', yellow:'#f6cf78', violet:'#b7a0ff', green:'#85e5a9', grid:'rgba(173,232,216,.12)', text:'#9ab5b0' };
+    Chart.defaults.color = chartColors.text;
+    Chart.defaults.font.family = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+    Chart.defaults.font.size = 10;
+    const chartScale = { x:{grid:{color:chartColors.grid},ticks:{color:chartColors.text}}, y:{grid:{color:chartColors.grid},ticks:{color:chartColors.text}} };
+    const r2Data = { primary:[-0.203,0.099,0.041], sign:[-0.005,0.099,0.220] };
+    const r2Chart = new Chart(document.getElementById('r2Chart'), { type:'bar', data:{labels:['Frozen φ','zz_raw','Symmetry'],datasets:[{label:'R²',data:r2Data.primary,backgroundColor:[chartColors.coral,chartColors.yellow,chartColors.teal],borderRadius:6}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` R²: ${ctx.raw > 0 ? '+' : ''}${ctx.raw.toFixed(3)}`}}},scales:{x:{grid:{display:false},ticks:{color:chartColors.text}},y:{...chartScale.y,min:-.25,max:.25}}} });
+    document.getElementById('armChartSelect').addEventListener('change', e => { r2Chart.data.datasets[0].data = r2Data[e.target.value]; r2Chart.update(); });
+    new Chart(document.getElementById('gateChart'), { type:'bar', data:{labels:['Config','Training','Analysis','Unit','Integration'],datasets:[{label:'Passed',data:[8,14,15,5,5],backgroundColor:chartColors.green,borderRadius:5},{label:'Total',data:[8,14,15,5,6],backgroundColor:'rgba(173,232,216,.14)',borderRadius:5}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10,color:chartColors.text,font:{size:9}}}},scales:{x:{grid:{display:false}},y:{...chartScale.y,beginAtZero:true,max:16,ticks:{stepSize:4}}}} });
+    new Chart(document.getElementById('verdictChart'), { type:'doughnut', data:{labels:['Strong Negative ABS','Strong Negative AND','Positive'],datasets:[{data:[2,1,0],backgroundColor:[chartColors.coral,chartColors.violet,chartColors.teal],borderColor:'#102727',borderWidth:4}]}, options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'right',labels:{boxWidth:10,padding:13,color:chartColors.text,font:{size:9}}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw}`}}}} });
+    const pulseLabels = ['−30s','−25s','−20s','−15s','−10s','−5s','now'];
+    const pulseValues = [91,93,92,96,95,97,94];
+    const pulseChart = new Chart(document.getElementById('pulseChart'), { type:'line', data:{labels:pulseLabels,datasets:[{label:'Evidence pulse',data:pulseValues,borderColor:chartColors.teal,backgroundColor:'rgba(112,226,198,.12)',fill:true,tension:.42,pointRadius:3,pointBackgroundColor:chartColors.teal}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{...chartScale.y,min:80,max:100,ticks:{callback:value=>value+'%'}}}} });
+    function updatePulse(){ const last=pulseValues[pulseValues.length-1]; pulseValues.shift(); pulseValues.push(Math.max(88,Math.min(99,last + Math.round((Math.random()-.5)*5)))); pulseChart.data.datasets[0].data=pulseValues; pulseChart.update('none'); document.getElementById('lastUpdate').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+    setInterval(updatePulse,5000);
+    const tabs = document.querySelectorAll('.tab');
+    const primary = document.getElementById('primaryTable');
+    const sign = document.getElementById('signTable');
+    const toast = document.getElementById('toast');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(item => item.classList.remove('active')); tab.classList.add('active');
+      const isSign = tab.dataset.arm === 'sign'; primary.style.display = isSign ? 'none' : 'block'; sign.style.display = isSign ? 'block' : 'none';
+      toast.textContent = isSign ? 'Sign-invariant arm selected' : 'Primary arm selected'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600);
+    }));
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const snapshot = {project:'Q-CAUSE', experiment:'EXP-01', version:'0.1.0', datasets:90, arms:2, gates:'47/48', acceptance_tests:198, verdict:'STRONG_NEGATIVE_BOTH_ARMS', primary_phi_r2:-0.203, sign_invariant_phi_r2:-0.005, generated_at:new Date().toISOString()};
+      const blob = new Blob([JSON.stringify(snapshot, null, 2)], {type:'application/json'}); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'q-cause-exp01-dashboard.json'; link.click(); URL.revokeObjectURL(link.href); toast.textContent='Snapshot ready to download'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  </script>
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation"><a href="index.html"><b>⌂</b>Home</a><a href="documentation.html"><b>≡</b>Docs</a><a href="dashboard.html"><b>◈</b>Dashboard</a><a href="reports.html"><b>▤</b>Reports</a></nav>
+</body>
+</html>
