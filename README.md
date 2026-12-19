@@ -6,7 +6,7 @@
 
 *A research framework for transferable representations across quantum Hamiltonian families, with frozen protocols, hash-verified artifacts and dual-verdict classification.*
 
-[![Version](https://img.shields.io/badge/Version-0.1.0%20EXP--01-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.2.0--dev%20(EXP--01%20%2B%20EXP--02)-orange)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-EXP--01%20complete-brightgreen)](PROJECT.md)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25371981-orange)](https://doi.org/10.5281/zenodo.25371981)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35401129-blue)](https://doi.org/10.6084/m9.figshare.35401129)
@@ -103,6 +103,29 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 | **v0.1** | EXP-01: 16 references, 90 snapshots, VAE, linear probe, baselines, bootstrap, 198 tests, figures | **Current** | [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) |
 | **v0.2** | Planned: N = 16 (sparse ED), N = 20 (DMRG) | Deferred | n/a |
 | **v0.3** | Planned: EXP-02 (phase discrimination), EXP-03 (zero-shot observable transfer) | Deferred | n/a |
+
+## EXP-02 — Measurement-Basis Interventions (in progress)
+
+**Status:** RUN-01/02/03 complete (φ extraction). RUN-04/05/06 pending.
+
+**Design:** 6-stage pipeline. 16 configs (5 TFIM + 11 XXZ), 4 bases (Z, X, Y, rot).
+3 conditions (S→S, S→T, T→T). Frozen protocol `exp02_locked.yaml`
+(SHA-256 `112fe0ca...`, unchanged).
+
+**Delivered so far:**
+
+| RUN | Unit | Output | pytest | Status |
+|---|---|---|---|---|
+| RUN-01 | `run_01_generate_all_bases.py` | 64 snapshots | — | DONE |
+| RUN-02 | `run_02_train_vaes.py` | 8 VAEs | — | DONE |
+| RUN-03 | `run_03_extract_phi.py` | 64 φ NPZ | 13/13 | DONE |
+| RUN-04 | `run_04_ridge_mse.py` | MSE grid + τ | — | PENDING |
+| RUN-05 | `run_05_bootstrap.py` | CIs + Bonferroni | — | PENDING |
+| RUN-06 | `run_06_h3.py` | H3 + tables | — | PENDING |
+
+**Total exp02 tests:** 166 passed (48.18s).
+
+See `exp02/research/runs_log.md` for the full pipeline and `exp02/README.md` for operational details.
 
 ## Experiment design
 
@@ -524,6 +547,15 @@ Q-CAUSE/
 | L6 | Single Hamiltonian pair | TFIM to XXZ only. |
 | L7 | Unresolved gate | E02 is BLOCKED because `minimum_sst` is unresolved. |
 | L8 | No generalisation | Results do not generalise beyond the 90 datasets. |
+
+
+> **Methodological note (EXP01-MF-001):** The EXP-01 analysis path
+> (`train_and_bootstrap_lp()`) selects the Ridge α on the full training
+> Δ grid before leave-one-out cross-validation. The evaluation is
+> therefore not a strict nested LOO-CV. The reported R² values are
+> correct for the α used. See `PROJECT.md` §"Methodological Findings"
+> for details. EXP-02 does not inherit this issue.
+
 
 ## Citation
 

@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use Q-CAUSE in your research, please cite it as below."
+title: "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments"
+type: software
+version: "0.2.0-dev"
+date-released: "2026-12-18"
+doi: "10.6084/m9.figshare.35401129"
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35401129"
+    description: "Figshare (published)"
+  - type: doi
+    value: "10.5281/zenodo.25371981"
+    description: "Zenodo (reserved)"
+  - type: url
+    value: "https://aspredicted.org/aq8vq2.pdf"
+    description: "AsPredicted pre-registration #332,897"
+  - type: doi
+    value: "10.17605/OSF.IO/4M35K"
+    description: "OSF pre-registration"
+license: "MIT OR CC-BY-4.0"
+authors:
+  - family-names: "Baladi"
+    given-names: "Samir"
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+    email: "gitdeeper@gmail.com"
+keywords:
+  - quantum physics
+  - machine learning
+  - unsupervised learning
+  - transfer learning
+  - variational autoencoder
+  - VAE
+  - order parameter
+  - XXZ model
+  - TFIM
+  - representation learning
+  - negative result
+  - measurement framework
+repository-code: "https://github.com/gitdeeper17/q-cause"
+url: "https://gitdeeper17.github.io/q-cause/"

@@ -1,0 +1,74 @@
+{
+  "S_to_T_vs_T_to_T": {
+    "xxz_2.25": {
+      "X": {
+        "point": 0.02739669831880276,
+        "ci_low": 0.02307637323999208,
+        "ci_high": 0.031861122809682736,
+        "ci_low_bonf": 0.022202702551291635,
+        "ci_high_bonf": 0.032740653727370055,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.02742037254808642,
+        "delta_dist_std": 0.002251237001498822
+      },
+      "Y": {
+        "point": 0.028160878579123652,
+        "ci_low": 0.023686894625420098,
+        "ci_high": 0.03253189622655048,
+        "ci_low_bonf": 0.02272558093055151,
+        "ci_high_bonf": 0.03364916280396856,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.028198941731385322,
+        "delta_dist_std": 0.0022602916266954536
+      },
+      "rot": {
+        "point": 0.01539129501387207,
+        "ci_low": 0.010948315504078689,
+        "ci_high": 0.01992737789097148,
+        "ci_low_bonf": 0.009823125628752075,
+        "ci_high_bonf": 0.020836406269476526,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.015443211249894234,
+        "delta_dist_std": 0.002338017961511529
+      }
+    },
+    "xxz_2.50": {
+      "X": {
+        "point": 0.0374079008823783,
+        "ci_low": 0.03251062821845826,
+        "ci_high": 0.042512322783997095,
+        "ci_low_bonf": 0.03147279814547143,
+        "ci_high_bonf": 0.043666511030323575,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.03744289396977305,
+        "delta_dist_std": 0.002546726674225315
+      },
+      "Y": {
+        "point": 0.037325368778486856,
+        "ci_low": 0.03234835871862965,
+        "ci_high": 0.042435281717873856,
+        "ci_low_bonf": 0.031009677638946537,
+        "ci_high_bonf": 0.04348371719595842,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.037308726568599064,
+        "delta_dist_std": 0.0025618806721274135
+      },
+      "rot": {
+        "point": 0.02004649592438329,
+        "ci_low": 0.01502654460189158,
+        "ci_high": 0.025395431413851883,
+        "ci_low_bonf": 0.013833140960975864,
+        "ci_high_bonf": 0.026586116995036477,
+        "classification": "Positive",
+        "classification_bonf": "Positive",
+        "delta_dist_mean": 0.02011271945694233,
+        "delta_dist_std": 0.0026440051358432187
+      }
+    }
+  }
+}

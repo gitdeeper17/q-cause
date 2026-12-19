@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "title": "Q-CAUSE v0.2.0: Measurement-Basis Interventions (EXP-02)",
+    "upload_type": "dataset",
+    "description": "EXP-02 of Q-CAUSE: measurement-basis interventions across TFIM/XXZ Hamiltonian families. 64 raw snapshots, 8 frozen VAEs, 64 φ representations, 80 MSE values, 60 bootstrap distributions, 6 H3 primary Δ distributions. 216 tests passing. Frozen protocol SHA-256 112fe0ca... (unchanged). H3 primary (Δ_source = τ_S2T − τ_T2T): 6/6 Positive after Bonferroni (range +1.54e-02 to +3.74e-02). H1-B primary (S→T alone): Inconclusive after Bonferroni. Exploratory H3 contrasts deferred (disjoint held-out).",
+    "creators": [
+      {
+        "name": "Baladi, Samir",
+        "affiliation": "Ronin Institute / Rite of Renaissance",
+        "orcid": "0009-0003-8903-0029"
+      }
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "version": "0.2.0",
+    "publication_date": "2026-12-19",
+    "related_identifiers": [
+      {"relation": "isSupplementTo", "identifier": "10.5281/zenodo.25371981", "scheme": "doi"},
+      {"relation": "isSupplementTo", "identifier": "10.6084/m9.figshare.35401129", "scheme": "doi"},
+      {"relation": "isSupplementTo", "identifier": "10.17605/OSF.IO/4M35K", "scheme": "doi"}
+    ],
+    "keywords": [
+      "quantum machine learning",
+      "variational autoencoder",
+      "representation transfer",
+      "TFIM",
+      "XXZ",
+      "measurement basis",
+      "reproducibility",
+      "causal attribution"
+    ]
+  }
+}

@@ -1,0 +1,598 @@
+{
+  "S_to_S": {
+    "tfim_1.50": {
+      "tau_test": {
+        "X": {
+          "point": -3.5484859704530094e-05,
+          "ci_low": -4.019392207491565e-05,
+          "ci_high": -3.072462058673637e-05,
+          "ci_low_bonf": -4.137933473424879e-05,
+          "ci_high_bonf": -2.964936396656009e-05,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": 5.668998236414002e-06,
+          "ci_low": -2.912471969622957e-07,
+          "ci_high": 1.1540407354627263e-05,
+          "ci_low_bonf": -1.869352499378688e-06,
+          "ci_high_bonf": 1.3065474780736305e-05,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "rot": {
+          "point": -3.0405190484863076e-05,
+          "ci_low": -3.582125043576124e-05,
+          "ci_high": -2.4955767909010147e-05,
+          "ci_low_bonf": -3.706063013783053e-05,
+          "ci_high_bonf": -2.3756201533127647e-05,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_train": {
+        "X": {
+          "point": -0.0017036846903012695,
+          "ci_low": -0.001837381726210951,
+          "ci_high": -0.00157841428236473,
+          "ci_low_bonf": -0.0018635468861105656,
+          "ci_high_bonf": -0.0015520832753779738,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.032266662842725384,
+          "ci_low": -0.03394067939792988,
+          "ci_high": -0.030565196958941943,
+          "ci_low_bonf": -0.034293441091197134,
+          "ci_high_bonf": -0.03024983130709812,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.002453129096574229,
+          "ci_low": -0.0026562954561132474,
+          "ci_high": -0.0022541297298563807,
+          "ci_low_bonf": -0.002698387083553527,
+          "ci_high_bonf": -0.0022134285804355576,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_aligned": {
+        "X": {
+          "point": -0.00013589753230255116,
+          "ci_low": -0.00014592190466234718,
+          "ci_high": -0.0001258675163673102,
+          "ci_low_bonf": -0.00014885072861383158,
+          "ci_high_bonf": -0.00012418593501812786,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": 0.00018113078057033924,
+          "ci_low": 0.00017249515718944833,
+          "ci_high": 0.00018963241160361075,
+          "ci_low_bonf": 0.00017069748985369993,
+          "ci_high_bonf": 0.00019124565722398283,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "rot": {
+          "point": -1.885019189915569e-05,
+          "ci_low": -2.5821816212546202e-05,
+          "ci_high": -1.1825273471804075e-05,
+          "ci_low_bonf": -2.7448819877105493e-05,
+          "ci_high_bonf": -1.038173951066999e-05,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_interaction": {
+        "X": {
+          "point": 0.0016032720177032481,
+          "ci_low": 0.001477523918371057,
+          "ci_high": 0.0017363469990639068,
+          "ci_low_bonf": 0.0014501389043977614,
+          "ci_high_bonf": 0.001765422346887138,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "Y": {
+          "point": 0.032442124625059306,
+          "ci_low": 0.03073742860875579,
+          "ci_high": 0.034115949376532326,
+          "ci_low_bonf": 0.03042756161545977,
+          "ci_high_bonf": 0.03446802091634161,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "rot": {
+          "point": 0.002464684095159937,
+          "ci_low": 0.002265273347069335,
+          "ci_high": 0.002668865857576897,
+          "ci_low_bonf": 0.00222523771091298,
+          "ci_high_bonf": 0.0027090861038084457,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        }
+      }
+    }
+  },
+  "S_to_T": {
+    "xxz_2.25": {
+      "tau_test": {
+        "X": {
+          "point": -0.004323879810584182,
+          "ci_low": -0.008347787156421113,
+          "ci_high": -0.00017220453688454997,
+          "ci_low_bonf": -0.009104599644511803,
+          "ci_high_bonf": 0.0007715349172641069,
+          "classification": "Negative",
+          "classification_bonf": "Inconclusive"
+        },
+        "Y": {
+          "point": -0.0037180864841508095,
+          "ci_low": -0.007739665032123218,
+          "ci_high": 0.00037113767523745634,
+          "ci_low_bonf": -0.00865677615275907,
+          "ci_high_bonf": 0.0010784420231359166,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "rot": {
+          "point": -0.0018417842120965109,
+          "ci_low": -0.005986249952783508,
+          "ci_high": 0.0023111074266838564,
+          "ci_low_bonf": -0.006961861737955202,
+          "ci_high_bonf": 0.0033835099298711057,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        }
+      },
+      "tau_train": {
+        "X": {
+          "point": -0.007573007994392689,
+          "ci_low": -0.013180668444457677,
+          "ci_high": -0.001947503609116554,
+          "ci_low_bonf": -0.014383082507880368,
+          "ci_high_bonf": -0.0008790142229174754,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.03095945771799083,
+          "ci_low": -0.041626590082466663,
+          "ci_high": -0.020441822235553565,
+          "ci_low_bonf": -0.044129049055573064,
+          "ci_high_bonf": -0.018250450291693258,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.01649049371119931,
+          "ci_low": -0.022126980565367122,
+          "ci_high": -0.01102249143448239,
+          "ci_low_bonf": -0.0233200928720201,
+          "ci_high_bonf": -0.00976585784957707,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_aligned": {
+        "X": {
+          "point": -0.02087869303157787,
+          "ci_low": -0.02852638750603185,
+          "ci_high": -0.013291459301113485,
+          "ci_low_bonf": -0.03018953777635514,
+          "ci_high_bonf": -0.011145725233108491,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.04468998049581669,
+          "ci_low": -0.05840433572818421,
+          "ci_high": -0.03131737117764072,
+          "ci_low_bonf": -0.06110913466108693,
+          "ci_high_bonf": -0.02836577939275371,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.00494155384875957,
+          "ci_low": -0.008439267865344265,
+          "ci_high": -0.001374779915858558,
+          "ci_low_bonf": -0.009321309914413213,
+          "ci_high_bonf": -0.0004368647872548026,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_interaction": {
+        "X": {
+          "point": -0.008981805226601,
+          "ci_low": -0.01657432976278128,
+          "ci_high": -0.0014750068183643583,
+          "ci_low_bonf": -0.018500538296364135,
+          "ci_high_bonf": -2.1774942411013192e-05,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.01001243629367505,
+          "ci_low": -0.027252395397651903,
+          "ci_high": 0.008150784439949627,
+          "ci_low_bonf": -0.0316160114075577,
+          "ci_high_bonf": 0.012345910278036488,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "rot": {
+          "point": 0.013390724074536245,
+          "ci_low": 0.006703634374032412,
+          "ci_high": 0.0203042214278323,
+          "ci_low_bonf": 0.005345660914710021,
+          "ci_high_bonf": 0.021618435327810118,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        }
+      }
+    },
+    "xxz_2.50": {
+      "tau_test": {
+        "X": {
+          "point": -0.0036870745251893354,
+          "ci_low": -0.00809088070304304,
+          "ci_high": 0.0007838542838409221,
+          "ci_low_bonf": -0.008994987494535835,
+          "ci_high_bonf": 0.0017833276579105502,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "Y": {
+          "point": -0.004164409906171748,
+          "ci_low": -0.008680781950437621,
+          "ci_high": 0.0003515391814750777,
+          "ci_low_bonf": -0.009767613886249278,
+          "ci_high_bonf": 0.0014479262404902967,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "rot": {
+          "point": -0.0007455489617867783,
+          "ci_low": -0.005447795964470203,
+          "ci_high": 0.0039157258112100584,
+          "ci_low_bonf": -0.006371388555110108,
+          "ci_high_bonf": 0.0049625479454006825,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        }
+      },
+      "tau_train": {
+        "X": {
+          "point": -0.002037171774813818,
+          "ci_low": -0.00810608554651136,
+          "ci_high": 0.004291857475596533,
+          "ci_low_bonf": -0.009446733177606189,
+          "ci_high_bonf": 0.005933055011796459,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "Y": {
+          "point": -0.036787711898297104,
+          "ci_low": -0.04887083380907376,
+          "ci_high": -0.02495052503088631,
+          "ci_low_bonf": -0.05193228369229812,
+          "ci_high_bonf": -0.022360088478956146,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.02069694472485307,
+          "ci_low": -0.02688846856077515,
+          "ci_high": -0.014521134593520014,
+          "ci_low_bonf": -0.028197297589051252,
+          "ci_high_bonf": -0.013300178864032243,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_aligned": {
+        "X": {
+          "point": -0.025448896910091206,
+          "ci_low": -0.03353156487841064,
+          "ci_high": -0.017101876968892253,
+          "ci_low_bonf": -0.035240066478640523,
+          "ci_high_bonf": -0.014886556648093222,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.047961253038327385,
+          "ci_low": -0.06287381162710842,
+          "ci_high": -0.03279895566744429,
+          "ci_low_bonf": -0.06596789462067834,
+          "ci_high_bonf": -0.02947711500195005,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.0036889545508956884,
+          "ci_low": -0.007676241084230989,
+          "ci_high": 0.0003892348907754845,
+          "ci_low_bonf": -0.008482450488922131,
+          "ci_high_bonf": 0.0011891987160584233,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        }
+      },
+      "tau_interaction": {
+        "X": {
+          "point": -0.01972465061008805,
+          "ci_low": -0.028153952359342295,
+          "ci_high": -0.011650813986003164,
+          "ci_low_bonf": -0.030427225897405766,
+          "ci_high_bonf": -0.009790652007114183,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.007009131233858534,
+          "ci_low": -0.02631712460919279,
+          "ci_high": 0.01288108490121209,
+          "ci_low_bonf": -0.030885115719453522,
+          "ci_high_bonf": 0.01754483197334699,
+          "classification": "Inconclusive",
+          "classification_bonf": "Inconclusive"
+        },
+        "rot": {
+          "point": 0.017753539135744158,
+          "ci_low": 0.010084700928285598,
+          "ci_high": 0.025172090540199508,
+          "ci_low_bonf": 0.008804680606595236,
+          "ci_high_bonf": 0.026882255206073548,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        }
+      }
+    }
+  },
+  "T_to_T": {
+    "xxz_2.25": {
+      "tau_test": {
+        "X": {
+          "point": -0.0317442523586706,
+          "ci_low": -0.03349844408187847,
+          "ci_high": -0.029885812629983462,
+          "ci_low_bonf": -0.03390217521043945,
+          "ci_high_bonf": -0.02947491450152774,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.03191702821553614,
+          "ci_low": -0.03367827101394402,
+          "ci_high": -0.0301214551203162,
+          "ci_low_bonf": -0.03415574746317606,
+          "ci_high_bonf": -0.02973752876110809,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.017284995461990745,
+          "ci_low": -0.019022550171554464,
+          "ci_high": -0.01563159328035178,
+          "ci_low_bonf": -0.01936506871845252,
+          "ci_high_bonf": -0.015190521764679056,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_train": {
+        "X": {
+          "point": -0.2547392494221579,
+          "ci_low": -0.2697999976697012,
+          "ci_high": -0.23988774897810364,
+          "ci_low_bonf": -0.273427848714394,
+          "ci_high_bonf": -0.23672516231861918,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.098475519233265,
+          "ci_low": -0.10784787971953651,
+          "ci_high": -0.08908655180885958,
+          "ci_low_bonf": -0.10985256974162516,
+          "ci_high_bonf": -0.08734306200911242,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.08338166303113731,
+          "ci_low": -0.08835939625760678,
+          "ci_high": -0.07833317173838909,
+          "ci_low_bonf": -0.08932979438915885,
+          "ci_high_bonf": -0.0773073517327165,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_aligned": {
+        "X": {
+          "point": -0.017986987055806015,
+          "ci_low": -0.01914275291213536,
+          "ci_high": -0.01678990362883042,
+          "ci_low_bonf": -0.01942195034744926,
+          "ci_high_bonf": -0.016518160286477547,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.01975005753208863,
+          "ci_low": -0.021028372491592024,
+          "ci_high": -0.018441483814194897,
+          "ci_low_bonf": -0.021271024956156757,
+          "ci_high_bonf": -0.018161716010593187,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.01779204820159576,
+          "ci_low": -0.019239650299062352,
+          "ci_high": -0.016373935486314467,
+          "ci_low_bonf": -0.01951265384065472,
+          "ci_high_bonf": -0.016040719177630326,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_interaction": {
+        "X": {
+          "point": 0.2684965147250225,
+          "ci_low": 0.25339443009121376,
+          "ci_high": 0.28366222768921207,
+          "ci_low_bonf": 0.2500562378617791,
+          "ci_high_bonf": 0.28708885977408305,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "Y": {
+          "point": 0.11064248991671248,
+          "ci_low": 0.10114179043342036,
+          "ci_high": 0.12017152774643058,
+          "ci_low_bonf": 0.09938026460068007,
+          "ci_high_bonf": 0.12201161612368763,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "rot": {
+          "point": 0.08287461029153229,
+          "ci_low": 0.07762848879919977,
+          "ci_high": 0.08811571241072169,
+          "ci_low_bonf": 0.0764779865784439,
+          "ci_high_bonf": 0.08914020829013122,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        }
+      }
+    },
+    "xxz_2.50": {
+      "tau_test": {
+        "X": {
+          "point": -0.041129968494962386,
+          "ci_low": -0.04328057411517216,
+          "ci_high": -0.03899406178837561,
+          "ci_low_bonf": -0.0437748170740438,
+          "ci_high_bonf": -0.038526273312986685,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.04147313647477081,
+          "ci_low": -0.043574752526468884,
+          "ci_high": -0.03937415131936022,
+          "ci_low_bonf": -0.04407527073239592,
+          "ci_high_bonf": -0.03882339921074986,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.020858268418729106,
+          "ci_low": -0.022849019754556842,
+          "ci_high": -0.018752679383776123,
+          "ci_low_bonf": -0.02336391202953688,
+          "ci_high_bonf": -0.018248499825476234,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_train": {
+        "X": {
+          "point": -0.2669692598675235,
+          "ci_low": -0.283677460912317,
+          "ci_high": -0.24973701986165972,
+          "ci_low_bonf": -0.28698298879069056,
+          "ci_high_bonf": -0.24581814811056704,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.08356232126641719,
+          "ci_low": -0.09290175971443605,
+          "ci_high": -0.07431051085323498,
+          "ci_low_bonf": -0.09497827369542657,
+          "ci_high_bonf": -0.07232550772988208,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.1076180865609021,
+          "ci_low": -0.11350604470633209,
+          "ci_high": -0.10188121510846333,
+          "ci_low_bonf": -0.11466500485061555,
+          "ci_high_bonf": -0.10050931793662073,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_aligned": {
+        "X": {
+          "point": -0.02372555556952505,
+          "ci_low": -0.02511849085839884,
+          "ci_high": -0.02235521564575253,
+          "ci_low_bonf": -0.02541455324240336,
+          "ci_high_bonf": -0.02205368214092217,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "Y": {
+          "point": -0.026721903802904068,
+          "ci_low": -0.028212361314900857,
+          "ci_high": -0.025230023686930492,
+          "ci_low_bonf": -0.02853058632524642,
+          "ci_high_bonf": -0.02489221474078595,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        },
+        "rot": {
+          "point": -0.022498532286495156,
+          "ci_low": -0.024159156166000933,
+          "ci_high": -0.02087019027153125,
+          "ci_low_bonf": -0.024531382714533582,
+          "ci_high_bonf": -0.020518635029937223,
+          "classification": "Negative",
+          "classification_bonf": "Negative"
+        }
+      },
+      "tau_interaction": {
+        "X": {
+          "point": 0.2843736727929609,
+          "ci_low": 0.2671854787558695,
+          "ci_high": 0.30110368367443685,
+          "ci_low_bonf": 0.26350185989412195,
+          "ci_high_bonf": 0.30433591320435716,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "Y": {
+          "point": 0.09831355393828393,
+          "ci_low": 0.08888241096861241,
+          "ci_high": 0.10762758250111214,
+          "ci_low_bonf": 0.08693681473727148,
+          "ci_high_bonf": 0.10983430645700379,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        },
+        "rot": {
+          "point": 0.10597782269313606,
+          "ci_low": 0.09992104757003759,
+          "ci_high": 0.11189254792886004,
+          "ci_low_bonf": 0.09861408673189588,
+          "ci_high_bonf": 0.11323215911087477,
+          "classification": "Positive",
+          "classification_bonf": "Positive"
+        }
+      }
+    }
+  }
+}

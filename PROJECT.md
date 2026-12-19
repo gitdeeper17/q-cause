@@ -37,7 +37,7 @@ The program is organized into experiments:
 
 - **EXP-01** (COMPLETE): bounded internal-extrapolation test on 1D XXZ using
   a frozen representation learned unsupervised from 1D TFIM snapshots.
-- **EXP-02** (planned): phase discrimination across the Néel/Gapless
+- **EXP-02** (complete, 2026-12-19): measurement-basis interventions across TFIM/XXZ. 64 snapshots, 8 VAEs, 64 φ, 80 MSE, 60 bootstrap dists, 6 H3 dists. 216 tests passing. H3 primary: 6/6 Positive after Bonferroni.
   transition with a held-out Gapless point.
 - **EXP-03** (planned): zero-shot observable transfer, once a Hamiltonian
   pair with matched target observables is defined.
@@ -301,3 +301,34 @@ Plus `target_trained_oracle` (upper reference only, excluded from family).
 - **v0.2** (2026-12-18): execution complete for EXP-01. All open items
   resolved. Status LOCKED. Scientific result recorded: Strong negative
   (both arms). E02 BLOCKED (documented gap).
+
+---
+
+## Methodological Findings
+
+### EXP01-MF-001 — LOO-CV and α selection
+
+**Date:** 2026-12-19
+**Status:** Recorded
+
+**Finding:** The EXP-01 analysis path uses `train_and_bootstrap_lp()`,
+not `run_loo_nested_cv()`.
+
+The α for the Ridge probe is selected on the full XXZ training Δ grid
+(9 values) before leave-one-out (LOO) cross-validation is performed.
+
+**Consequence:** LOO predictions are not a fully independent evaluation
+of hyperparameter selection. The α used for each fold was selected using
+all 9 Δ values, including the Δ held out in that fold.
+
+**Impact:** The main result (strong negative) remains. The R² values
+reported are correct for the α that was used. The evaluation cannot
+be described as "nested LOO-CV" in the strict sense.
+
+**Action:** Documented as a methodological finding. EXP-01 results
+remain as reported. EXP-02 does not inherit this issue (see EXP-02
+design decisions).
+
+**Files:** `exp01/src/linear_probe.py`, `exp01/src/run_03_train_phi_and_lp.py`
+
+---

@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q-cause"
+version = "0.2.0-dev"
+description = "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments — a research framework for transferable representations across quantum Hamiltonian families"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+]
+maintainers = [
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+]
+keywords = [
+    "quantum physics",
+    "machine learning",
+    "unsupervised learning",
+    "transfer learning",
+    "VAE",
+    "variational autoencoder",
+    "order parameter",
+    "XXZ model",
+    "TFIM",
+    "transverse-field Ising model",
+    "quantum Hamiltonian",
+    "representation learning",
+    "linear probe",
+    "bootstrap",
+    "negative result",
+    "measurement framework"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering"
+]
+
+[project.urls]
+Homepage = "https://gitdeeper17.github.io/q-cause/"
+Repository = "https://github.com/gitdeeper17/q-cause"
+"Bug Tracker" = "https://github.com/gitdeeper17/q-cause/issues"
+Documentation = "https://github.com/gitdeeper17/q-cause/blob/main/README.md"
+"Project Charter" = "https://github.com/gitdeeper17/q-cause/blob/main/PROJECT.md"
+"Execution Summary" = "https://github.com/gitdeeper17/q-cause/blob/main/EXECUTION_SUMMARY.md"
+"Paper" = "https://github.com/gitdeeper17/q-cause/tree/main/paper"
+"Zenodo DOI" = "https://doi.org/10.5281/zenodo.25371981"
+"ORCID" = "https://orcid.org/0009-0003-8903-0029"
+"Website (backup)" = "https://q-cause.netlify.app/"
+
+[tool.setuptools]
+package-dir = {"" = "exp01/src"}
+py-modules = [
+    "exp01_checks",
+    "snapshots_reader",
+    "vae_model",
+    "linear_probe",
+    "baselines",
+    "bootstrap",
+    "analysis_helpers",
+    "run_03_train_phi_and_lp",
+    "run_04_analyze_results"
+]
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.txt", "*.json", "*.cff", "*.png", "*.pdf", "*.yaml", "*.yml"]

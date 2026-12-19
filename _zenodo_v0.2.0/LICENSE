@@ -1,0 +1,77 @@
+Q-CAUSE: Quantum Causal Attribution Under Shifting Environments
+Copyright (c) 2026 Samir Baladi (Ronin Institute / Rite of Renaissance)
+
+This repository uses a dual-license structure:
+
+═══════════════════════════════════════════════════════════════════════════════
+1. DOCUMENTATION AND MANUSCRIPT — CC BY 4.0
+═══════════════════════════════════════════════════════════════════════════════
+
+The following files and directories are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+
+  - README.md
+  - PROJECT.md
+  - EXECUTION_SUMMARY.md
+  - CHANGELOG.md
+  - AUTHORS.md
+  - CITATION.cff
+  - CONTRIBUTING.md
+  - SECURITY.md
+  - INSTALL.md
+  - DEPLOY.md
+  - INVENTORY.md
+  - ENVIRONMENT.md
+  - OSF_REGISTRATION.md
+  - paper/ (main.tex, references.bib, Q-CAUSE_EXP-01.pdf)
+  - figures/ (all .png files)
+  - exp01/research/ (checklist, test matrix, amendments)
+  - docs/ (public documentation)
+  - run_log.json
+
+Full text of CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode
+
+═══════════════════════════════════════════════════════════════════════════════
+2. CODE — MIT LICENSE
+═══════════════════════════════════════════════════════════════════════════════
+
+The following files and directories are licensed under the MIT License:
+
+  - exp01/src/ (all .py files)
+  - exp01/tests/ (all .py files)
+  - exp01/config/ (all .yaml, .yml files)
+  - paper/build_pdf.py
+
+MIT License
+───────────
+
+Copyright (c) 2026 Samir Baladi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+═══════════════════════════════════════════════════════════════════════════════
+CONTACT
+═══════════════════════════════════════════════════════════════════════════════
+
+Author: Samir Baladi
+Affiliation: Ronin Institute / Rite of Renaissance
+Email: gitdeeper@gmail.com
+ORCID: 0009-0003-8903-0029
+
+For questions about licensing, please contact the author.

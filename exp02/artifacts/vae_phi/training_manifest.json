@@ -1,0 +1,455 @@
+{
+  "experiment": "EXP-02",
+  "master_seed": 20261219,
+  "n_sites": 12,
+  "latent_dim": 8,
+  "hidden_sizes": [
+    64,
+    32
+  ],
+  "epochs": 50,
+  "batch_size": 128,
+  "lr": 0.001,
+  "training_entries": [
+    {
+      "family": "tfim",
+      "basis": "Z",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/vae_phi/Z_tfim.pt",
+      "n_configs": 3,
+      "n_snapshots": 6000,
+      "configs": [
+        {
+          "config_id": "tfim_0.50",
+          "family": "tfim",
+          "param_value": 0.5,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/tfim_0.50.npz"
+        },
+        {
+          "config_id": "tfim_0.90",
+          "family": "tfim",
+          "param_value": 0.9,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/tfim_0.90.npz"
+        },
+        {
+          "config_id": "tfim_1.10",
+          "family": "tfim",
+          "param_value": 1.1,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/tfim_1.10.npz"
+        }
+      ]
+    },
+    {
+      "family": "tfim",
+      "basis": "X",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/vae_phi/X_tfim.pt",
+      "n_configs": 3,
+      "n_snapshots": 6000,
+      "configs": [
+        {
+          "config_id": "tfim_0.50",
+          "family": "tfim",
+          "param_value": 0.5,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/tfim_0.50.npz"
+        },
+        {
+          "config_id": "tfim_0.90",
+          "family": "tfim",
+          "param_value": 0.9,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/tfim_0.90.npz"
+        },
+        {
+          "config_id": "tfim_1.10",
+          "family": "tfim",
+          "param_value": 1.1,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/tfim_1.10.npz"
+        }
+      ]
+    },
+    {
+      "family": "tfim",
+      "basis": "Y",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/vae_phi/Y_tfim.pt",
+      "n_configs": 3,
+      "n_snapshots": 6000,
+      "configs": [
+        {
+          "config_id": "tfim_0.50",
+          "family": "tfim",
+          "param_value": 0.5,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/tfim_0.50.npz"
+        },
+        {
+          "config_id": "tfim_0.90",
+          "family": "tfim",
+          "param_value": 0.9,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/tfim_0.90.npz"
+        },
+        {
+          "config_id": "tfim_1.10",
+          "family": "tfim",
+          "param_value": 1.1,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/tfim_1.10.npz"
+        }
+      ]
+    },
+    {
+      "family": "tfim",
+      "basis": "rot",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/vae_phi/rot_tfim.pt",
+      "n_configs": 3,
+      "n_snapshots": 6000,
+      "configs": [
+        {
+          "config_id": "tfim_0.50",
+          "family": "tfim",
+          "param_value": 0.5,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/tfim_0.50.npz"
+        },
+        {
+          "config_id": "tfim_0.90",
+          "family": "tfim",
+          "param_value": 0.9,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/tfim_0.90.npz"
+        },
+        {
+          "config_id": "tfim_1.10",
+          "family": "tfim",
+          "param_value": 1.1,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/tfim_1.10.npz"
+        }
+      ]
+    },
+    {
+      "family": "xxz",
+      "basis": "Z",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/vae_phi/Z_xxz.pt",
+      "n_configs": 7,
+      "n_snapshots": 14000,
+      "configs": [
+        {
+          "config_id": "xxz_0.00",
+          "family": "xxz",
+          "param_value": 0.0,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_0.00.npz"
+        },
+        {
+          "config_id": "xxz_0.25",
+          "family": "xxz",
+          "param_value": 0.25,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_0.25.npz"
+        },
+        {
+          "config_id": "xxz_0.50",
+          "family": "xxz",
+          "param_value": 0.5,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_0.50.npz"
+        },
+        {
+          "config_id": "xxz_0.75",
+          "family": "xxz",
+          "param_value": 0.75,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_0.75.npz"
+        },
+        {
+          "config_id": "xxz_1.25",
+          "family": "xxz",
+          "param_value": 1.25,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_1.25.npz"
+        },
+        {
+          "config_id": "xxz_1.50",
+          "family": "xxz",
+          "param_value": 1.5,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_1.50.npz"
+        },
+        {
+          "config_id": "xxz_1.75",
+          "family": "xxz",
+          "param_value": 1.75,
+          "basis": "Z",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Z/xxz_1.75.npz"
+        }
+      ]
+    },
+    {
+      "family": "xxz",
+      "basis": "X",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/vae_phi/X_xxz.pt",
+      "n_configs": 7,
+      "n_snapshots": 14000,
+      "configs": [
+        {
+          "config_id": "xxz_0.00",
+          "family": "xxz",
+          "param_value": 0.0,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_0.00.npz"
+        },
+        {
+          "config_id": "xxz_0.25",
+          "family": "xxz",
+          "param_value": 0.25,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_0.25.npz"
+        },
+        {
+          "config_id": "xxz_0.50",
+          "family": "xxz",
+          "param_value": 0.5,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_0.50.npz"
+        },
+        {
+          "config_id": "xxz_0.75",
+          "family": "xxz",
+          "param_value": 0.75,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_0.75.npz"
+        },
+        {
+          "config_id": "xxz_1.25",
+          "family": "xxz",
+          "param_value": 1.25,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_1.25.npz"
+        },
+        {
+          "config_id": "xxz_1.50",
+          "family": "xxz",
+          "param_value": 1.5,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_1.50.npz"
+        },
+        {
+          "config_id": "xxz_1.75",
+          "family": "xxz",
+          "param_value": 1.75,
+          "basis": "X",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/X/xxz_1.75.npz"
+        }
+      ]
+    },
+    {
+      "family": "xxz",
+      "basis": "Y",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/vae_phi/Y_xxz.pt",
+      "n_configs": 7,
+      "n_snapshots": 14000,
+      "configs": [
+        {
+          "config_id": "xxz_0.00",
+          "family": "xxz",
+          "param_value": 0.0,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_0.00.npz"
+        },
+        {
+          "config_id": "xxz_0.25",
+          "family": "xxz",
+          "param_value": 0.25,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_0.25.npz"
+        },
+        {
+          "config_id": "xxz_0.50",
+          "family": "xxz",
+          "param_value": 0.5,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_0.50.npz"
+        },
+        {
+          "config_id": "xxz_0.75",
+          "family": "xxz",
+          "param_value": 0.75,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_0.75.npz"
+        },
+        {
+          "config_id": "xxz_1.25",
+          "family": "xxz",
+          "param_value": 1.25,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_1.25.npz"
+        },
+        {
+          "config_id": "xxz_1.50",
+          "family": "xxz",
+          "param_value": 1.5,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_1.50.npz"
+        },
+        {
+          "config_id": "xxz_1.75",
+          "family": "xxz",
+          "param_value": 1.75,
+          "basis": "Y",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/Y/xxz_1.75.npz"
+        }
+      ]
+    },
+    {
+      "family": "xxz",
+      "basis": "rot",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/vae_phi/rot_xxz.pt",
+      "n_configs": 7,
+      "n_snapshots": 14000,
+      "configs": [
+        {
+          "config_id": "xxz_0.00",
+          "family": "xxz",
+          "param_value": 0.0,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_0.00.npz"
+        },
+        {
+          "config_id": "xxz_0.25",
+          "family": "xxz",
+          "param_value": 0.25,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_0.25.npz"
+        },
+        {
+          "config_id": "xxz_0.50",
+          "family": "xxz",
+          "param_value": 0.5,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_0.50.npz"
+        },
+        {
+          "config_id": "xxz_0.75",
+          "family": "xxz",
+          "param_value": 0.75,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_0.75.npz"
+        },
+        {
+          "config_id": "xxz_1.25",
+          "family": "xxz",
+          "param_value": 1.25,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_1.25.npz"
+        },
+        {
+          "config_id": "xxz_1.50",
+          "family": "xxz",
+          "param_value": 1.5,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_1.50.npz"
+        },
+        {
+          "config_id": "xxz_1.75",
+          "family": "xxz",
+          "param_value": 1.75,
+          "basis": "rot",
+          "n_shots": 2000,
+          "N": 12,
+          "path": "exp02/data/snapshots/rot/xxz_1.75.npz"
+        }
+      ]
+    }
+  ]
+}

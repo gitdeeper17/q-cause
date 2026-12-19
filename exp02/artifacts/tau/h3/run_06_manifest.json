@@ -1,0 +1,29 @@
+{
+  "run": "RUN-06",
+  "date_utc": "2026-12-19T12:51:08.694617+00:00",
+  "experiment": "EXP-02",
+  "primary_contrast": "S_to_T_vs_T_to_T",
+  "primary_configs": [
+    "xxz_2.25",
+    "xxz_2.50"
+  ],
+  "bases": [
+    "X",
+    "Y",
+    "rot"
+  ],
+  "n_distributions": 6,
+  "B": 5000,
+  "alpha": 0.05,
+  "bonferroni_family_size": 3,
+  "n_contrasts_computed": 1,
+  "n_contrasts_deferred": 2,
+  "deferred_contrasts": [
+    "S_to_S_vs_S_to_T",
+    "S_to_S_vs_T_to_T"
+  ],
+  "files": {
+    "h3_primary.json": "a872d2727aad2137c9a8262a582e8f46b1529ea1806e2d00e11d885cb3644566",
+    "exploratory_deferred.json": "d689acfe6f3d1c913f78d024b9ac203e1e69cc93ddea5dd8d490f69e76456c02"
+  }
+}

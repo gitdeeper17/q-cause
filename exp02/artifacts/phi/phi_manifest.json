@@ -1,0 +1,654 @@
+{
+  "experiment": "EXP-02",
+  "n_sites": 12,
+  "latent_dim": 8,
+  "bases": [
+    "Z",
+    "X",
+    "Y",
+    "rot"
+  ],
+  "n_entries": 64,
+  "entries": [
+    {
+      "b_tr": "Z",
+      "family": "tfim",
+      "config_id": "tfim_0.50",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/phi/Z/tfim/tfim_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_tfim.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "tfim",
+      "config_id": "tfim_0.90",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/phi/Z/tfim/tfim_0.90.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_tfim.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "tfim",
+      "config_id": "tfim_1.00",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/phi/Z/tfim/tfim_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_tfim.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "tfim",
+      "config_id": "tfim_1.10",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/phi/Z/tfim/tfim_1.10.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_tfim.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "tfim",
+      "config_id": "tfim_1.50",
+      "seed": 4258357290864175140,
+      "path": "exp02/artifacts/phi/Z/tfim/tfim_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_tfim.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "tfim",
+      "config_id": "tfim_0.50",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/phi/X/tfim/tfim_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_tfim.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "tfim",
+      "config_id": "tfim_0.90",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/phi/X/tfim/tfim_0.90.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_tfim.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "tfim",
+      "config_id": "tfim_1.00",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/phi/X/tfim/tfim_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_tfim.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "tfim",
+      "config_id": "tfim_1.10",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/phi/X/tfim/tfim_1.10.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_tfim.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "tfim",
+      "config_id": "tfim_1.50",
+      "seed": 12092897867319984100,
+      "path": "exp02/artifacts/phi/X/tfim/tfim_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_tfim.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "tfim",
+      "config_id": "tfim_0.50",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/phi/Y/tfim/tfim_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_tfim.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "tfim",
+      "config_id": "tfim_0.90",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/phi/Y/tfim/tfim_0.90.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_tfim.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "tfim",
+      "config_id": "tfim_1.00",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/phi/Y/tfim/tfim_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_tfim.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "tfim",
+      "config_id": "tfim_1.10",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/phi/Y/tfim/tfim_1.10.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_tfim.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "tfim",
+      "config_id": "tfim_1.50",
+      "seed": 11551267782005636974,
+      "path": "exp02/artifacts/phi/Y/tfim/tfim_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_tfim.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "tfim",
+      "config_id": "tfim_0.50",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/phi/rot/tfim/tfim_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_tfim.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "tfim",
+      "config_id": "tfim_0.90",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/phi/rot/tfim/tfim_0.90.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_tfim.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "tfim",
+      "config_id": "tfim_1.00",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/phi/rot/tfim/tfim_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_tfim.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "tfim",
+      "config_id": "tfim_1.10",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/phi/rot/tfim/tfim_1.10.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_tfim.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "tfim",
+      "config_id": "tfim_1.50",
+      "seed": 10594470573052424211,
+      "path": "exp02/artifacts/phi/rot/tfim/tfim_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_tfim.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_0.00",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_0.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_0.25",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_0.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_0.50",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_0.75",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_0.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_1.00",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_1.25",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_1.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_1.50",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_1.75",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_1.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_2.00",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_2.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_2.25",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_2.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "Z",
+      "family": "xxz",
+      "config_id": "xxz_2.50",
+      "seed": 17612620238198258148,
+      "path": "exp02/artifacts/phi/Z/xxz/xxz_2.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Z_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_0.00",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_0.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_0.25",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_0.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_0.50",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_0.75",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_0.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_1.00",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_1.25",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_1.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_1.50",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_1.75",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_1.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_2.00",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_2.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_2.25",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_2.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "X",
+      "family": "xxz",
+      "config_id": "xxz_2.50",
+      "seed": 16496441866431564889,
+      "path": "exp02/artifacts/phi/X/xxz/xxz_2.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "X_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_0.00",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_0.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_0.25",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_0.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_0.50",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_0.75",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_0.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_1.00",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_1.25",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_1.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_1.50",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_1.75",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_1.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_2.00",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_2.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_2.25",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_2.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "Y",
+      "family": "xxz",
+      "config_id": "xxz_2.50",
+      "seed": 7165116086758579075,
+      "path": "exp02/artifacts/phi/Y/xxz/xxz_2.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "Y_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_0.00",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_0.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_0.25",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_0.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_0.50",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_0.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_0.75",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_0.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_1.00",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_1.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_1.25",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_1.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_1.50",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_1.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_1.75",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_1.75.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_2.00",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_2.00.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_2.25",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_2.25.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    },
+    {
+      "b_tr": "rot",
+      "family": "xxz",
+      "config_id": "xxz_2.50",
+      "seed": 3497843057073971237,
+      "path": "exp02/artifacts/phi/rot/xxz/xxz_2.50.npz",
+      "n_snapshots": 2000,
+      "latent_dim": 8,
+      "source_vae": "rot_xxz.pt"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "deferred",
+  "reason": "disjoint heldout configurations",
+  "details": {
+    "S_to_S_vs_S_to_T": {
+      "S_to_S_heldout": [
+        "tfim_1.50"
+      ],
+      "S_to_T_heldout": [
+        "xxz_2.25",
+        "xxz_2.50"
+      ],
+      "shared_configs": [],
+      "note": "No shared configuration between S_to_S and S_to_T held-out sets. Pairing impossible without violating the frozen protocol."
+    },
+    "S_to_S_vs_T_to_T": {
+      "S_to_S_heldout": [
+        "tfim_1.50"
+      ],
+      "T_to_T_heldout": [
+        "xxz_2.25",
+        "xxz_2.50"
+      ],
+      "shared_configs": [],
+      "note": "No shared configuration between S_to_S and T_to_T held-out sets."
+    }
+  }
+}

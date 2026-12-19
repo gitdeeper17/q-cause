@@ -60,3 +60,40 @@
 **Interpretation:** VAE on TFIM does not transfer to XXZ at N=12. `zz_raw` and `symmetry_structure` outperform φ. Strong negative result.
 
 **Gates:** A (PASS), B (PASS), C (PASS), D (PASS), E (PASS 5/6, E02 BLOCKED).
+
+---
+
+## EXP-02 — Execution Summary (in progress)
+
+**Date:** 2026-12-19
+**Status:** 3 / 6 stages complete
+
+| Stage | Unit | Output | pytest | Status |
+|---|---|---|---|---|
+| RUN-01 | `run_01_generate_all_bases.py` | 64 snapshots + manifest | — | DONE |
+| RUN-02 | `run_02_train_vaes.py` | 8 VAEs + manifest | — | DONE |
+| RUN-03 | `run_03_extract_phi.py` | 64 φ + manifest | **13/13** | DONE |
+| RUN-04 | `run_04_ridge_mse.py` | MSE grid + τ | — | PENDING |
+| RUN-05 | `run_05_bootstrap.py` | CIs + Bonferroni | — | PENDING |
+| RUN-06 | `run_06_h3.py` | H3 + tables | — | PENDING |
+
+**Total exp02 tests:** 166 passed (48.18s).
+
+**Frozen protocol:** `exp02/config/exp02_locked.yaml` (SHA-256 `112fe0ca...`, unchanged).
+
+**Artifacts verified:**
+- 64 φ NPZ — 67/67 SHA-256 OK
+- `phi_manifest.json` `n_entries = 64`
+- Splits honoured: held-out extraction allowed, forbidden from `vae_train`
+- Coverage: 64/64 (missing=0, extra=0)
+
+**Reports:**
+- `exp02/research/run_01_report.md`
+- `exp02/research/run_02_report.md`
+- `exp02/research/run_03_report.md`
+- `exp02/research/runs_log.md`
+- `exp02/research/checksums_run_03.sha256`
+- `exp02/research/run_03_metadata.json`
+
+**Numbering:** 5-stage → 6-stage (RUN-03 inserted as φ extraction).
+See `exp02/research/splits_changelog.md` v0.4.1.

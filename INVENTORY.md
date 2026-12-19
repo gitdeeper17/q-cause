@@ -2,8 +2,8 @@
 
 **Quantum Causal Attribution Under Shifting Environments**
 
-Version: 0.1.0 (EXP-01 complete)
-Date: 2026-12-18
+Version: 0.2.0-dev (EXP-01 complete, EXP-02 in progress)
+Date: 2026-12-19
 DOI (Zenodo, reserved): [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981)
 
 ---
@@ -46,6 +46,49 @@ DOI (Zenodo, reserved): [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo
 | `exp01/research/` | Checklist, test matrix, amendments |
 
 Total: **90 snapshot datasets** (2 arms × 45 configurations).
+
+
+---
+
+## EXP-02 — experimental pipeline (in progress)
+
+**Protocol:** 6-stage pipeline (RUN-01..RUN-06). See `exp02/research/runs_log.md`.
+
+| Path | Purpose |
+|------|---------|
+| `exp02/config/exp02_locked.yaml` | Locked configuration (frozen, SHA-256 `112fe0ca...`) |
+| `exp02/data/snapshots/` | Generated: 64 raw snapshots (16 configs × 4 bases) |
+| `exp02/artifacts/vae_phi/` | Generated: 8 frozen VAEs (2 families × 4 bases) |
+| `exp02/artifacts/phi/` | Generated: 64 φ NPZ + `phi_manifest.json` |
+| `exp02/src/` | 12 modules (`run_01..run_03` + helpers) |
+| `exp02/tests/` | 11 test files (166 tests) |
+| `exp02/research/` | checklist, splits_table, runs_log, reports |
+
+**Grid:**
+- TFIM: 5 configs (h ∈ {0.5, 0.9, 1.0, 1.1, 1.5})
+- XXZ: 11 configs (Δ ∈ {0.0, 0.25, ..., 2.5})
+- N = 12, Bases: Z, X, Y, rot (θ=π/4)
+
+**Stage status:**
+
+| RUN | Unit | Output | pytest | Status |
+|---|---|---|---|---|
+| RUN-01 | `run_01_generate_all_bases.py` | 64 snapshots + manifest | — | DONE |
+| RUN-02 | `run_02_train_vaes.py` | 8 VAEs + manifest | — | DONE |
+| RUN-03 | `run_03_extract_phi.py` | 64 φ + manifest | 13/13 | **DONE** |
+| RUN-04 | `run_04_ridge_mse.py` | MSE grid + τ | — | PENDING |
+| RUN-05 | `run_05_bootstrap.py` | CIs + Bonferroni | — | PENDING |
+| RUN-06 | `run_06_h3.py` | H3 + tables | — | PENDING |
+
+**Total exp02 tests:** 166 passed (48.18s).
+
+**Artifacts verified:**
+- `exp02/research/checksums_run_03.sha256` — 67/67 OK
+- `exp02/research/run_03_metadata.json` — machine-readable
+- Reports: `run_01_report.md`, `run_02_report.md`, `run_03_report.md`
+
+**Locked design:** `exp02_locked.yaml` unchanged (SHA-256 `112fe0ca...`).
+Execution status tracked in `runs_log.md`, not in locked config.
 
 ---
 

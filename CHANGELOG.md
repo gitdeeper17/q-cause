@@ -7,6 +7,75 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.0] — 2026-12-19 — EXP-02 complete
+
+### Added
+- EXP-02 locked protocol (`exp02/config/exp02_locked.yaml`, SHA-256 `112fe0ca...`)
+- 64 raw snapshots (16 configs × 4 bases, RUN-01)
+- 8 frozen VAEs (2 families × 4 bases, RUN-02)
+- 64 φ representations + manifest (RUN-03, 13/13 pytest)
+- 80 MSE values + 12 α selections + 12 probes (RUN-04, 20/20 pytest)
+- 60 bootstrap distributions + summary (RUN-05, 17/17 pytest)
+- 6 H3 primary Δ distributions + primary JSON (RUN-06, 15/15 pytest)
+- 6-stage pipeline (RUN-01..RUN-06)
+- `exp02/research/runs_log.md` — central run tracker
+- Reports: `run_01..run_06_report.md`
+- Metadata: `run_03_metadata.json`, `run_05_metadata.json`, `run_06_metadata.json`
+- Checksums: `checksums_run_03.sha256` (67 lines), `checksums_run_05.sha256` (76 lines), `checksums_run_06.sha256` (11 lines)
+- `exp02/README.md` — operational guide
+- `.zenodo.json` — Zenodo metadata for v0.2.0
+
+### Scientific results
+- **H3 primary**: `Δ_source = τ_S2T − τ_T2T` — **6/6 Positive after Bonferroni**
+  (range: +1.54e-02 to +3.74e-02)
+- **H1-B primary (S→T alone)**: Inconclusive after Bonferroni (5/6 before)
+- **Exploratory H3**: deferred (disjoint held-out configurations)
+
+### Changed
+- Numbering: 5-stage → 6-stage (see `exp02/research/splits_changelog.md` v0.4.1)
+- `checklist_v1_0.md` and `test_matrix_v1_0.md` → v1.1
+- Version bump: 0.1.0 → 0.2.0
+- `exp02_locked.yaml`: **unchanged** (design frozen)
+
+### Fixed
+- RUN-03 docstring: 72 → 64 files
+- `test_load_maf2_ref`: `0.7328` → `0.7327696166384402`
+- `test_load_distributions_60` → `test_load_distributions_15_tau_test`
+
+### Not changed
+- EXP-01 artifacts and results (untouched)
+- `exp02_locked.yaml` design parameters
+- All frozen modules (`mse_probe`, `tau_estimator`, `bootstrap`, `analysis_helpers`)
+
+## [0.2.0-dev] — 2026-12-19 — EXP-02 in progress
+
+### Added
+- EXP-02 locked protocol (`exp02/config/exp02_locked.yaml`, SHA-256 `112fe0ca...`)
+- 64 raw snapshots (16 configs × 4 bases, RUN-01)
+- 8 frozen VAEs (2 families × 4 bases, RUN-02)
+- 64 φ representations + manifest (RUN-03, 13/13 pytest)
+- 6-stage pipeline (RUN-01..RUN-06)
+- `exp02/research/runs_log.md` — central run tracker
+- Reports: `run_01_report.md`, `run_02_report.md`, `run_03_report.md`
+- Checksums: `exp02/research/checksums_run_03.sha256` (67 lines, 67/67 OK)
+- Machine-readable metadata: `exp02/research/run_03_metadata.json`
+- `exp02/README.md` — operational guide
+
+### Changed
+- Numbering revision: 5-stage → 6-stage (see `exp02/research/splits_changelog.md` v0.4.1)
+- `exp02/research/checklist_v1_0.md` updated to v1.1
+- `exp02/research/test_matrix_v1_0.md` updated to v1.1
+- Version bump: 0.1.0 → 0.2.0-dev
+
+### Fixed
+- RUN-03 docstring: 72 → 64 files (TFIM has 5 configs, not 7)
+- `test_load_maf2_ref`: `0.7328` → `0.7327696166384402` (exact value from `raw_ref`)
+
+### Not changed
+- `exp02_locked.yaml` design parameters (frozen, SHA-256 `112fe0ca...`)
+- EXP-01 artifacts (untouched)
+- EXP-01 results (strong negative, both arms)
+
 ## [0.1.0] — 2026-12-18
 
 **Status**: EXP-01 complete — Strong negative result (both arms). Figshare DOI: [10.6084/m9.figshare.35401129](https://doi.org/10.6084/m9.figshare.35401129). AsPredicted #332,897: [aspredicted.org/aq8vq2.pdf](https://aspredicted.org/aq8vq2.pdf). OSF DOI: [10.17605/OSF.IO/4M35K](https://doi.org/10.17605/OSF.IO/4M35K). Zenodo DOI (reserved): 10.5281/zenodo.25371981.
@@ -210,3 +279,19 @@ Format
 ---
 
 End of Changelog
+
+### Methodological
+
+- **EXP01-MF-001** — Documented that EXP-01 uses `train_and_bootstrap_lp()`
+  with α selected on the full Δ grid before LOO. The evaluation is
+  therefore not a strict nested LOO-CV. EXP-01 results remain as reported;
+  the finding is recorded for transparency. EXP-02 does not inherit this
+  issue (Ridge-only LOO, α selected in `ridge_development_pool`).
+
+### Methodological
+
+- **EXP01-MF-001** — Documented that EXP-01 uses `train_and_bootstrap_lp()`
+  with α selected on the full Δ grid before LOO. The evaluation is
+  therefore not a strict nested LOO-CV. EXP-01 results remain as reported;
+  the finding is recorded for transparency. EXP-02 does not inherit this
+  issue (Ridge-only LOO, α selected in `ridge_development_pool`).
