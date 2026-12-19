@@ -6,9 +6,9 @@
 
 *A research framework for transferable representations across quantum Hamiltonian families, with frozen protocols, hash-verified artifacts and dual-verdict classification.*
 
-[![Version](https://img.shields.io/badge/Version-0.2.0--dev%20(EXP--01%20%2B%20EXP--02)-orange)](CHANGELOG.md)
-[![Status](https://img.shields.io/badge/Status-EXP--01%20complete-brightgreen)](PROJECT.md)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281/zenodo.25418492.replace("/", "%2F")-brightgreen)](https://doi.org/10.5281/zenodo.25371981)
+[![Version](https://img.shields.io/badge/Version-0.2.0%20(EXP--01%20%2B%20EXP--02)-brightgreen)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-EXP--01%20%2B%20EXP--02%20complete-brightgreen)](PROJECT.md)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25418492-brightgreen)](https://doi.org/10.5281/zenodo.25418492)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35401129-blue)](https://doi.org/10.6084/m9.figshare.35401129)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-%23332897-blueviolet)](https://aspredicted.org/aq8vq2.pdf)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F4M35K-teal)](https://doi.org/10.17605/OSF.IO/4M35K)
@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Figures](https://img.shields.io/badge/figures-18-blue)](#figures)
-[![Acceptance tests](https://img.shields.io/badge/tests-198%2F198-brightgreen)](#acceptance-tests)
+[![Acceptance tests](https://img.shields.io/badge/tests-216%2F216-brightgreen)](#acceptance-tests)
 [![Gates](https://img.shields.io/badge/gates-47%2F48-brightgreen)](#gates)
 [![PDF](https://img.shields.io/badge/paper-31%20pages%20%2F%201.88%20MB-red)](paper/Q-CAUSE_EXP-01.pdf)
 [![PyPI version](https://img.shields.io/pypi/v/q-cause?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/q-cause/)
@@ -30,7 +30,7 @@
 ---
 
 > [!IMPORTANT]
-> **Status (v0.1, EXP-01 complete).** EXP-01 is complete: 16 reference ground states (5 TFIM + 11 XXZ, N = 12) and 90 snapshot datasets (2 arms × 45 configurations). Of 48 gate items, 47 PASS and 1 is BLOCKED (E02, `minimum_sst` unresolved).
+> **Status (v0.2.0, EXP-01 + EXP-02 complete).** EXP-01 is complete: 16 reference ground states (5 TFIM + 11 XXZ, N = 12) and 90 snapshot datasets (2 arms × 45 configurations). Of 48 gate items, 47 PASS and 1 is BLOCKED (E02, `minimum_sst` unresolved).
 >
 > **Scientific result: strong negative in both arms.** A VAE trained on TFIM at N = 12 does not transfer to XXZ at N = 12 under the frozen protocol. The baselines `zz_raw` (+0.099) and `symmetry_structure` (+0.041 / +0.220) outperform the frozen VAE representation φ (−0.203 / −0.005).
 >
@@ -100,9 +100,9 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 
 | Version | Adds | Status | DOI |
 |---|---|---|---|
-| **v0.1** | EXP-01: 16 references, 90 snapshots, VAE, linear probe, baselines, bootstrap, 198 tests, figures | **Current** | [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) |
-| **v0.2** | Planned: N = 16 (sparse ED), N = 20 (DMRG) | Deferred | n/a |
-| **v0.3** | Planned: EXP-02 (phase discrimination), EXP-03 (zero-shot observable transfer) | Deferred | n/a |
+| **v0.1** | EXP-01: 16 references, 90 snapshots, VAE, linear probe, baselines, bootstrap, 198 tests, figures | Previous | [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) |
+| **v0.2** | **EXP-02**: 6-stage pipeline, 64 snapshots, 8 VAEs, 64 φ, 80 MSE, 60 bootstrap dists, 6 H3 Δ, 216 tests | **Current** | [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) |
+| **v0.3** | Planned: EXP-03 (zero-shot transfer) | Deferred | n/a |
 
 ## EXP-02 — Measurement-Basis Interventions (complete)
 
@@ -236,7 +236,7 @@ for full methodology and locked scientific reading.
 | **Strong negative (AND)** | **1** | **50%** |
 | **Positive** | **0** | **0%** |
 
-**Pass rate: 0 / 2 (0%). Strong negative in both arms.**
+**EXP-01 pass rate: 0 / 2 (0%). Strong negative in both arms.** *(This is the scientific verdict, not a software defect — see `exp02/research/run_06_report.md` for EXP-02 positive H3 results.)*
 
 ## Figures
 
@@ -392,7 +392,7 @@ The verifier's behavior is pinned by **198 pytest tests** in 11 test files under
 
 | Check | Result |
 |---|:-:|
-| Acceptance tests | ✅ 198 / 198 passed |
+| Acceptance tests | ✅ 216 / 216 passed |
 
 ## Gates
 
@@ -576,7 +576,9 @@ If you use Q-CAUSE in your research, please cite:
 
 **APA**
 
-> Baladi, S. (2026). *Q-CAUSE: Quantum Causal Attribution Under Shifting Environments* (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25371981
+> Baladi, S. (2026). *Q-CAUSE v0.2.0: Measurement-Basis Interventions (EXP-02)* (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25418492
+
+**Previous (v0.1.0)**: Baladi, S. (2026). *Q-CAUSE: Quantum Causal Attribution Under Shifting Environments* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25371981
 
 Alternative DOI (Figshare): <https://doi.org/10.6084/m9.figshare.35401129>
 
@@ -623,10 +625,10 @@ Alternative DOI (Figshare): <https://doi.org/10.6084/m9.figshare.35401129>
 
 <div align="center">
 
-**Q-CAUSE v0.1.0 (EXP-01)**: quantum causal attribution under shifting environments.
+**Q-CAUSE v0.2.0 (EXP-01 + EXP-02)**: quantum causal attribution under shifting environments.
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
-DOI: 10.5281/zenodo.25371981 · Figshare: 10.6084/m9.figshare.35401129 · OSF: 10.17605/OSF.IO/4M35K · AsPredicted #332897 · PyPI: q-cause · ORCID: 0009-0003-8903-0029
+DOI: 10.5281/zenodo.25418492 (v0.2.0) · 10.5281/zenodo.25371981 (v0.1.0) · Figshare: 10.6084/m9.figshare.35401129 · OSF: 10.17605/OSF.IO/4M35K · AsPredicted #332897 · PyPI: q-cause · ORCID: 0009-0003-8903-0029
 
 </div>

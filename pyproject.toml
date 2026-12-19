@@ -61,7 +61,7 @@ Documentation = "https://github.com/gitdeeper17/q-cause/blob/main/README.md"
 "Website (backup)" = "https://q-cause.netlify.app/"
 
 [tool.setuptools]
-package-dir = {"" = "exp01/src"}
+package-dir = {"" = "exp01/src", "exp02" = "exp02"}
 py-modules = [
     "exp01_checks",
     "snapshots_reader",
@@ -72,6 +72,11 @@ py-modules = [
     "analysis_helpers",
     "run_03_train_phi_and_lp",
     "run_04_analyze_results"
+]
+packages = [
+    "exp02",
+    "exp02.src",
+    "exp02.tests"
 ]
 
 [tool.setuptools.package-data]

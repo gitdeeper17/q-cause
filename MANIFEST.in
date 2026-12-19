@@ -1,20 +1,18 @@
-include README.md
-include PROJECT.md
-include EXECUTION_SUMMARY.md
-include CITATION.cff
-include AUTHORS.md
-include LICENSE
-include CONTRIBUTING.md
-include SECURITY.md
-include INSTALL.md
-include DEPLOY.md
-include INVENTORY.md
-include ENVIRONMENT.md
-include CHANGELOG.md
+include README.md LICENSE pyproject.toml CITATION.cff CHANGELOG.md INVENTORY.md PROJECT.md EXECUTION_SUMMARY.md
 recursive-include exp01/src *.py
-recursive-include exp01/config *.yaml *.yml
-recursive-include exp01/research *.md
 recursive-include exp01/tests *.py
-recursive-include figures *.png
-recursive-include paper *.tex *.bib *.py
-include run_log.json
+recursive-include exp02/src *.py
+recursive-include exp02/tests *.py
+recursive-include exp01/config *.yaml
+recursive-include exp02/config *.yaml
+recursive-include exp01/research *.md
+recursive-include exp02/research *.md *.json *.sha256
+include exp02/README.md
+prune exp01/data
+prune exp01/artifacts
+prune exp02/data
+prune exp02/artifacts
+prune docs
+prune paper
+prune figures
+global-exclude *.pyc *.pyo __pycache__/* *.bak *.bak_v01 *.log .DS_Store .pytest_cache/*
