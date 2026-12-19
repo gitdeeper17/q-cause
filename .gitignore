@@ -57,5 +57,3 @@ __pycache__/
 upload_qcause.py
 
 # Large artifact files (> 100 MB) — Git LFS needed
-exp01/artifacts/probes/bootstrap_indices_*.npz
-exp01/artifacts/probes/loo_predictions_*.csv
