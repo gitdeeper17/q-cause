@@ -1,0 +1,52 @@
+{
+  "overall_status": "PASS_WITH_N20_EXCLUDED",
+  "admitted_sizes": [
+    12
+  ],
+  "violations": [
+    {
+      "N": 16,
+      "code": "SIZE_DEFERRED",
+      "reason": "deferred: needs sparse ED"
+    },
+    {
+      "N": 20,
+      "code": "SIZE_DEFERRED",
+      "reason": "deferred: needs DMRG (not installed)"
+    }
+  ],
+  "checks": {
+    "maf2_match": {
+      "n_checked": 90,
+      "n_passed": 90,
+      "n_failed": 0
+    },
+    "splits_complete": {
+      "n_checked": 32,
+      "n_passed": 32
+    },
+    "seed_uniqueness": {
+      "primary_raw": {
+        "passed": true,
+        "n_total": 45,
+        "n_unique": 45,
+        "n_duplicates": 0,
+        "duplicates": {}
+      },
+      "sign_invariant_ablation": {
+        "passed": true,
+        "n_total": 45,
+        "n_unique": 45,
+        "n_duplicates": 0,
+        "duplicates": {}
+      }
+    },
+    "arms_symmetry": {
+      "passed": true,
+      "n_primary": 45,
+      "n_sign_inv": 45,
+      "only_primary": [],
+      "only_sign_inv": []
+    }
+  }
+}

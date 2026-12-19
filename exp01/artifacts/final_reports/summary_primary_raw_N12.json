@@ -1,0 +1,53 @@
+{
+  "arm": "primary_raw",
+  "N": 12,
+  "config_sha256": "d6a0cf7df18d73ccaa7da9916710cdeb98a161dcb0934ad70edae070198cc7a7",
+  "B": 5000,
+  "n_primary_deltas": 8,
+  "n_diagnostic_deltas": 1,
+  "r2_per_model": {
+    "phi": -0.20285964113954802,
+    "random_phi": -0.15386293860918743,
+    "symmetry_structure": 0.04143264852527351,
+    "zz_raw": 0.09926863333551283
+  },
+  "L_m": {
+    "random_phi": -0.05972413677258255,
+    "zz_raw": -0.31473945481651405,
+    "symmetry_structure": -0.25087724937855027
+  },
+  "U_m": {
+    "random_phi": -0.0381113148166021,
+    "zz_raw": -0.2894364118770839,
+    "symmetry_structure": -0.2376843635102981
+  },
+  "r2_phi_upper_quantile": -0.1962517149850247,
+  "r2_primary_phi": -0.20285964113954802,
+  "summary_metrics": {
+    "sst": 0.1972192267832854,
+    "mae": 0.15654690745007988,
+    "rmse": 0.17220157096930105,
+    "maf2_ref_range": [
+      0.1666666666666667,
+      0.6131485874170841
+    ],
+    "maf2_ref_std": 0.1570108383135084
+  },
+  "classification": "Strong negative",
+  "classification_detailed": {
+    "positive": false,
+    "strong_negative_abs": true,
+    "strong_negative_and": true
+  },
+  "bootstrap_status_by_model": {
+    "phi": "APPLICABLE",
+    "random_phi": "APPLICABLE",
+    "zz_raw": "APPLICABLE",
+    "symmetry_structure": "NOT_APPLICABLE"
+  },
+  "amendment_001": "symmetry_structure NOT_APPLICABLE for bootstrap classification",
+  "snapshot_level_diagnostics": {
+    "diagnostic_only": true,
+    "note": "snapshot-level metrics not available in current pipeline"
+  }
+}

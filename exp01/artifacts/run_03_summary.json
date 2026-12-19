@@ -1,0 +1,27 @@
+{
+  "n_runs": 2,
+  "results": [
+    {
+      "arm": "primary_raw",
+      "N": 12,
+      "latent_dim": 8,
+      "r2_summary": {
+        "phi": -0.20282782352320017,
+        "random_phi": -0.1538926974980943,
+        "zz_raw": 0.09926956533857068,
+        "symmetry_structure": 0.041432648525273286
+      }
+    },
+    {
+      "arm": "sign_invariant_ablation",
+      "N": 12,
+      "latent_dim": 8,
+      "r2_summary": {
+        "phi": -0.005083345768128744,
+        "random_phi": -0.03137508391541877,
+        "zz_raw": 0.09926956533857068,
+        "symmetry_structure": 0.21984329201641384
+      }
+    }
+  ]
+}

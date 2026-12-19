@@ -1,0 +1,141 @@
+# exp01/config/exp01_locked.yaml
+# EXP-01 locked configuration.
+# Read-only at runtime. Any change requires new version + new checklist_sha256.
+# Frozen decisions consolidated from design phase.
+
+experiment:
+  id: "EXP-01"
+  version: "1.0-locked"
+  title: "Unsupervised Latent Structure of TFIM Snapshots and Target-Side Probing on 1D XXZ (Bounded Internal Extrapolation)"
+  umbrella: "Q-CAUSE"
+  outcome_classes: ["Positive", "Strong negative", "Inconclusive", "Invalid"]
+
+models:
+  boundary_conditions: "PBC"
+  chain_lengths: [12, 16, 20]
+  tfim_train_val_h: [0.5, 0.9, 1.0, 1.1]
+  tfim_heldout_h: [1.5]
+  xxz_train_grid_delta: [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0]
+  xxz_extrapolation_diagnostics_delta: [2.25, 2.5]
+
+sampling:
+  shots_train_val: 2000
+  shots_eval_reserved: 1000
+  arms: ["primary_raw", "sign_invariant_ablation"]
+  dmrg_chi_grid: [64, 128, 256, 512]
+  dmrg_maf2_diff_max: 0.01
+  maf2_gate_alpha: 0.01
+
+gauge_rules:
+  tfim:
+    formula: "sign(sum_i Z_i)"
+    zero_sum_policy: "keep_raw"
+  xxz:
+    formula: "sign(sum_i (-1)^i Z_i)"
+    zero_sum_policy: "keep_raw"
+    note_at_delta_zero: "procedural only; no physical Neel order at Delta=0"
+
+representation_phi:
+  type: "vae_unsupervised"
+  latent_dim_candidates: [2, 4, 8]
+  random_phi_matched_params: true
+  training_split: "tfim_train_only"
+  validation_split: "tfim_val_only"
+  note: "no maf2_ref_selected or maf2_shot_est in phi input"
+
+linear_probe:
+  input_restriction: "phi_s_only"
+  aggregation_unit_eval: "delta_mean"
+  loo_folds: 9
+  nested_cv_folds: 3
+  max_trainable_params: 256
+  weak_label_source: "maf2_ref_selected"
+  note_max_trainable_params: "safety ceiling; not binding for our baselines"
+
+critical_point_handling: "diagnostic_only"
+
+baselines_spec:
+  zz_raw:
+    features: "per_snapshot_nn_correlations"
+    n_features_per_N:
+      "12": 11
+      "16": 15
+      "20": 19
+  symmetry_structure:
+    model: "single_ridge_regression"
+    features: ["uniform_z2", "staggered_z2", "S0", "S_pi", "translation_breaking"]
+    component_diagnostics: true
+  random_phi:
+    match: "encoder_only"
+    same_aggregation: true
+  target_trained_oracle:
+    role: "upper_reference_only"
+    included_in_holm_family: false
+
+statistics:
+  r2_floor: 0.50
+  strong_negative_r2_ceiling: 0.25
+  bonferroni_alpha: 0.01
+  family_size: 3
+  family_members: ["random_phi", "zz_raw", "symmetry_structure"]
+  ci_level_per_comparison: 0.996667
+  tail_quantile_lower: 0.003333
+  tail_quantile_upper: 0.996667
+
+percentile_handling:
+  method: "percentile_one_sided_lower"
+  fwer_claim: "Bonferroni-adjusted percentile-bootstrap decision rule (NOT formal FWER proof)"
+  documented_caveats:
+    - "Tail at 0.333% holds ~16-17 bootstrap replicates; operational not coverage-proof"
+    - "Near-symmetry of DeltaR2 bootstrap distributions is an empirical check, not assumed"
+  prohibited_alternatives:
+    - "BC"
+    - "BCa"
+    - "bootstrap_fraction_pvalue"
+    - "symmetric_percentile_interval"
+  empirical_symmetry_check:
+    required: true
+    where: "summary_{arm}_N{N}.json"
+    metrics: ["skewness", "kurtosis", "bc_lower_gap", "bca_lower_gap"]
+    flag_thresholds:
+      skew_abs_max: 0.5
+      bc_gap_ratio_max: 0.05
+    flag_name: "distributional_caution"
+  exploratory_sensitivity:
+    label: "exploratory_only_not_decisional"
+    methods: ["BC", "BCa_with_delta_jackknife"]
+
+bootstrap:
+  pipeline_test_resamples: 200
+  gate_resamples: 5000
+  primary_analysis_resamples: 5000
+  cli_max_delta_from_config: 0
+  paired_by_construction: true
+  producer: "run_03_train_phi_and_lp.py"
+  consumer: "run_04_analyze_results.py"
+
+overall_verdict_rule:
+  three_admitted_sizes: "Positive if at least 2 of 3 are Positive"
+  two_admitted_sizes: "Positive only if both are Positive"
+  one_admitted_size: "Insufficient admitted sizes"
+  zero_admitted_sizes: "Invalid experiment"
+
+seeds:
+  master: 20261218
+  data_gen: 1001
+  vae_train: 2002
+  probe_loo: 3003
+  bootstrap: 4004
+
+assertions:
+  forbid_test_in_val_gates: true
+  forbid_post_hoc_threshold_edit: true
+  require_gate_pass_before_training: true
+  forbid_cli_bootstrap_override: true
+  forbid_bc_bca_in_decision_path: true
+  require_checklist_locked_before_run: true
+
+gate_report_schema:
+  admitted_for_sampling_from_ref: true
+  admitted_for_training: []
+  overall_status_values: ["PASS", "PASS_WITH_N20_EXCLUDED", "INVALID"]

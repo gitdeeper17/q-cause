@@ -1,0 +1,534 @@
+{
+  "files": {
+    "raw_ref/tfim_N12_h0.50.npz": {
+      "key": "raw_ref/tfim_N12_h0.50.npz",
+      "path": "exp01/data/raw_ref/tfim_N12_h0.50.npz",
+      "sha256": "a48f4789a7b4d8cc60048532c548fc6ce99fb1f68f42fde9ed28cb8cc0621fd6"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.50_train.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.50_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.50_train.npz",
+      "sha256": "af9c779f89a2966c179bcbcea84e7053e6a4b3b2b5c7dc3d776b7b4da92f55b2"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.50_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.50_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.50_train.npz",
+      "sha256": "353df435ed9a882dc852a6bfa2937857e7167816042a29e731d5272c0ac04244"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.50_val.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.50_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.50_val.npz",
+      "sha256": "8bc04516258182e637fa04c89b84a822c50e0ade6480131bdcb621f67bb04534"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.50_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.50_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.50_val.npz",
+      "sha256": "1bec819b0b9335a5ee5635f7ef4ae86d7646ae373ff6ec2c5e58195195859507"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.50_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.50_eval_reserved.npz",
+      "sha256": "6a9554089215e55b962739975884dd75f6385a03d8bc2b26c49d353a2a304432"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.50_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.50_eval_reserved.npz",
+      "sha256": "bfaabb658ffbf48cb7530c4f71c57b001fde346b77ee0c5327d5f1b02ca6a074"
+    },
+    "raw_ref/tfim_N12_h0.90.npz": {
+      "key": "raw_ref/tfim_N12_h0.90.npz",
+      "path": "exp01/data/raw_ref/tfim_N12_h0.90.npz",
+      "sha256": "a2d4c42b0ade7d04d2feb2450334b389ace318a94b5128c673a466b4d211795d"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.90_train.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.90_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.90_train.npz",
+      "sha256": "1475ce99228c5db3d8dc9e6cee50d24001c3d8698e53d888915f9930bdf6f2e6"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.90_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.90_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.90_train.npz",
+      "sha256": "a7d51c53979bdf4f0ce47086f38b7b8182d45f2792f680e7a75e863ebd2bfc77"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.90_val.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.90_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.90_val.npz",
+      "sha256": "ddcd97348cd8c99da30e165da8f4852a2d009b519aca60de2c1c3c9c382604c4"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.90_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.90_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.90_val.npz",
+      "sha256": "c204b32d0c6a493b03c3a669dd5389b738515c23928f86a58bc22599b97afeab"
+    },
+    "snapshots/primary_raw/tfim_N12_h0.90_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h0.90_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h0.90_eval_reserved.npz",
+      "sha256": "2c647564131d6bb382e4f7a7802e875a157aaad6957cc75a7a8aca6e26b26317"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h0.90_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h0.90_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h0.90_eval_reserved.npz",
+      "sha256": "f6e76362683686c0bd13d64b452bb64ade7b7cd6556727959cddd0acdc93d44a"
+    },
+    "raw_ref/tfim_N12_h1.00.npz": {
+      "key": "raw_ref/tfim_N12_h1.00.npz",
+      "path": "exp01/data/raw_ref/tfim_N12_h1.00.npz",
+      "sha256": "322ad01747bd062ad3e6c91cb664734f27d9a98725000f526d3dd3d05887a7aa"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.00_train.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.00_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.00_train.npz",
+      "sha256": "70a0a421b3d9835f91b8b990242ce7c83caa293df5ad8d9a5e8b1d7faf5a7ece"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.00_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.00_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.00_train.npz",
+      "sha256": "71ca08ad53c48ff1760c8962e31f403678cf04b2d9e75508822a25908340252c"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.00_val.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.00_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.00_val.npz",
+      "sha256": "8a22ecc110ddbbcb25d1324847017ee9d20646675eeb48ccc124ba02c763ac58"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.00_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.00_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.00_val.npz",
+      "sha256": "940cf501f1efcfd36e55e60a69b47e5c9b78eb5243f1b08587c763f02e2d5c9d"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.00_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.00_eval_reserved.npz",
+      "sha256": "4ebfec3ef383e841ed4435541dc06600d100c02d65339c556616036244f0827a"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.00_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.00_eval_reserved.npz",
+      "sha256": "2888ff89408f6670affb925d46871678c37a7e57167a6e9695b9f77e25019b64"
+    },
+    "raw_ref/tfim_N12_h1.10.npz": {
+      "key": "raw_ref/tfim_N12_h1.10.npz",
+      "path": "exp01/data/raw_ref/tfim_N12_h1.10.npz",
+      "sha256": "f0a0a178621464cfa004da70fc4c902684214958b226b31fe9047bcf1fb8da7a"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.10_train.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.10_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.10_train.npz",
+      "sha256": "9bb2689a1ccbe8364f4e03b3fcb9c1b1d15f74ccbc415bd8417f99bd8e95b447"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.10_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.10_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.10_train.npz",
+      "sha256": "712e3d41f74f2bd01c67427da0aa7ddfafb525a62bb87deab549b5eb026ed5ad"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.10_val.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.10_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.10_val.npz",
+      "sha256": "0f6fcb2fbbf704e294b1ddc7eac00bfc537c21c663d4ed9f11535522449f27c0"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.10_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.10_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.10_val.npz",
+      "sha256": "7879ded8a552fe5e344d5f6c9b96cc95dfa71773f126badc1b5933488f134d02"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.10_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.10_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.10_eval_reserved.npz",
+      "sha256": "afaeec33b84eb565939a6e4cd8fb96e6ca8a6f212cfa7f08d54201d8bdd8ede2"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.10_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.10_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.10_eval_reserved.npz",
+      "sha256": "625e64ed2ecb8a3d6f4deea319d5d6ff293d65e4f3100037dade5c71142d5dd1"
+    },
+    "raw_ref/tfim_N12_h1.50.npz": {
+      "key": "raw_ref/tfim_N12_h1.50.npz",
+      "path": "exp01/data/raw_ref/tfim_N12_h1.50.npz",
+      "sha256": "5bd10d112f14fd92c05c0579293c59e13e09eef751f2ab89d51e2ed5f93d45d8"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.50_heldout_extrap.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.50_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.50_heldout_extrap.npz",
+      "sha256": "9f826fe3f076e003afb46b831e50b42f2e7981df5399b2a27abbd88719d53479"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.50_heldout_extrap.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.50_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.50_heldout_extrap.npz",
+      "sha256": "91ae7050cc5c67081a3873feba470fa43f600de9ad3e65b0a55d35a527b8b88b"
+    },
+    "snapshots/primary_raw/tfim_N12_h1.50_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/tfim_N12_h1.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/tfim_N12_h1.50_eval_reserved.npz",
+      "sha256": "29c3e98926a3476095906f5fe27e45923174c80c9b83bcc7074d7ca087db313c"
+    },
+    "snapshots/sign_invariant_ablation/tfim_N12_h1.50_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/tfim_N12_h1.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/tfim_N12_h1.50_eval_reserved.npz",
+      "sha256": "803b0d78b5eb3199351fce8c7f1b0f59d677d188866d05df926b5446e40cc08b"
+    },
+    "raw_ref/xxz_N12_delta0.00.npz": {
+      "key": "raw_ref/xxz_N12_delta0.00.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta0.00.npz",
+      "sha256": "164b1967c17670d1cdf8ca7bc8045f630449f193b74924739a1812c0318adf4d"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.00_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.00_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.00_train.npz",
+      "sha256": "81686b6f329da3f9339302362a478e1c4739bb3f0213922dce8e47ce018d1614"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.00_train.npz",
+      "sha256": "e1958caf042c583842be4adc0283a6aa83498d607e1e898572e39e8c4de591fe"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.00_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.00_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.00_val.npz",
+      "sha256": "343eb0fd4edef725fbeeb98258f7c0dea63279a00f91aaa80fbf35264fcdcb39"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.00_val.npz",
+      "sha256": "833caaa92908252b1aed038ed9b78e9adc616a94299bf49cfceb7d1bd9f6589c"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.00_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.00_eval_reserved.npz",
+      "sha256": "f930905f2a743eaad91308b2348c1b14b0e79d2ce293e738b5ee00d7c6eac5a3"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.00_eval_reserved.npz",
+      "sha256": "bdafb4f215f3c48de6db03bca52bf1c4f4cf5e2daee50e65fc94adc598f987aa"
+    },
+    "raw_ref/xxz_N12_delta0.25.npz": {
+      "key": "raw_ref/xxz_N12_delta0.25.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta0.25.npz",
+      "sha256": "f58f198daa9e9be37dc1630259fae05171fc9eb649b52b733d38db03307ad0dd"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.25_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.25_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.25_train.npz",
+      "sha256": "fb8ebab99711b092b56d0f21cbbc5c94fdc4a5aca04b03c67390d4e5aedaeef1"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.25_train.npz",
+      "sha256": "39cf7124d897b5083c989afeb57e209e442e3f71e078cb988b3688798c23beed"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.25_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.25_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.25_val.npz",
+      "sha256": "99b046d52d08ad2224e901136a07b30122a09920c5219f5d04b311667ebe9ad2"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.25_val.npz",
+      "sha256": "8a92e04bc2a2bb1cbac678488d115d98fd4553eaef2c9b53bfcd015e6467cd8a"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.25_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.25_eval_reserved.npz",
+      "sha256": "d2d193f4c1f6abcc4fa90ccaef268dc85911e09de4299f3dc45fa1fd87a1fd13"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.25_eval_reserved.npz",
+      "sha256": "bc59b0271885f87be6288a0eb475e50566b001d2330d86ae8753a5debd8bb1e2"
+    },
+    "raw_ref/xxz_N12_delta0.50.npz": {
+      "key": "raw_ref/xxz_N12_delta0.50.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta0.50.npz",
+      "sha256": "8bc2afc78d81512a0ac14657dc484d7b941f602efe2e1a5ee842ff3b2a66152f"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.50_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.50_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.50_train.npz",
+      "sha256": "8a1e8b806909e2de301e108c6e810056847aa71e50d1b7b5cff82d532292a582"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.50_train.npz",
+      "sha256": "dac98d1c68dd03a77a64d8e0c01be792314d12592956b4c667f84faa7cb02a2d"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.50_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.50_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.50_val.npz",
+      "sha256": "90f323a291314b30b9739131187c92abb3c20ab02fdf8bfdf765dc3ec0b9dfa6"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.50_val.npz",
+      "sha256": "8f1f62509d0d66d7c8787ce4dc9c8a4a77579f730e3975ddcb76048c44715097"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.50_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.50_eval_reserved.npz",
+      "sha256": "ea18dc27eb8720db8bc832d54eece2fbbbc332e9c8f5e5ae249ac426f424bb16"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.50_eval_reserved.npz",
+      "sha256": "9c7ac5555441edf585451ff92063b04703983d1a0da2d95db60efdd96b66453a"
+    },
+    "raw_ref/xxz_N12_delta0.75.npz": {
+      "key": "raw_ref/xxz_N12_delta0.75.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta0.75.npz",
+      "sha256": "d8db84ff566fb5b3d8c7c78eceb174b22e365bc1866e370fe8945eea07e4d18f"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.75_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.75_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.75_train.npz",
+      "sha256": "977eb66cafcd5de6a8704ca20532b0adfb2642604c16fb2872cddae19eb497ab"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.75_train.npz",
+      "sha256": "4054f16d9a644fb6764738c4177bc7aad8b9090705d29b0c927f08d1f676ed24"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.75_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.75_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.75_val.npz",
+      "sha256": "53f0f419a41a577471aee1aeafbaa2392f63c4d91c11a553fa53f155ab5b0546"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.75_val.npz",
+      "sha256": "ef7538d27c7fd34e60f780ea496d12f6dd2552b3a26cc78b5410814744e7742f"
+    },
+    "snapshots/primary_raw/xxz_N12_delta0.75_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta0.75_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta0.75_eval_reserved.npz",
+      "sha256": "3d9daa572c222b84e6450bb7929f54e13e5bd2c33e6c60cdd40818c00773442e"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta0.75_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta0.75_eval_reserved.npz",
+      "sha256": "0588e500f9aa629f8f100297f2c7048da613993bc3ce8b729a9d567061123ab1"
+    },
+    "raw_ref/xxz_N12_delta1.00.npz": {
+      "key": "raw_ref/xxz_N12_delta1.00.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta1.00.npz",
+      "sha256": "26e6004dbd04cf4d45e7ea38e95dabf2052b4ccc96abf4e16987a7328e17a707"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.00_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.00_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.00_train.npz",
+      "sha256": "b3ee3f45695300dc5ab62cf28ecb94fbfdc5f00a2af9d8b1aeca8920d2713e1a"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.00_train.npz",
+      "sha256": "e96adb6d9e38391b47bb67f4d55166be581174455935aacef20f2eb6d4e229b1"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.00_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.00_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.00_val.npz",
+      "sha256": "a59481daac70fea4a60e3a533f945ea49dbd23ffb2f213c008c8563a9b8a6296"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.00_val.npz",
+      "sha256": "6a69223f1d9a1df70b2f29fb6ecac6d13e0e81524bd4f5077423d2873357ff5d"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.00_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.00_eval_reserved.npz",
+      "sha256": "82e2a1462d41193080704e493aa0613c490a60a623767d70f1c49718d638f913"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.00_eval_reserved.npz",
+      "sha256": "5e23f52480db54727ae2cca3f524fc7791201925596011102e0ca50bc76e4892"
+    },
+    "raw_ref/xxz_N12_delta1.25.npz": {
+      "key": "raw_ref/xxz_N12_delta1.25.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta1.25.npz",
+      "sha256": "12acee3ec664db6333f6be497ca1716d14cb6045f6097c0d655b1e2ef8d3bde7"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.25_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.25_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.25_train.npz",
+      "sha256": "0598176bd6a4cc245ecf3bc33b88717ef91470ff1f1204926d3490b1c641ca63"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.25_train.npz",
+      "sha256": "7bbca30ce9f7bb410db476dab6954f9ca28bd663d6494eea5de16f7bdfefcc7d"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.25_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.25_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.25_val.npz",
+      "sha256": "c64c0a4b273c56d87d23c327423bcf9d077d0f74e16d820a124ebf8d5818b119"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.25_val.npz",
+      "sha256": "63cfcbe7c2e53460368dd99f43dbaa6f58e1074c2a01789cb58a029e22e24fbe"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.25_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.25_eval_reserved.npz",
+      "sha256": "befd544f12cf8975174b8a6390138ceafcc048189384960d11be099304d56e61"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.25_eval_reserved.npz",
+      "sha256": "d3656f933ff58f0773d0dbc40168c310641fbc5c9cab589eb3ce17724551ff66"
+    },
+    "raw_ref/xxz_N12_delta1.50.npz": {
+      "key": "raw_ref/xxz_N12_delta1.50.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta1.50.npz",
+      "sha256": "922c8817d86397701bcd7ee0469f11ff549874681f08caabd0da20a484d9e898"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.50_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.50_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.50_train.npz",
+      "sha256": "6e415e0eb0461758162e00318f9c56f4b60f69e6b128385b6618bac3719abc07"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.50_train.npz",
+      "sha256": "62b5a20d059b7c28bbed52355e5248924a77aac1eabfe29fe5f7abaea9f3982f"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.50_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.50_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.50_val.npz",
+      "sha256": "510a6aa7665ef0dc0a725510739088d6b46e477df2e11fdcf90c7089ee4786d0"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.50_val.npz",
+      "sha256": "3ceb09d3f8274816e11c3c2607e8815b9918beb922a6089a6c4ad7ededa071bc"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.50_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.50_eval_reserved.npz",
+      "sha256": "fb3fc9b1b5fe6ea652407c64028385662c04608fa8937aa34b394e7675c42e89"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.50_eval_reserved.npz",
+      "sha256": "1197fbc23347ef8dcd37b343a46e8961fe6a2c10fdb0fbb856c06599b750a271"
+    },
+    "raw_ref/xxz_N12_delta1.75.npz": {
+      "key": "raw_ref/xxz_N12_delta1.75.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta1.75.npz",
+      "sha256": "2985ce75de25e7ed872b32849211cdf50f8eb2f52833d1daf1438a884328a27e"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.75_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.75_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.75_train.npz",
+      "sha256": "3ab835d26225f6ceec43cc9e1c3aefe5c86f3cbe388eef8671506179418fbca5"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.75_train.npz",
+      "sha256": "93a7c22ae3a145d35361a555dcedffe9f6973531e6f2d98fd096d0d7ea00063d"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.75_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.75_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.75_val.npz",
+      "sha256": "55e8a332d406a1ebc0cc356944b9ec5d2cd7035fd35fa9741a88c89e0685885c"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.75_val.npz",
+      "sha256": "ec670c9a9d77b27c2607172bfb0a73297c6f9d1767af0d0e4638638632188e23"
+    },
+    "snapshots/primary_raw/xxz_N12_delta1.75_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta1.75_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta1.75_eval_reserved.npz",
+      "sha256": "2eecea8250ce5552d704b1e4224115f0ae26e0764e9a428bc41a754896f63a6b"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta1.75_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta1.75_eval_reserved.npz",
+      "sha256": "ba6f30edfbd4b79d0aa9e835341a53c3814b661f6521e2828bff02a3607baa80"
+    },
+    "raw_ref/xxz_N12_delta2.00.npz": {
+      "key": "raw_ref/xxz_N12_delta2.00.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta2.00.npz",
+      "sha256": "14d454c17d42bb5bd29bb28d170cac993b541f5184e942cbcb66bcb78b4525e0"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.00_train.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.00_train.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.00_train.npz",
+      "sha256": "6eb7bda732d1004ddba641a50ddb728d08f8bd97a223ca67d2cee5f0d2aaaff8"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_train.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_train.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.00_train.npz",
+      "sha256": "af387bd7a4abe78f82511e1b974329cdefe91fb39f0454f832313ba77b76f469"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.00_val.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.00_val.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.00_val.npz",
+      "sha256": "66e0d0c56ff0abb031c8f0e4b7dbedea0c1cab237b495c5209866e54669dcaa2"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_val.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_val.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.00_val.npz",
+      "sha256": "20283ae0b16d5ac094b522e1ba7e64f052763fbcfc7b8d8643a128dba1664c93"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.00_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.00_eval_reserved.npz",
+      "sha256": "c16abc96c46dc7be98c21aca20574d6ceef00a7e318ef74611270082cc7bc0d2"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.00_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.00_eval_reserved.npz",
+      "sha256": "7484238f0ec87f4772f2a95e1c35881fd07a3b1304f7efe517c10b810e733257"
+    },
+    "raw_ref/xxz_N12_delta2.25.npz": {
+      "key": "raw_ref/xxz_N12_delta2.25.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta2.25.npz",
+      "sha256": "c6584d4fb020a0eed2a2b6fe14e9ee77e3efd25913b1382122c3704c546f2a73"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.25_heldout_extrap.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.25_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.25_heldout_extrap.npz",
+      "sha256": "42ac460cf44ce78a781394c6b2e86a5f58de48e78478fec3bec144a3fd8402b4"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.25_heldout_extrap.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.25_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.25_heldout_extrap.npz",
+      "sha256": "d2f894a791d2201d5d7a1bdf7b18be0cc44c1c93103636fc35448a9757a01822"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.25_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.25_eval_reserved.npz",
+      "sha256": "976176ad43e08d4b746fb653b3ff825dfcb9a1371391943a2291d0afc984a889"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.25_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.25_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.25_eval_reserved.npz",
+      "sha256": "e167e1a8eae2c1fb54395ce91e6877f2f88167fc2690e2fbd64a5538f8433ec5"
+    },
+    "raw_ref/xxz_N12_delta2.50.npz": {
+      "key": "raw_ref/xxz_N12_delta2.50.npz",
+      "path": "exp01/data/raw_ref/xxz_N12_delta2.50.npz",
+      "sha256": "a5cf97e89a7deca8cc213dc666f81beac7ca92a816f31746a44ddfe6fdbff5a5"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.50_heldout_extrap.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.50_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.50_heldout_extrap.npz",
+      "sha256": "2efe6b71ff6d7a476110d891a08f4b2c2c59876fbb374bf83cfcc180208d012d"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.50_heldout_extrap.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.50_heldout_extrap.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.50_heldout_extrap.npz",
+      "sha256": "82bf53e41ffc719ca6256eb4757760c5ae0bcc2285904ce332a1d34ca8e428d6"
+    },
+    "snapshots/primary_raw/xxz_N12_delta2.50_eval_reserved.npz": {
+      "key": "snapshots/primary_raw/xxz_N12_delta2.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/primary_raw/xxz_N12_delta2.50_eval_reserved.npz",
+      "sha256": "620a6c8290404a55908b099e0850de68a2edafb18ee5f4ab82cceaa25c83f9e8"
+    },
+    "snapshots/sign_invariant_ablation/xxz_N12_delta2.50_eval_reserved.npz": {
+      "key": "snapshots/sign_invariant_ablation/xxz_N12_delta2.50_eval_reserved.npz",
+      "path": "exp01/data/snapshots/sign_invariant_ablation/xxz_N12_delta2.50_eval_reserved.npz",
+      "sha256": "61b56be584c2ed3fe67be483c63c345d81176f8931b43f7f1a436e341289d576"
+    }
+  }
+}

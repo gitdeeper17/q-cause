@@ -1,0 +1,34 @@
+{
+  "arm": "sign_invariant_ablation",
+  "N": 12,
+  "latent_dim": 8,
+  "random_phi_params": 3440,
+  "vae_params": 6620,
+  "bootstrap_B": 5000,
+  "bootstrap_seed": 4004,
+  "config_sha256": "d6a0cf7df18d73ccaa7da9916710cdeb98a161dcb0934ad70edae070198cc7a7",
+  "gate_report_sha256": "cbf4bd786a23071a4e1d395a7326097da57e1dba4f1a23e629fef72c46dee13f",
+  "model_provenance": {
+    "phi": {
+      "feature_provenance": "VAE encoder output",
+      "bootstrap_status": "APPLICABLE",
+      "feature_dim": 8
+    },
+    "random_phi": {
+      "feature_provenance": "Random encoder (matched architecture)",
+      "bootstrap_status": "APPLICABLE",
+      "feature_dim": 8
+    },
+    "zz_raw": {
+      "feature_provenance": "Nearest-neighbor ZZ correlations per snapshot",
+      "bootstrap_status": "APPLICABLE",
+      "feature_dim": 11
+    },
+    "symmetry_structure": {
+      "feature_provenance": "Delta-level symmetry features (5 components)",
+      "bootstrap_status": "NOT_APPLICABLE",
+      "note": "\u0394-level features; resampling snapshots does not change them. \u0394R\u00b2_point reported only; not part of Positive decision.",
+      "feature_dim": 5
+    }
+  }
+}

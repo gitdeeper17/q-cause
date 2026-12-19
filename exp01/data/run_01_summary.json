@@ -1,0 +1,133 @@
+{
+  "n_tasks": 11,
+  "n_completed": 11,
+  "sizes": [
+    12
+  ],
+  "models": [
+    "xxz"
+  ],
+  "results": [
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 0.0,
+      "energy": -15.454813220625118,
+      "maf2_ref": 0.16666666666666674,
+      "zz_nn_ref": -0.414672311952097,
+      "magnetization": -4.553649124439119e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 0.25,
+      "energy": -16.77181886165153,
+      "maf2_ref": 0.19499421078180118,
+      "zz_nn_ref": -0.46277757146502596,
+      "magnetization": -3.0357660829594124e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 0.5,
+      "energy": -18.229089763321603,
+      "maf2_ref": 0.23019354198599226,
+      "zz_nn_ref": -0.5084774149450417,
+      "magnetization": 8.0953762212251e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 0.75,
+      "energy": -19.821860887926277,
+      "maf2_ref": 0.2739176671213259,
+      "zz_nn_ref": -0.5533447781676312,
+      "magnetization": -4.04768811061255e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 1.0,
+      "energy": -21.549563669780845,
+      "maf2_ref": 0.32763621225001305,
+      "zz_nn_ref": -0.5985989908272448,
+      "magnetization": -2.3129646346357427e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 1.25,
+      "energy": -23.414509083409083,
+      "maf2_ref": 0.39170863310652076,
+      "zz_nn_ref": -0.6448708983909914,
+      "magnetization": -5.782411586589357e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 1.5,
+      "energy": -25.419415289664265,
+      "maf2_ref": 0.4641386182522006,
+      "zz_nn_ref": -0.6917224746720513,
+      "magnetization": 4.625929269271485e-18,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 1.75,
+      "energy": -27.563729952947092,
+      "maf2_ref": 0.5400652504699903,
+      "zz_nn_ref": -0.7374346608247319,
+      "magnetization": -1.3877787807814457e-17,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 2.0,
+      "energy": -29.840469502043565,
+      "maf2_ref": 0.6131485874170841,
+      "zz_nn_ref": -0.779611193596848,
+      "magnetization": 1.850371707708594e-17,
+      "n_snapshots_files": 6
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 2.25,
+      "energy": -32.23589670724673,
+      "maf2_ref": 0.6781906257604986,
+      "zz_nn_ref": -0.8163312220854717,
+      "magnetization": 1.850371707708594e-17,
+      "n_snapshots_files": 4
+    },
+    {
+      "model": "xxz",
+      "N": 12,
+      "param_name": "delta",
+      "param_value": 2.5,
+      "energy": -34.732237935250495,
+      "maf2_ref": 0.7327696166384402,
+      "zz_nn_ref": -0.8468694596570575,
+      "magnetization": 1.850371707708594e-17,
+      "n_snapshots_files": 4
+    }
+  ]
+}
