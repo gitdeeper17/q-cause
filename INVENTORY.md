@@ -133,7 +133,9 @@ Total: **6 data figures** (PNG, 300 DPI).
 | **Figshare** | [10.6084/m9.figshare.35401129](https://doi.org/10.6084/m9.figshare.35401129) | Published ✅ |
 | **AsPredicted** | [#332,897](https://aspredicted.org/aq8vq2.pdf) | Approved ✅ |
 | **OSF** | [10.17605/OSF.IO/4M35K](https://doi.org/10.17605/OSF.IO/4M35K) | Registered ✅ |
-| **Zenodo** | 10.5281/zenodo.25371981 | Reserved |
+| **Zenodo (v0.2.0)** | 10.5281/zenodo.25418492 | Published ✅ |
+| **Zenodo (v0.1.0)** | 10.5281/zenodo.25371981 | Published ✅ |
+| **Zenodo concept** | 10.5281/zenodo.25371980 | All versions |
 | **PyPI** | q-cause | Planned (v0.1.0) |
 | **GitHub** | gitdeeper17/q-cause | Planned |
 | **GitLab** | gitdeeper17/q-cause | Planned |

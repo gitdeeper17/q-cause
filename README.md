@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/badge/Version-0.2.0--dev%20(EXP--01%20%2B%20EXP--02)-orange)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-EXP--01%20complete-brightgreen)](PROJECT.md)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25371981-orange)](https://doi.org/10.5281/zenodo.25371981)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281/zenodo.25418492.replace("/", "%2F")-brightgreen)](https://doi.org/10.5281/zenodo.25371981)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35401129-blue)](https://doi.org/10.6084/m9.figshare.35401129)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-%23332897-blueviolet)](https://aspredicted.org/aq8vq2.pdf)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F4M35K-teal)](https://doi.org/10.17605/OSF.IO/4M35K)
