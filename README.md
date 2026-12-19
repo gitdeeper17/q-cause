@@ -215,10 +215,6 @@ Total: **2 × 45 = 90 snapshot datasets** (one dataset per (arm, parameter)).
 
 **Pass rate: 0/2 (0%) — Strong negative in both arms.**
 
-![Final verdict distribution](figures/fig01_r2_comparison.png)
-
-*Figure 1: R² comparison across models and arms.*
-
 ## Figures
 
 All figures are stored in `docs/figures/`. The manuscript contains **18 data figures**, referenced via relative paths.
