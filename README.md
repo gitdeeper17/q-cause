@@ -104,28 +104,41 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 | **v0.2** | Planned: N = 16 (sparse ED), N = 20 (DMRG) | Deferred | n/a |
 | **v0.3** | Planned: EXP-02 (phase discrimination), EXP-03 (zero-shot observable transfer) | Deferred | n/a |
 
-## EXP-02 — Measurement-Basis Interventions (in progress)
+## EXP-02 — Measurement-Basis Interventions (complete)
 
-**Status:** RUN-01/02/03 complete (φ extraction). RUN-04/05/06 pending.
-
+**Status:** RUN-01..RUN-06 DONE. **216 tests passing** (3 deselected end_to_end).
 **Design:** 6-stage pipeline. 16 configs (5 TFIM + 11 XXZ), 4 bases (Z, X, Y, rot).
 3 conditions (S→S, S→T, T→T). Frozen protocol `exp02_locked.yaml`
 (SHA-256 `112fe0ca...`, unchanged).
 
-**Delivered so far:**
+**Pipeline:**
 
 | RUN | Unit | Output | pytest | Status |
 |---|---|---|---|---|
 | RUN-01 | `run_01_generate_all_bases.py` | 64 snapshots | — | DONE |
 | RUN-02 | `run_02_train_vaes.py` | 8 VAEs | — | DONE |
-| RUN-03 | `run_03_extract_phi.py` | 64 φ NPZ | 13/13 | DONE |
-| RUN-04 | `run_04_ridge_mse.py` | MSE grid + τ | — | PENDING |
-| RUN-05 | `run_05_bootstrap.py` | CIs + Bonferroni | — | PENDING |
-| RUN-06 | `run_06_h3.py` | H3 + tables | — | PENDING |
+| RUN-03 | `run_03_extract_phi.py` | 64 φ | 13/13 | DONE |
+| RUN-04 | `run_04_ridge_mse.py` | 80 MSE + 12 α + 12 probes | 20/20 | DONE |
+| RUN-05 | `run_05_bootstrap.py` | 60 dists + CIs | 17/17 | DONE |
+| RUN-06 | `run_06_h3.py` | 6 H3 Δ dists + primary JSON | 15/15 | DONE |
 
-**Total exp02 tests:** 166 passed (48.18s).
+**Key findings (EXP-02):**
 
-See `exp02/research/runs_log.md` for the full pipeline and `exp02/README.md` for operational details.
+| # | Observation | Evidence |
+|:-:|---|---|
+| O1 | H3 primary: `Δ_source > 0` — **6/6 Positive after Bonferroni** | `h3/h3_primary.json` |
+| O2 | H1-B: `τ_test(S→T)` — Inconclusive after Bonferroni (5/6 before) | `bootstrap/summary.json` |
+| O3 | Δ range: +1.54e-02 to +3.74e-02 | `h3/h3_primary.json` |
+| O4 | Exploratory H3 contrasts: deferred (disjoint held-out) | `h3/exploratory_deferred.json` |
+| O5 | Frozen protocol unchanged | SHA-256 `112fe0ca...` |
+
+**Zenodo v0.2.0**: [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) — Published 2026-12-19.
+**EXP-01 v0.1.0**: [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) — Published 2026-12-18.
+
+See `exp02/research/run_05_report.md` and `exp02/research/run_06_report.md`
+for full methodology and locked scientific reading.
+
+---
 
 ## Experiment design
 
