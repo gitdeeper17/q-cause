@@ -45,6 +45,7 @@ Acceptance tests for EXP-03 implementation. Tests verify:
 | B6 | `effective_dimension` on isotropic matrix returns d | `PR ≈ 8` | TBD |
 | B7 | `effective_dimension` invariant to rotation | `PR(R φ) == PR(φ)` | TBD |
 | B8 | `effective_dimension` invariant to scaling | `PR(c φ) == PR(φ)` | TBD |
+| B9 | `effective_dimension` zero covariance | `PR == 0.0`, no NaN/Inf | TBD |
 
 ### C — Computation (B1, B2)
 
@@ -79,11 +80,11 @@ Acceptance tests for EXP-03 implementation. Tests verify:
 | Gate | Items |
 |---|---:|
 | A | 8 |
-| B | 8 |
+| B | 9 |
 | C | 3 |
 | D | 3 |
 | E | 5 |
-| **Total** | **27** |
+| **Total** | **28** |
 
 ---
 
