@@ -252,6 +252,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (audit-recorded, not code-modified)
+
+- **RUN-05 audit record**: documented a partial-validity finding in
+  `exp02/src/run_05_bootstrap.py`. The bootstrap distributions for
+  `tau_train` and (indirectly) `tau_interaction` were constructed with
+  an incorrect MSE component (`phi_ZZ` instead of
+  `phi_all[cid][b]["Z"]`). The affected distributions and their
+  classifications are excluded from scientific inference.
+  `tau_test` and `tau_aligned` bootstrap distributions are retained as
+  valid within the frozen protocol. RUN-04 point estimates for
+  `tau_train` and `tau_interaction` remain valid as point estimates
+  only. No code change, no artifact change, no v0.2.2 release at this
+  stage. See `exp02/research/run_05_report.md` §"Audit Record".
+
 ### Planned
 
 - **v0.2** — N=16 (sparse ED), N=20 (DMRG convergence gate)

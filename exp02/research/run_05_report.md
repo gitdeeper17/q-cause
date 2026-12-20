@@ -97,3 +97,123 @@ Per-entry fields: `point`, `ci_low`, `ci_high`, `ci_low_bonf`, `ci_high_bonf`,
 ## Next
 **RUN-06**: H3 source-training-regime contrast (Δ_source = τ_S2T − τ_T2T),
 Bonferroni = 3, final tables.
+
+---
+
+## Audit Record — RUN-05 Partial Validity
+
+**Date:** 2026-12-20
+**Scope:** RUN-05 bootstrap distributions for `tau_train` and `tau_interaction`.
+**Evidence:** code review of `exp02/src/run_05_bootstrap.py` + numerical
+comparison of RUN-04 point estimates against RUN-05 distribution means.
+
+### Error description
+
+The bootstrap distributions for `tau_train` were constructed with an
+incorrect MSE component: the `MSE(b, Z)` term was drawn from `phi_ZZ`
+instead of `phi_all[cid][b]["Z"]`.
+
+```python
+# Incorrect
+phi_int = phi_ZZ
+
+# Required representation for the defined estimand
+phi_int = phi_all[cid][b]["Z"]
+```
+
+Because tau_interaction is constructed element-wise from tau_train
+distributions, the error propagates to tau_interaction bootstrap
+distributions.
+
+No evidence of impact on RUN-01 through RUN-04 or RUN-06 was
+identified in this audit. The identified implementation error is
+confined to the RUN-05 bootstrap construction of tau_train and
+tau_interaction.
+
+Validity matrix
+
+Output Status Note
+tau_test distributions VALID MSE(Z, b) uses phi_{b_te} — correct
+tau_test CIs (unadjusted) VALID —
+tau_test CIs (Bonferroni) VALID —
+tau_aligned distributions VALID MSE(b, b) — correct
+tau_aligned CIs (unadjusted) VALID —
+tau_aligned CIs (Bonferroni) VALID —
+tau_train distributions INVALID Wrong MSE(b, Z) source
+tau_train classifications INVALID Derived from invalid distributions
+tau_interaction distributions INVALID Derived from invalid tau_train
+tau_interaction classifications INVALID Derived from invalid distributions
+
+Numerical verification
+
+RUN-04 point estimates were compared against RUN-05 distribution means
+for the unaffected estimands:
+
+Estimand Max absolute difference
+tau_test small, consistent with resampling
+tau_aligned small, consistent with resampling
+
+The convergence appeared consistently across all three conditions, all
+five held-out configurations, and all three measurement bases
+(X, Y, rot). This provides numerical support — independent of code
+inspection — that the tau_test and tau_aligned paths are correct.
+
+What remains valid from EXP-02
+
+· RUN-04 MSE grid: valid; the identified RUN-05 bootstrap error
+  does not alter these stored evaluation results.
+· RUN-04 alpha selections: valid.
+· RUN-04 tau_test point estimates: valid.
+· RUN-04 tau_aligned point estimates: valid.
+· RUN-04 tau_train point estimates: valid as RUN-04 point
+  estimates only; no valid RUN-05 bootstrap uncertainty intervals are
+  available for these estimands.
+· RUN-04 tau_interaction point estimates: valid as RUN-04 point
+  estimates only; no valid RUN-05 bootstrap uncertainty intervals are
+  available for these estimands.
+· RUN-05 tau_test bootstrap CIs: valid within the frozen protocol.
+· RUN-05 tau_aligned bootstrap CIs: valid within the frozen
+  protocol.
+· RUN-06 H3 primary results: valid according to their own audit;
+  RUN-06 does not consume tau_train or tau_interaction bootstrap
+  distributions.
+
+Note on historical naming: tau_train_S_to_T is a historical name
+in the implementation. It does not mean the estimand applies only to
+the S_to_T condition — the value is computed per condition from that
+condition's own MSE grid.
+
+What is excluded from scientific inference
+
+· tau_train bootstrap CIs — must not be used.
+· tau_train bootstrap classifications — must not be used.
+· tau_interaction bootstrap CIs — must not be used.
+· tau_interaction bootstrap classifications — must not be used.
+
+What is NOT required
+
+· No VAE retraining.
+· No φ re-extraction.
+· No RUN-04 re-execution.
+· No RUN-05 re-execution at this stage.
+· No modification of the frozen protocol (exp02_locked.yaml, SHA-256
+  112fe0ca...).
+· No modification of tau_point.json or mse_grid.json.
+· No modification of published v0.2.1 artifacts.
+
+Decision
+
+RUN-05: PARTIAL VALIDITY due to an estimand implementation error.
+
+The error is confined to tau_train and tau_interaction bootstrap
+distributions. tau_test and tau_aligned bootstrap distributions
+are retained as valid for scientific inference within the frozen
+protocol scope.
+
+The RUN-04 point estimates of tau_train and tau_interaction remain
+valid as point estimates only. No valid RUN-05 bootstrap uncertainty
+intervals are available for these estimands.
+
+This audit record is preserved as part of the EXP-02 documentation.
+No retrospective modification of published v0.2.1 artifacts is
+performed. The record documents the finding as-is.
