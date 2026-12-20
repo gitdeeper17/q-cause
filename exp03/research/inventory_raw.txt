@@ -1,0 +1,239 @@
+════════════════════════════════════════════════════════════
+  INVENTORY 1: φ INVENTORY
+════════════════════════════════════════════════════════════
+Total φ NPZ: 64
+
+Groups (b_tr, family) -> count:
+  (X, tfim): 5
+  (X, xxz): 11
+  (Y, tfim): 5
+  (Y, xxz): 11
+  (Z, tfim): 5
+  (Z, xxz): 11
+  (rot, tfim): 5
+  (rot, xxz): 11
+
+Sample per group (keys, shapes, dtypes):
+
+  X/tfim: tfim_0.50.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = X
+    family: scalar <U4 = tfim
+    config_id: scalar <U9 = tfim_0.50
+    seed: scalar uint64 = 12092897867319984100
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U9 = X_tfim.pt
+
+  X/xxz: xxz_0.00.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = X
+    family: scalar <U3 = xxz
+    config_id: scalar <U8 = xxz_0.00
+    seed: scalar uint64 = 16496441866431564889
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U8 = X_xxz.pt
+
+  Y/tfim: tfim_0.50.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = Y
+    family: scalar <U4 = tfim
+    config_id: scalar <U9 = tfim_0.50
+    seed: scalar uint64 = 11551267782005636974
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U9 = Y_tfim.pt
+
+  Y/xxz: xxz_0.00.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = Y
+    family: scalar <U3 = xxz
+    config_id: scalar <U8 = xxz_0.00
+    seed: scalar int64 = 7165116086758579075
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U8 = Y_xxz.pt
+
+  Z/tfim: tfim_0.50.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = Z
+    family: scalar <U4 = tfim
+    config_id: scalar <U9 = tfim_0.50
+    seed: scalar int64 = 4258357290864175140
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U9 = Z_tfim.pt
+
+  Z/xxz: xxz_0.00.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U1 = Z
+    family: scalar <U3 = xxz
+    config_id: scalar <U8 = xxz_0.00
+    seed: scalar uint64 = 17612620238198258148
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U8 = Z_xxz.pt
+
+  rot/tfim: tfim_0.50.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U3 = rot
+    family: scalar <U4 = tfim
+    config_id: scalar <U9 = tfim_0.50
+    seed: scalar uint64 = 10594470573052424211
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U11 = rot_tfim.pt
+
+  rot/xxz: xxz_0.00.npz
+    phi_Z: (2000, 8) float32
+    phi_X: (2000, 8) float32
+    phi_Y: (2000, 8) float32
+    phi_rot: (2000, 8) float32
+    b_tr: scalar <U3 = rot
+    family: scalar <U3 = xxz
+    config_id: scalar <U8 = xxz_0.00
+    seed: scalar int64 = 3497843057073971237
+    n_snapshots: scalar int64 = 2000
+    latent_dim: scalar int64 = 8
+    source_vae: scalar <U10 = rot_xxz.pt
+
+════════════════════════════════════════════════════════════
+  INVENTORY 2: RAW_REF OBSERVABLES
+════════════════════════════════════════════════════════════
+Total raw_ref NPZ: 16
+
+All observables across all configs:
+  tfim_N12_h0.50             tfim  h=0.50  E0=-12.7626  maf2=0.005242  zz_nn=+0.9342  mag=2.14e-10  admitted=True
+  tfim_N12_h0.90             tfim  h=0.90  E0=-14.6151  maf2=0.019107  zz_nn=+0.7314  mag=3.78e-14  admitted=True
+  tfim_N12_h1.00             tfim  h=1.00  E0=-15.3226  maf2=0.024866  zz_nn=+0.6384  mag=8.33e-16  admitted=True
+  tfim_N12_h1.10             tfim  h=1.10  E0=-16.1420  maf2=0.030383  zz_nn=+0.5493  mag=1.00e-14  admitted=True
+  tfim_N12_h1.50             tfim  h=1.50  E0=-20.0646  maf2=0.043529  zz_nn=+0.3574  mag=5.21e-15  admitted=True
+  xxz_N12_delta0.00          xxz   delta=0.00  E0=-15.4548  maf2=0.166667  zz_nn=-0.4147  mag=-4.55e-18  admitted=True
+  xxz_N12_delta0.25          xxz   delta=0.25  E0=-16.7718  maf2=0.194994  zz_nn=-0.4628  mag=-3.04e-18  admitted=True
+  xxz_N12_delta0.50          xxz   delta=0.50  E0=-18.2291  maf2=0.230194  zz_nn=-0.5085  mag=8.10e-18  admitted=True
+  xxz_N12_delta0.75          xxz   delta=0.75  E0=-19.8219  maf2=0.273918  zz_nn=-0.5533  mag=-4.05e-18  admitted=True
+  xxz_N12_delta1.00          xxz   delta=1.00  E0=-21.5496  maf2=0.327636  zz_nn=-0.5986  mag=-2.31e-18  admitted=True
+  xxz_N12_delta1.25          xxz   delta=1.25  E0=-23.4145  maf2=0.391709  zz_nn=-0.6449  mag=-5.78e-18  admitted=True
+  xxz_N12_delta1.50          xxz   delta=1.50  E0=-25.4194  maf2=0.464139  zz_nn=-0.6917  mag=4.63e-18  admitted=True
+  xxz_N12_delta1.75          xxz   delta=1.75  E0=-27.5637  maf2=0.540065  zz_nn=-0.7374  mag=-1.39e-17  admitted=True
+  xxz_N12_delta2.00          xxz   delta=2.00  E0=-29.8405  maf2=0.613149  zz_nn=-0.7796  mag=1.85e-17  admitted=True
+  xxz_N12_delta2.25          xxz   delta=2.25  E0=-32.2359  maf2=0.678191  zz_nn=-0.8163  mag=1.85e-17  admitted=True
+  xxz_N12_delta2.50          xxz   delta=2.50  E0=-34.7322  maf2=0.732770  zz_nn=-0.8469  mag=1.85e-17  admitted=True
+
+════════════════════════════════════════════════════════════
+  INVENTORY 3: MSE GRID + TAU POINT + H3
+════════════════════════════════════════════════════════════
+MSE grid:
+  S_to_S  tfim_1.50    b_tr=Z   b_te=Z    MSE=0.000535
+  S_to_S  tfim_1.50    b_tr=Z   b_te=X    MSE=0.000570
+  S_to_S  tfim_1.50    b_tr=Z   b_te=Y    MSE=0.000529
+  S_to_S  tfim_1.50    b_tr=Z   b_te=rot  MSE=0.000565
+  S_to_S  tfim_1.50    b_tr=X   b_te=Z    MSE=0.000331
+  S_to_S  tfim_1.50    b_tr=X   b_te=X    MSE=0.000670
+  S_to_S  tfim_1.50    b_tr=X   b_te=Y    MSE=0.000232
+  S_to_S  tfim_1.50    b_tr=X   b_te=rot  MSE=0.000482
+  S_to_S  tfim_1.50    b_tr=Y   b_te=Z    MSE=0.000447
+  S_to_S  tfim_1.50    b_tr=Y   b_te=X    MSE=0.000630
+  S_to_S  tfim_1.50    b_tr=Y   b_te=Y    MSE=0.000353
+  S_to_S  tfim_1.50    b_tr=Y   b_te=rot  MSE=0.000520
+  S_to_S  tfim_1.50    b_tr=rot b_te=Z    MSE=0.000508
+  S_to_S  tfim_1.50    b_tr=rot b_te=X    MSE=0.000624
+  S_to_S  tfim_1.50    b_tr=rot b_te=Y    MSE=0.000546
+  S_to_S  tfim_1.50    b_tr=rot b_te=rot  MSE=0.000553
+  S_to_T  xxz_2.25     b_tr=Z   b_te=Z    MSE=0.430519
+  S_to_T  xxz_2.25     b_tr=Z   b_te=X    MSE=0.434871
+  S_to_T  xxz_2.25     b_tr=Z   b_te=Y    MSE=0.434262
+  S_to_T  xxz_2.25     b_tr=Z   b_te=rot  MSE=0.432413
+  S_to_T  xxz_2.25     b_tr=X   b_te=Z    MSE=0.445857
+  S_to_T  xxz_2.25     b_tr=X   b_te=X    MSE=0.451423
+  S_to_T  xxz_2.25     b_tr=X   b_te=Y    MSE=0.451449
+  S_to_T  xxz_2.25     b_tr=X   b_te=rot  MSE=0.446312
+  S_to_T  xxz_2.25     b_tr=Y   b_te=Z    MSE=0.512920
+  S_to_T  xxz_2.25     b_tr=Y   b_te=X    MSE=0.477050
+  S_to_T  xxz_2.25     b_tr=Y   b_te=Y    MSE=0.475249
+  S_to_T  xxz_2.25     b_tr=Y   b_te=rot  MSE=0.494514
+  S_to_T  xxz_2.25     b_tr=rot b_te=Z    MSE=0.432422
+  S_to_T  xxz_2.25     b_tr=rot b_te=X    MSE=0.433007
+  S_to_T  xxz_2.25     b_tr=rot b_te=Y    MSE=0.433826
+  S_to_T  xxz_2.25     b_tr=rot b_te=rot  MSE=0.435489
+  S_to_T  xxz_2.50     b_tr=Z   b_te=Z    MSE=0.505126
+  S_to_T  xxz_2.50     b_tr=Z   b_te=X    MSE=0.508839
+  S_to_T  xxz_2.50     b_tr=Z   b_te=Y    MSE=0.509285
+  S_to_T  xxz_2.50     b_tr=Z   b_te=rot  MSE=0.505935
+  S_to_T  xxz_2.50     b_tr=X   b_te=Z    MSE=0.516005
+  S_to_T  xxz_2.50     b_tr=X   b_te=X    MSE=0.530607
+  S_to_T  xxz_2.50     b_tr=X   b_te=Y    MSE=0.527220
+  S_to_T  xxz_2.50     b_tr=X   b_te=rot  MSE=0.517728
+  S_to_T  xxz_2.50     b_tr=Y   b_te=Z    MSE=0.566984
+  S_to_T  xxz_2.50     b_tr=Y   b_te=X    MSE=0.550887
+  S_to_T  xxz_2.50     b_tr=Y   b_te=Y    MSE=0.553138
+  S_to_T  xxz_2.50     b_tr=Y   b_te=rot  MSE=0.557948
+  S_to_T  xxz_2.50     b_tr=rot b_te=Z    MSE=0.506020
+  S_to_T  xxz_2.50     b_tr=rot b_te=X    MSE=0.506742
+  S_to_T  xxz_2.50     b_tr=rot b_te=Y    MSE=0.507246
+  S_to_T  xxz_2.50     b_tr=rot b_te=rot  MSE=0.508811
+  T_to_T  xxz_2.25     b_tr=Z   b_te=Z    MSE=0.087415
+  T_to_T  xxz_2.25     b_tr=Z   b_te=X    MSE=0.119164
+  T_to_T  xxz_2.25     b_tr=Z   b_te=Y    MSE=0.119319
+  T_to_T  xxz_2.25     b_tr=Z   b_te=rot  MSE=0.104700
+  T_to_T  xxz_2.25     b_tr=X   b_te=Z    MSE=0.102184
+  T_to_T  xxz_2.25     b_tr=X   b_te=X    MSE=0.105409
+  T_to_T  xxz_2.25     b_tr=X   b_te=Y    MSE=0.105193
+  T_to_T  xxz_2.25     b_tr=X   b_te=rot  MSE=0.104508
+  T_to_T  xxz_2.25     b_tr=Y   b_te=Z    MSE=0.101502
+  T_to_T  xxz_2.25     b_tr=Y   b_te=X    MSE=0.107251
+  T_to_T  xxz_2.25     b_tr=Y   b_te=Y    MSE=0.107163
+  T_to_T  xxz_2.25     b_tr=Y   b_te=rot  MSE=0.103674
+  T_to_T  xxz_2.25     b_tr=rot b_te=Z    MSE=0.094951
+  T_to_T  xxz_2.25     b_tr=rot b_te=X    MSE=0.111840
+  T_to_T  xxz_2.25     b_tr=rot b_te=Y    MSE=0.111038
+  T_to_T  xxz_2.25     b_tr=rot b_te=rot  MSE=0.105214
+  T_to_T  xxz_2.50     b_tr=Z   b_te=Z    MSE=0.120308
+  T_to_T  xxz_2.50     b_tr=Z   b_te=X    MSE=0.161428
+  T_to_T  xxz_2.50     b_tr=Z   b_te=Y    MSE=0.161791
+  T_to_T  xxz_2.50     b_tr=Z   b_te=rot  MSE=0.141163
+  T_to_T  xxz_2.50     b_tr=X   b_te=Z    MSE=0.139411
+  T_to_T  xxz_2.50     b_tr=X   b_te=X    MSE=0.144028
+  T_to_T  xxz_2.50     b_tr=X   b_te=Y    MSE=0.144243
+  T_to_T  xxz_2.50     b_tr=X   b_te=rot  MSE=0.142715
+  T_to_T  xxz_2.50     b_tr=Y   b_te=Z    MSE=0.138973
+  T_to_T  xxz_2.50     b_tr=Y   b_te=X    MSE=0.146773
+  T_to_T  xxz_2.50     b_tr=Y   b_te=Y    MSE=0.147027
+  T_to_T  xxz_2.50     b_tr=Y   b_te=rot  MSE=0.142467
+  T_to_T  xxz_2.50     b_tr=rot b_te=Z    MSE=0.129550
+  T_to_T  xxz_2.50     b_tr=rot b_te=X    MSE=0.150775
+  T_to_T  xxz_2.50     b_tr=rot b_te=Y    MSE=0.150707
+  T_to_T  xxz_2.50     b_tr=rot b_te=rot  MSE=0.142802
+
+Tau point — keys per (condition, config, estimand):
+  S_to_S  tfim_1.50     estimands: ['tau_test_S_to_S', 'tau_train_S_to_T', 'tau_aligned', 'tau_interaction']
+  S_to_T  xxz_2.25      estimands: ['tau_test_S_to_T', 'tau_train_S_to_T', 'tau_aligned', 'tau_interaction']
+  S_to_T  xxz_2.50      estimands: ['tau_test_S_to_T', 'tau_train_S_to_T', 'tau_aligned', 'tau_interaction']
+  T_to_T  xxz_2.25      estimands: ['tau_test_T_to_T', 'tau_train_S_to_T', 'tau_aligned', 'tau_interaction']
+  T_to_T  xxz_2.50      estimands: ['tau_test_T_to_T', 'tau_train_S_to_T', 'tau_aligned', 'tau_interaction']
+
+H3 primary — keys per (config, basis):
+  S_to_T_vs_T_to_T b=xxz_2.25  point=None  ci_bonf=[None, None]  classification=None
+  S_to_T_vs_T_to_T b=xxz_2.50  point=None  ci_bonf=[None, None]  classification=None
