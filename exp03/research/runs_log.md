@@ -9,7 +9,7 @@
 | Protocol lock | 2026-12-20 | (analysis) | Locked protocol | `config/exp03_locked.yaml` | — | DONE | — |
 | Checklist | 2026-12-20 | (analysis) | Pre-execution checklist | `research/checklist_v1_0.md` | — | DONE | — |
 | Test matrix | 2026-12-20 | (analysis) | Test matrix | `research/test_matrix_v1_0.md` | — | DONE | — |
-| **RUN-01** | **2026-12-20** | `run_01_characterize.py` | A1, A2 (characterize φ) | 256 distributions + 256 PR values | **28/28** | **DONE** | pending `run_01_report.md` |
+| **RUN-01** | **2026-12-20** | `run_01_characterize.py` | A1, A2 (characterize φ) | 256 distributions + 256 PR values | **28/28** | **DONE** | `run_01_report.md` |
 
 **Stage type note:** `Inventory`, `Protocol lock`, `Checklist`, `Test matrix` are not RUNs (no experiment execution). `RUN-01` is the first analysis RUN.
 
@@ -36,7 +36,6 @@
 
 | Action | Status |
 |---|---|
-| `run_01_report.md` | PENDING |
 | `RUN-02` (B1, B2 cross-b_te) | PENDING |
 | `RUN-03` (C1 — PR vs MSE) | PENDING |
 
