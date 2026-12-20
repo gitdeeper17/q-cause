@@ -2,9 +2,10 @@
 
 **Quantum Causal Attribution Under Shifting Environments**
 
-Version: 0.2.0-dev (EXP-01 complete, EXP-02 in progress)
-Date: 2026-12-19
-DOI (Zenodo, reserved): [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981)
+Version: 0.2.1 (EXP-01 + EXP-02 complete)
+Date: 2026-12-20
+DOI (Zenodo, v0.2.1): [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391)
+Concept DOI: [10.5281/zenodo.25371980](https://doi.org/10.5281/zenodo.25371980)
 
 ---
 
@@ -50,7 +51,7 @@ Total: **90 snapshot datasets** (2 arms × 45 configurations).
 
 ---
 
-## EXP-02 — experimental pipeline (in progress)
+## EXP-02 — experimental pipeline (complete)
 
 **Protocol:** 6-stage pipeline (RUN-01..RUN-06). See `exp02/research/runs_log.md`.
 
@@ -76,16 +77,18 @@ Total: **90 snapshot datasets** (2 arms × 45 configurations).
 | RUN-01 | `run_01_generate_all_bases.py` | 64 snapshots + manifest | — | DONE |
 | RUN-02 | `run_02_train_vaes.py` | 8 VAEs + manifest | — | DONE |
 | RUN-03 | `run_03_extract_phi.py` | 64 φ + manifest | 13/13 | **DONE** |
-| RUN-04 | `run_04_ridge_mse.py` | MSE grid + τ | — | PENDING |
-| RUN-05 | `run_05_bootstrap.py` | CIs + Bonferroni | — | PENDING |
-| RUN-06 | `run_06_h3.py` | H3 + tables | — | PENDING |
+| RUN-04 | `run_04_ridge_mse.py` | 80 MSE + 12 α + 12 probes + τ | 20/20 | **DONE** |
+| RUN-05 | `run_05_bootstrap.py` | 60 dists + CIs | 17/17 | **DONE** |
+| RUN-06 | `run_06_h3.py` | 6 H3 Δ + primary JSON | 15/15 | **DONE** |
 
-**Total exp02 tests:** 166 passed (48.18s).
+**Total exp02 tests:** 219 passed (EXP-01 198 + EXP-02 21).
 
 **Artifacts verified:**
 - `exp02/research/checksums_run_03.sha256` — 67/67 OK
+- `exp02/research/checksums_run_05.sha256` — 76/76 OK
+- `exp02/research/checksums_run_06.sha256` — 11/11 OK
 - `exp02/research/run_03_metadata.json` — machine-readable
-- Reports: `run_01_report.md`, `run_02_report.md`, `run_03_report.md`
+- Reports: `run_01_report.md` .. `run_06_report.md`
 
 **Locked design:** `exp02_locked.yaml` unchanged (SHA-256 `112fe0ca...`).
 Execution status tracked in `runs_log.md`, not in locked config.
@@ -133,7 +136,8 @@ Total: **6 data figures** (PNG, 300 DPI).
 | **Figshare** | [10.6084/m9.figshare.35401129](https://doi.org/10.6084/m9.figshare.35401129) | Published ✅ |
 | **AsPredicted** | [#332,897](https://aspredicted.org/aq8vq2.pdf) | Approved ✅ |
 | **OSF** | [10.17605/OSF.IO/4M35K](https://doi.org/10.17605/OSF.IO/4M35K) | Registered ✅ |
-| **Zenodo (v0.2.0)** | 10.5281/zenodo.25418492 | Published ✅ |
+| **Zenodo (v0.2.1)** | [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) | Published ✅ |
+| **Zenodo (v0.2.0)** | [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) | Published ✅ |
 | **Zenodo (v0.1.0)** | 10.5281/zenodo.25371981 | Published ✅ |
 | **Zenodo concept** | 10.5281/zenodo.25371980 | All versions |
 | **PyPI** | q-cause | Planned (v0.1.0) |

@@ -7,6 +7,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.1] — 2026-12-20 — EXP-02 corrective patch
+
+### Fixed
+- **RUN-04**: condition-specific test estimand keys (`tau_test_S_to_S`,
+  `tau_test_S_to_T`, `tau_test_T_to_T`) via `condition` parameter in
+  `tau_summary()`. Previously all three conditions wrote the same key.
+- **RUN-06**: consumes `tau_test_T_to_T` for the T→T point estimates
+  (was incorrectly reading `tau_test_S_to_T`).
+- **τ_interaction**: corrected sign convention
+  (`MSE(b,Z) + MSE(Z,b) − MSE(Z,Z) − MSE(b,b)`; mathematically equivalent
+  to previous form, documentation updated in `tau_estimator.py` and
+  `run_05_report.md`).
+
+### Changed
+- **Estimand classification**: `tau_aligned` and `tau_interaction`
+  reclassified as **secondary** (was exploratory).
+  `EXPLORATORY_ESTIMANDS` now contains only the three H3 interactions.
+- **Tests**: `test_run_04`, `test_run_06`, `test_tau_estimator` updated
+  for new keys and classification. **219 passing** (was 216).
+- **Docs**: `exp02/research/run_04_report.md` added; `README.md`,
+  `runs_log.md`, `checklist_v1_0.md`, `test_matrix_v1_0.md` updated.
+
+### Preserved
+- `mse_grid.json` and `alpha_selection.json` — unchanged (hashes preserved).
+- `tau_point.json` — values unchanged; condition-specific keys corrected;
+  manifest hash refreshed.
+- Bootstrap distributions (RUN-05) — unchanged (comment-only edit in
+  `run_05_bootstrap.py`, checksum refreshed).
+- Frozen protocol `exp02_locked.yaml` — unchanged (SHA-256 `112fe0ca...`).
+
+### Artifacts
+- **Zenodo v0.2.1**: [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) — published 2026-12-20.
+- **GitHub Release**: `v0.2.1` → `6d67af9`.
+- **Commit**: `6d67af9` — `fix(exp02): correct condition-specific tau estimands`.
+- **README update**: `47f5a7a` — `docs(readme): update to v0.2.1 with Zenodo DOI`.
+
+### Not changed
+- Scientific results and conclusions from v0.2.0 (H3 primary 6/6 positive
+  after Bonferroni; H1-B inconclusive; exploratory H3 deferred).
+- No new experimental run, MSE computation, Ridge training, or bootstrap
+  execution.
+
+---
+
 ## [0.2.0] — 2026-12-19 — EXP-02 complete
 
 ### Added
