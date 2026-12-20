@@ -6,9 +6,9 @@
 
 *A research framework for transferable representations across quantum Hamiltonian families, with frozen protocols, hash-verified artifacts and dual-verdict classification.*
 
-[![Version](https://img.shields.io/badge/Version-0.2.0%20(EXP--01%20%2B%20EXP--02)-brightgreen)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.2.1%20(EXP--01%20%2B%20EXP--02)-brightgreen)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-EXP--01%20%2B%20EXP--02%20complete-brightgreen)](PROJECT.md)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25418492-brightgreen)](https://doi.org/10.5281/zenodo.25418492)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25445391-brightgreen)](https://doi.org/10.5281/zenodo.25445391)
 [![Figshare DOI](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35401129-blue)](https://doi.org/10.6084/m9.figshare.35401129)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-%23332897-blueviolet)](https://aspredicted.org/aq8vq2.pdf)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F4M35K-teal)](https://doi.org/10.17605/OSF.IO/4M35K)
@@ -16,7 +16,7 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Figures](https://img.shields.io/badge/figures-18-blue)](#figures)
-[![Acceptance tests](https://img.shields.io/badge/tests-216%2F216-brightgreen)](#acceptance-tests)
+[![Acceptance tests](https://img.shields.io/badge/tests-219%2F219-brightgreen)](#acceptance-tests)
 [![Gates](https://img.shields.io/badge/gates-47%2F48-brightgreen)](#gates)
 [![PDF](https://img.shields.io/badge/paper-31%20pages%20%2F%201.88%20MB-red)](paper/Q-CAUSE_EXP-01.pdf)
 [![PyPI version](https://img.shields.io/pypi/v/q-cause?color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/q-cause/)
@@ -30,7 +30,7 @@
 ---
 
 > [!IMPORTANT]
-> **Status (v0.2.0, EXP-01 + EXP-02 complete).** EXP-01 is complete: 16 reference ground states (5 TFIM + 11 XXZ, N = 12) and 90 snapshot datasets (2 arms × 45 configurations). Of 48 gate items, 47 PASS and 1 is BLOCKED (E02, `minimum_sst` unresolved).
+> **Status (v0.2.1, EXP-01 + EXP-02 complete).** EXP-01 is complete: 16 reference ground states (5 TFIM + 11 XXZ, N = 12) and 90 snapshot datasets (2 arms × 45 configurations). Of 48 gate items, 47 PASS and 1 is BLOCKED (E02, `minimum_sst` unresolved).
 >
 > **Scientific result: strong negative in both arms.** A VAE trained on TFIM at N = 12 does not transfer to XXZ at N = 12 under the frozen protocol. The baselines `zz_raw` (+0.099) and `symmetry_structure` (+0.041 / +0.220) outperform the frozen VAE representation φ (−0.203 / −0.005).
 >
@@ -101,12 +101,13 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 | Version | Adds | Status | DOI |
 |---|---|---|---|
 | **v0.1** | EXP-01: 16 references, 90 snapshots, VAE, linear probe, baselines, bootstrap, 198 tests, figures | Previous | [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) |
-| **v0.2** | **EXP-02**: 6-stage pipeline, 64 snapshots, 8 VAEs, 64 φ, 80 MSE, 60 bootstrap dists, 6 H3 Δ, 216 tests | **Current** | [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) |
+| **v0.2** | **EXP-02**: 6-stage pipeline, 64 snapshots, 8 VAEs, 64 φ, 80 MSE, 60 bootstrap dists, 6 H3 Δ, 216 tests | Previous | [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) |
+| **v0.2.1** | **EXP-02 corrective patch**: condition-specific test estimands, RUN-06 alignment, τ_interaction sign convention, RUN-04 report, 219 tests | **Current** | [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) |
 | **v0.3** | Planned: EXP-03 (zero-shot transfer) | Deferred | n/a |
 
 ## EXP-02 — Measurement-Basis Interventions (complete)
 
-**Status:** RUN-01..RUN-06 DONE. **216 tests passing** (3 deselected end_to_end).
+**Status:** RUN-01..RUN-06 DONE. **219 tests passing**.
 **Design:** 6-stage pipeline. 16 configs (5 TFIM + 11 XXZ), 4 bases (Z, X, Y, rot).
 3 conditions (S→S, S→T, T→T). Frozen protocol `exp02_locked.yaml`
 (SHA-256 `112fe0ca...`, unchanged).
@@ -132,6 +133,7 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 | O4 | Exploratory H3 contrasts: deferred (disjoint held-out) | `h3/exploratory_deferred.json` |
 | O5 | Frozen protocol unchanged | SHA-256 `112fe0ca...` |
 
+**Zenodo v0.2.1 (current)**: [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) — Published 2026-12-20.
 **Zenodo v0.2.0**: [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) — Published 2026-12-19.
 **EXP-01 v0.1.0**: [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) — Published 2026-12-18.
 
@@ -392,7 +394,7 @@ The verifier's behavior is pinned by **198 pytest tests** in 11 test files under
 
 | Check | Result |
 |---|:-:|
-| Acceptance tests | ✅ 216 / 216 passed |
+| Acceptance tests | ✅ 219 / 219 passed |
 
 ## Gates
 
@@ -480,7 +482,7 @@ To reproduce the gate report from the frozen artifacts:
 python3 exp01/src/run_04_analyze_results.py   # expected: 47/48 gates
 ```
 
-## Repository structure
+Repository structure
 
 ```text
 Q-CAUSE/
@@ -521,114 +523,111 @@ Q-CAUSE/
 └── run_log.json                           # execution log for gate PASS/FAIL
 ```
 
-## Repositories
+Repositories
 
-| Platform | URL |
-|---|---|
-| GitHub | <https://github.com/gitdeeper17/q-cause> |
-| GitLab | <https://gitlab.com/gitdeeper17/q-cause> |
-| Gitea | <https://gitea.com/gitdeeper17/q-cause> |
-| Codeberg | <https://codeberg.org/gitdeeper17/q-cause> |
-| Bitbucket | <https://bitbucket.org/gitdeeper-17/q-cause> |
-| PyPI | <https://pypi.org/project/q-cause/> |
-| Website (primary) | <https://gitdeeper17.github.io/q-cause/> |
-| Website (backup) | <https://q-cause.netlify.app/> |
-| AsPredicted | <https://aspredicted.org/aq8vq2.pdf> |
-| OSF | <https://doi.org/10.17605/OSF.IO/4M35K> |
-| Zenodo | <https://doi.org/10.5281/zenodo.25371981> |
-| Figshare | <https://doi.org/10.6084/m9.figshare.35401129> |
+Platform URL
+GitHub 
+GitLab 
+Gitea 
+Codeberg 
+Bitbucket 
+PyPI 
+Website (primary) 
+Website (backup) 
+AsPredicted 
+OSF 
+Zenodo 
+Figshare 
 
-## What this project does not claim
+What this project does not claim
 
-- ✖ That the 90 snapshot datasets form a statistically powered sample.
-- ✖ That the sample size is sufficient for statistical inference.
-- ✖ That the verifier is complete or free of false positives.
-- ✖ That φ transfer, or its absence, implies quantum-mechanical equivalence.
-- ✖ That the negative result generalises beyond N = 12.
-- ✖ That an INDETERMINATE verdict indicates a VAE error.
-- ✖ That the 90 datasets are re-generated under any v0.2 or later analysis.
+· ✖ That the 90 snapshot datasets form a statistically powered sample.
+· ✖ That the sample size is sufficient for statistical inference.
+· ✖ That the verifier is complete or free of false positives.
+· ✖ That φ transfer, or its absence, implies quantum-mechanical equivalence.
+· ✖ That the negative result generalises beyond N = 12.
+· ✖ That an INDETERMINATE verdict indicates a VAE error.
+· ✖ That the 90 datasets are re-generated under any v0.2 or later analysis.
 
-## Limitations
+Limitations
 
-| # | Limitation | Description |
-|:-:|---|---|
-| L1 | Scope boundary | The analysis is bounded by the 90 datasets under the frozen protocol v0.1. |
-| L2 | Small system size | N = 12 only. N = 16 and N = 20 are deferred. |
-| L3 | Negative result | A negative result under this protocol does not establish that no transferable representation exists. |
-| L4 | Sample size | N = 90: descriptive, not statistically powered. |
-| L5 | Single architecture | One VAE architecture and one Ridge linear probe. |
-| L6 | Single Hamiltonian pair | TFIM to XXZ only. |
-| L7 | Unresolved gate | E02 is BLOCKED because `minimum_sst` is unresolved. |
-| L8 | No generalisation | Results do not generalise beyond the 90 datasets. |
+# Limitation Description
+L1 Scope boundary The analysis is bounded by the 90 datasets under the frozen protocol v0.1.
+L2 Small system size N = 12 only. N = 16 and N = 20 are deferred.
+L3 Negative result A negative result under this protocol does not establish that no transferable representation exists.
+L4 Sample size N = 90: descriptive, not statistically powered.
+L5 Single architecture One VAE architecture and one Ridge linear probe.
+L6 Single Hamiltonian pair TFIM to XXZ only.
+L7 Unresolved gate E02 is BLOCKED because minimum_sst is unresolved.
+L8 No generalisation Results do not generalise beyond the 90 datasets.
 
+Methodological note (EXP01-MF-001): The EXP-01 analysis path
+(train_and_bootstrap_lp()) selects the Ridge α on the full training
+Δ grid before leave-one-out cross-validation. The evaluation is
+therefore not a strict nested LOO-CV. The reported R² values are
+correct for the α used. See PROJECT.md §"Methodological Findings"
+for details. EXP-02 does not inherit this issue.
 
-> **Methodological note (EXP01-MF-001):** The EXP-01 analysis path
-> (`train_and_bootstrap_lp()`) selects the Ridge α on the full training
-> Δ grid before leave-one-out cross-validation. The evaluation is
-> therefore not a strict nested LOO-CV. The reported R² values are
-> correct for the α used. See `PROJECT.md` §"Methodological Findings"
-> for details. EXP-02 does not inherit this issue.
-
-
-## Citation
+Citation
 
 If you use Q-CAUSE in your research, please cite:
 
-**APA**
+APA
 
-> Baladi, S. (2026). *Q-CAUSE v0.2.0: Measurement-Basis Interventions (EXP-02)* (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25418492
+Baladi, S. (2026). Q-CAUSE v0.2.1: Measurement-Basis Interventions (EXP-02) (Version 0.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25445391
 
-**Previous (v0.1.0)**: Baladi, S. (2026). *Q-CAUSE: Quantum Causal Attribution Under Shifting Environments* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25371981
+Previous (v0.2.0): Baladi, S. (2026). Q-CAUSE v0.2.0: Measurement-Basis Interventions (EXP-02) (Version 0.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25418492
 
-Alternative DOI (Figshare): <https://doi.org/10.6084/m9.figshare.35401129>
+Previous (v0.1.0): Baladi, S. (2026). Q-CAUSE: Quantum Causal Attribution Under Shifting Environments (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25371981
 
-**Pre-registration**
+Alternative DOI (Figshare): 
 
-- AsPredicted #332897: <https://aspredicted.org/aq8vq2.pdf>
-- OSF: <https://doi.org/10.17605/OSF.IO/4M35K>
+Pre-registration
+
+· AsPredicted #332897: 
+· OSF: 
 
 <details>
 <summary><b>BibTeX</b></summary>
 
 ```bibtex
-@software{baladi2026qcause,
+@software{baladi2026qcausev021,
   author    = {Baladi, Samir},
-  title     = {Q-CAUSE: Quantum Causal Attribution Under Shifting Environments},
+  title     = {Q-CAUSE v0.2.1: Measurement-Basis Interventions (EXP-02)},
   year      = {2026},
-  version   = {0.1.0},
+  version   = {0.2.1},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25371981},
-  url       = {https://doi.org/10.5281/zenodo.25371981},
-  note      = {Alternative DOI (Figshare): 10.6084/m9.figshare.35401129. AsPredicted #332897. OSF: 10.17605/OSF.IO/4M35K}
+  doi       = {10.5281/zenodo.25445391},
+  url       = {https://doi.org/10.5281/zenodo.25445391},
+  note      = {Concept DOI: 10.5281/zenodo.25371980. Previous versions: v0.2.0 (10.5281/zenodo.25418492), v0.1.0 (10.5281/zenodo.25371981). Alternative DOI (Figshare): 10.6084/m9.figshare.35401129. AsPredicted #332897. OSF: 10.17605/OSF.IO/4M35K}
 }
 ```
 
 </details>
 
-## Author
+Author
 
-**Samir Baladi**, author and coordinating editor
+Samir Baladi, author and coordinating editor
 
-| | |
-|---|---|
-| Affiliation | Ronin Institute / Rite of Renaissance |
-| Email | gitdeeper@gmail.com |
-| ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
-| GitHub | [gitdeeper17](https://github.com/gitdeeper17) |
+ 
+Affiliation Ronin Institute / Rite of Renaissance
+Email gitdeeper@gmail.com
+ORCID 0009-0003-8903-0029
+GitHub gitdeeper17
 
-## License
+License
 
-- **Documentation and manuscript:** CC BY 4.0 (see [LICENSE](LICENSE)).
-- **Code (analysis modules, tests):** MIT.
+· Documentation and manuscript: CC BY 4.0 (see LICENSE).
+· Code (analysis modules, tests): MIT.
 
 ---
 
 <div align="center">
 
-**Q-CAUSE v0.2.0 (EXP-01 + EXP-02)**: quantum causal attribution under shifting environments.
+Q-CAUSE v0.2.1 (EXP-01 + EXP-02): quantum causal attribution under shifting environments.
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
-DOI: 10.5281/zenodo.25418492 (v0.2.0) · 10.5281/zenodo.25371981 (v0.1.0) · Figshare: 10.6084/m9.figshare.35401129 · OSF: 10.17605/OSF.IO/4M35K · AsPredicted #332897 · PyPI: q-cause · ORCID: 0009-0003-8903-0029
+DOI: 10.5281/zenodo.25445391 (v0.2.1) · 10.5281/zenodo.25418492 (v0.2.0) · 10.5281/zenodo.25371981 (v0.1.0) · Figshare: 10.6084/m9.figshare.35401129 · OSF: 10.17605/OSF.IO/4M35K · AsPredicted #332897 · PyPI: q-cause · ORCID: 0009-0003-8903-0029
 
 </div>
