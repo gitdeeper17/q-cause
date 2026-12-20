@@ -25,7 +25,7 @@ Acceptance tests for EXP-03 implementation. Tests verify:
 | # | Test | Expected | Status |
 |---|---|---|---|
 | A1 | `exp03_locked.yaml` loads | `status: LOCKED`, `protocol_locked: true` | TBD |
-| A2 | `exp03_locked.yaml` SHA-256 recorded | Stable | TBD |
+| A2 | `exp03_locked.yaml` SHA-256 matches recorded | `b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159` | TBD |
 | A3 | φ NPZ files exist | 64 | TBD |
 | A4 | Snapshot NPZ files exist | 64 | TBD |
 | A5 | raw_ref NPZ files exist | 16 | TBD |

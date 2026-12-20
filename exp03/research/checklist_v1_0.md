@@ -14,6 +14,8 @@
 - [x] `protocol_locked: true`
 - [x] `analyses_executed: false`
 - [x] YAML parses without error (`yaml.safe_load` OK)
+- [x] `exp03_locked.yaml` SHA-256: `b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159`
+
 
 ---
 
