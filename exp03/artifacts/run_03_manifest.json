@@ -1,0 +1,43 @@
+{
+  "run": "RUN-03",
+  "experiment": "EXP-03",
+  "protocol_version": "1.0",
+  "protocol_sha256": "b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159",
+  "date_utc": "2026-12-20T16:23:34.162666+00:00",
+  "analysis": "C1",
+  "method": "descriptive co-variation; PR read from effective_dim.json; MSE read from mse_grid.json; join on (config, b_tr, b_te)",
+  "n_pairs": 80,
+  "n_unique_configs": 3,
+  "n_condition_config_pairs": 5,
+  "n_unique_config_btr_bte": 48,
+  "conditions": [
+    "S_to_S",
+    "S_to_T",
+    "T_to_T"
+  ],
+  "configs_unique": [
+    "tfim_1.50",
+    "xxz_2.25",
+    "xxz_2.50"
+  ],
+  "files": {
+    "c1_pr_mse_pairs.json": "21bac828c209bdeb4864c69c51927bf1277bb7593a86f60dcab04983cd35c967",
+    "c1_pr_mse_pairs.csv": "986bad36eb2d600d4e31b6758cfd2cb830bf6a6ef27b14f9c975114d975d972b"
+  },
+  "inputs": {
+    "mse_grid.json": "224404b0cfbe22b24f26e79d1b65dd2bcb657d260403d2771e8ab5c9caa94292",
+    "effective_dim.json": "73e37652b0851fef025faac6866e45f82af1d705ab6df151ec2d216e9769e089",
+    "exp03_locked.yaml": "b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159"
+  },
+  "non_commitments": [
+    "no p-values",
+    "no significance claims",
+    "no causal claims",
+    "no predictive claims",
+    "no thresholds",
+    "no pooling across conditions",
+    "no recomputation of PR",
+    "no recomputation of MSE",
+    "no modification of EXP-01/EXP-02 frozen artifacts"
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "metadata": {
+    "run": "RUN-03",
+    "experiment": "EXP-03",
+    "analysis": "C1",
+    "protocol_version": "1.0",
+    "protocol_sha256": "b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159",
+    "sources": {
+      "mse_grid.json": {
+        "path": "exp02/artifacts/tau/mse_grid.json",
+        "sha256": "224404b0cfbe22b24f26e79d1b65dd2bcb657d260403d2771e8ab5c9caa94292"
+      },
+      "effective_dim.json": {
+        "path": "exp03/artifacts/effective_dim.json",
+        "sha256": "73e37652b0851fef025faac6866e45f82af1d705ab6df151ec2d216e9769e089"
+      }
+    },
+    "n_pairs": 80,
+    "n_unique_configs": 3,
+    "n_condition_config_pairs": 5,
+    "n_unique_config_btr_bte": 48,
+    "conditions": [
+      "S_to_S",
+      "S_to_T",
+      "T_to_T"
+    ],
+    "configs_unique": [
+      "tfim_1.50",
+      "xxz_2.25",
+      "xxz_2.50"
+    ],
+    "note": "PR is shared per (config, b_tr, b_te) across conditions. 5 condition/config pairs yield 80 rows but only 48 unique (config, b_tr, b_te) tuples. n=80 rows != n=80 independent observations. No statistical inference."
+  },
+  "pairs": [
+    {
+      "pair_index": 0,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Z",
+      "b_te": "Z",
+      "pr": 2.5055219274465124,
+      "mse": 0.0005345595723367058,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 1,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Z",
+      "b_te": "X",
+      "pr": 2.9849064432146206,
+      "mse": 0.0005700496323603856,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 2,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Z",
+      "b_te": "Y",
+      "pr": 2.185496028406646,
+      "mse": 0.0005289056042778696,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 3,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Z",
+      "b_te": "rot",
+      "pr": 2.9344451937919747,
+      "mse": 0.000565026447634565,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 4,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "X",
+      "b_te": "Z",
+      "pr": 1.06068020399418,
+      "mse": 0.00033067068531393047,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 5,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "X",
+      "b_te": "X",
+      "pr": 1.0350237934735107,
+      "mse": 0.0006704928625342705,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 6,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "X",
+      "b_te": "Y",
+      "pr": 1.2351636653243647,
+      "mse": 0.00023200961985654216,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 7,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "X",
+      "b_te": "rot",
+      "pr": 1.032071141117855,
+      "mse": 0.000482069077876744,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 8,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Y",
+      "b_te": "Z",
+      "pr": 1.0421186493508794,
+      "mse": 0.00044718457391551683,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 9,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Y",
+      "b_te": "X",
+      "pr": 1.0888388367095223,
+      "mse": 0.000630340501091826,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 10,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Y",
+      "b_te": "Y",
+      "pr": 1.0221336464705972,
+      "mse": 0.0003533625007970859,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 11,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "Y",
+      "b_te": "rot",
+      "pr": 1.0546099620383549,
+      "mse": 0.0005204579057716276,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 12,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "rot",
+      "b_te": "Z",
+      "pr": 1.5848466892077577,
+      "mse": 0.0005081091601241083,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 13,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "rot",
+      "b_te": "X",
+      "pr": 1.3009411478077533,
+      "mse": 0.0006235231427814607,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 14,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "rot",
+      "b_te": "Y",
+      "pr": 2.3637715369283123,
+      "mse": 0.0005456635401441017,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 15,
+      "condition": "S_to_S",
+      "config": "tfim_1.50",
+      "b_tr": "rot",
+      "b_te": "rot",
+      "pr": 1.3778912912504602,
+      "mse": 0.000553343565511652,
+      "is_unique_config": true
+    },
+    {
+      "pair_index": 16,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "Z",
+      "pr": 2.289221649414382,
+      "mse": 0.43051911902904066,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 17,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "X",
+      "pr": 4.878277318455632,
+      "mse": 0.4348713367442399,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 18,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "Y",
+      "pr": 4.863213039588737,
+      "mse": 0.4342622165628966,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 19,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "rot",
+      "pr": 4.01758814973263,
+      "mse": 0.4324128630747711,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 20,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "Z",
+      "pr": 2.1949146498374357,
+      "mse": 0.44585662866062153,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 21,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "X",
+      "pr": 4.519193948966675,
+      "mse": 0.4514228273441886,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 22,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "Y",
+      "pr": 4.495484393467914,
+      "mse": 0.45144851543460013,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 23,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "rot",
+      "pr": 3.6735236581779187,
+      "mse": 0.44631238837088144,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 24,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "Z",
+      "pr": 2.040876823052497,
+      "mse": 0.5129204642966001,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 25,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "X",
+      "pr": 3.889533653585095,
+      "mse": 0.4770499348579063,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 26,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "Y",
+      "pr": 3.8649210636726647,
+      "mse": 0.47524891956592136,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 27,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "rot",
+      "pr": 3.303442769386462,
+      "mse": 0.4945139728913923,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 28,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "Z",
+      "pr": 2.018081356575764,
+      "mse": 0.43242239250105363,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 29,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "X",
+      "pr": 3.919067368456425,
+      "mse": 0.4330070791850098,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 30,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "Y",
+      "pr": 3.892291361110451,
+      "mse": 0.433825529355106,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 31,
+      "condition": "S_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "rot",
+      "pr": 3.2929328196584837,
+      "mse": 0.43548924625433677,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 32,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "Z",
+      "pr": 2.005144605260691,
+      "mse": 0.5051262695987617,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 33,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "X",
+      "pr": 4.87853418629734,
+      "mse": 0.5088390873245762,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 34,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "Y",
+      "pr": 4.874707227608564,
+      "mse": 0.5092847929336898,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 35,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "rot",
+      "pr": 3.7598860667882508,
+      "mse": 0.5059347348787314,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 36,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "Z",
+      "pr": 1.9366434869823759,
+      "mse": 0.5160052963339735,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 37,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "X",
+      "pr": 4.51246393102875,
+      "mse": 0.5306066774773132,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 38,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "Y",
+      "pr": 4.532284742382316,
+      "mse": 0.5272203088843633,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 39,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "rot",
+      "pr": 3.478081456124335,
+      "mse": 0.5177276041002419,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 40,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "Z",
+      "pr": 1.8360620661069025,
+      "mse": 0.5669842023565264,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 41,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "X",
+      "pr": 3.88355041844833,
+      "mse": 0.5508874816516457,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 42,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "Y",
+      "pr": 3.870254093348519,
+      "mse": 0.5531383948473504,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 43,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "rot",
+      "pr": 3.0899295232811017,
+      "mse": 0.5579475233376331,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 44,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "Z",
+      "pr": 1.7950702705261297,
+      "mse": 0.5060204141836387,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 45,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "X",
+      "pr": 3.910537231158372,
+      "mse": 0.5067418700126638,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 46,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "Y",
+      "pr": 3.9049504861223583,
+      "mse": 0.5072463235105302,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 47,
+      "condition": "S_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "rot",
+      "pr": 3.1088169703522843,
+      "mse": 0.508810580488031,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 48,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "Z",
+      "pr": 2.289221649414382,
+      "mse": 0.08741491530754016,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 49,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "X",
+      "pr": 4.878277318455632,
+      "mse": 0.11916383134154214,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 50,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "Y",
+      "pr": 4.863213039588737,
+      "mse": 0.11931889142051974,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 51,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Z",
+      "b_te": "rot",
+      "pr": 4.01758814973263,
+      "mse": 0.10469995436714268,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 52,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "Z",
+      "pr": 2.1949146498374357,
+      "mse": 0.10218442305380404,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 53,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "X",
+      "pr": 4.519193948966675,
+      "mse": 0.10540862493155223,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 54,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "Y",
+      "pr": 4.495484393467914,
+      "mse": 0.10519274828595414,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 55,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "X",
+      "b_te": "rot",
+      "pr": 3.6735236581779187,
+      "mse": 0.10450825551108106,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 56,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "Z",
+      "pr": 2.040876823052497,
+      "mse": 0.10150214811898718,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 57,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "X",
+      "pr": 3.889533653585095,
+      "mse": 0.10725147220757485,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 58,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "Y",
+      "pr": 3.8649210636726647,
+      "mse": 0.10716259106462447,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 59,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "Y",
+      "b_te": "rot",
+      "pr": 3.303442769386462,
+      "mse": 0.10367396894097197,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 60,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "Z",
+      "pr": 2.018081356575764,
+      "mse": 0.09495071849971959,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 61,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "X",
+      "pr": 3.919067368456425,
+      "mse": 0.11183955547031503,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 62,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "Y",
+      "pr": 3.892291361110451,
+      "mse": 0.11103774981488286,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 63,
+      "condition": "T_to_T",
+      "config": "xxz_2.25",
+      "b_tr": "rot",
+      "b_te": "rot",
+      "pr": 3.2929328196584837,
+      "mse": 0.10521376968665883,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 64,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "Z",
+      "pr": 2.005144605260691,
+      "mse": 0.12030758362856261,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 65,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "X",
+      "pr": 4.87853418629734,
+      "mse": 0.16142830223675536,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 66,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "Y",
+      "pr": 4.874707227608564,
+      "mse": 0.16179147574197753,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 67,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Z",
+      "b_te": "rot",
+      "pr": 3.7598860667882508,
+      "mse": 0.1411625448329156,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 68,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "Z",
+      "pr": 1.9366434869823759,
+      "mse": 0.13941120538721624,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 69,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "X",
+      "pr": 4.51246393102875,
+      "mse": 0.14402807314061317,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 70,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "Y",
+      "pr": 4.532284742382316,
+      "mse": 0.1442434536329759,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 71,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "X",
+      "b_te": "rot",
+      "pr": 3.478081456124335,
+      "mse": 0.14271492388895518,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 72,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "Z",
+      "pr": 1.8360620661069025,
+      "mse": 0.13897306114987715,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 73,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "X",
+      "pr": 3.88355041844833,
+      "mse": 0.1467734930477921,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 74,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "Y",
+      "pr": 3.870254093348519,
+      "mse": 0.14702651085682708,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 75,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "Y",
+      "b_te": "rot",
+      "pr": 3.0899295232811017,
+      "mse": 0.14246702133872208,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 76,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "Z",
+      "pr": 1.7950702705261297,
+      "mse": 0.12955029790560985,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 77,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "X",
+      "pr": 3.910537231158372,
+      "mse": 0.15077461768937278,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 78,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "Y",
+      "pr": 3.9049504861223583,
+      "mse": 0.1507070227539051,
+      "is_unique_config": false
+    },
+    {
+      "pair_index": 79,
+      "condition": "T_to_T",
+      "config": "xxz_2.50",
+      "b_tr": "rot",
+      "b_te": "rot",
+      "pr": 3.1088169703522843,
+      "mse": 0.1428024353231832,
+      "is_unique_config": false
+    }
+  ]
+}
