@@ -1,6 +1,6 @@
 # EXP-03 — Runs Log
 
-**Status:** LOCKED — protocol locked, no analysis executed.
+**Status:** RUN-01 COMPLETE — protocol locked, first analysis executed.
 **Last update:** 2026-12-20
 
 | Stage | Date | Unit | Responsibility | Output | pytest | Status | Report |
@@ -9,8 +9,26 @@
 | Protocol lock | 2026-12-20 | (analysis) | Locked protocol | `config/exp03_locked.yaml` | — | DONE | — |
 | Checklist | 2026-12-20 | (analysis) | Pre-execution checklist | `research/checklist_v1_0.md` | — | DONE | — |
 | Test matrix | 2026-12-20 | (analysis) | Test matrix | `research/test_matrix_v1_0.md` | — | DONE | — |
+| **RUN-01** | **2026-12-20** | `run_01_characterize.py` | A1, A2 (characterize φ) | 256 distributions + 256 PR values | **28/28** | **DONE** | pending `run_01_report.md` |
 
-**Stage type note:** `Inventory`, `Protocol lock`, `Checklist`, `Test matrix` are not RUNs (no experiment execution). They are documented read-only stages.
+**Stage type note:** `Inventory`, `Protocol lock`, `Checklist`, `Test matrix` are not RUNs (no experiment execution). `RUN-01` is the first analysis RUN.
+
+---
+
+## RUN-01 — Summary
+
+| Element | Value |
+|---|---|
+| Experiment | EXP-03 |
+| Protocol | `config/exp03_locked.yaml` (SHA-256 `b6194b45...`) |
+| Analyses | A1 (distribution), A2 (effective dimension) |
+| Not included | C1 (PR vs MSE — deferred) |
+| Configs | 16 (5 TFIM + 11 XXZ) |
+| Matrices | 256 (16 × 4 b_tr × 4 b_te) |
+| Outputs | `distributions.json`, `effective_dim.json`, `run_01_manifest.json` |
+| PR range | [1.0009, 4.9086] |
+| NaN / Inf | 0 / 0 |
+| pytest | 28/28 passed |
 
 ---
 
@@ -18,17 +36,14 @@
 
 | Action | Status |
 |---|---|
-| `src/run_01_*.py` | PENDING |
-| `tests/test_run_01.py` | PENDING |
-| RUN-01 execution | PENDING |
+| `run_01_report.md` | PENDING |
+| `RUN-02` (B1, B2 cross-b_te) | PENDING |
+| `RUN-03` (C1 — PR vs MSE) | PENDING |
 
 ---
 
 ## Notes
 
 - `exp03_locked.yaml`: LOCKED. Protocol locked: true.
-- No analysis executed. No artifact modified.
-- Primary descriptive: A1, A2, B1, B2.
-- Secondary diagnostic: C1 (coverage-limited).
-- Exploratory deferred: A3, C2, C3.
-- Excluded: N1–N9.
+- No EXP-01/EXP-02 modification.
+- No v0.3.0 release commitment.

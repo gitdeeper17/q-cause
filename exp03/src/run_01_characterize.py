@@ -137,3 +137,190 @@ def pair_PR_with_MSE(
         "PR": pr,
         "MSE": mse,
     }
+
+
+# =========================================================================
+# RUN-01 execution
+# =========================================================================
+
+from datetime import datetime, timezone
+
+
+def _verify_protocol() -> str:
+    """Verify locked protocol SHA-256. Raise on mismatch."""
+    actual = hashlib.sha256(LOCKED_YAML.read_bytes()).hexdigest()
+    if actual != LOCKED_SHA256:
+        raise RuntimeError(
+            f"exp03_locked.yaml SHA-256 mismatch\n"
+            f"  expected: {LOCKED_SHA256}\n"
+            f"  actual:   {actual}"
+        )
+    return actual
+
+
+def _verify_coverage() -> list[str]:
+    """Verify coverage: 16 configs × 4 b_tr × 4 b_te = 256 matrices.
+
+    Also verifies:
+    - each φ matrix shape == (2000, 8)
+    - metadata (config_id, b_tr) matches file path
+    Returns sorted list of 16 config IDs.
+    Raises on any mismatch.
+    """
+    files = sorted(PHI_DIR.rglob("*.npz"))
+    if len(files) != 64:
+        raise RuntimeError(f"Expected 64 φ NPZ files, got {len(files)}")
+
+    configs_seen: set[str] = set()
+    b_tr_seen: set[str] = set()
+    n_matrices = 0
+
+    for f in files:
+        # Path structure: .../phi/{b_tr}/{family}/{cid}.npz
+        b_tr_from_path = f.parts[-3]
+        cid_from_path = f.stem
+
+        with np.load(f, allow_pickle=True) as d:
+            cid_meta = str(d["config_id"].item())
+            b_tr_meta = str(d["b_tr"].item())
+
+            if cid_meta != cid_from_path:
+                raise RuntimeError(
+                    f"config_id mismatch in {f.name}: "
+                    f"path={cid_from_path} metadata={cid_meta}"
+                )
+            if b_tr_meta != b_tr_from_path:
+                raise RuntimeError(
+                    f"b_tr mismatch in {f.name}: "
+                    f"path={b_tr_from_path} metadata={b_tr_meta}"
+                )
+
+            for b_te in BASES:
+                arr = d[f"phi_{b_te}"]
+                if arr.shape != (N_SNAPSHOTS, LATENT_DIM):
+                    raise RuntimeError(
+                        f"{f.name} phi_{b_te}: expected "
+                        f"({N_SNAPSHOTS}, {LATENT_DIM}), got {arr.shape}"
+                    )
+                n_matrices += 1
+
+            configs_seen.add(cid_meta)
+            b_tr_seen.add(b_tr_meta)
+
+    if len(configs_seen) != 16:
+        raise RuntimeError(f"Expected 16 configs, got {len(configs_seen)}")
+    if len(b_tr_seen) != 4:
+        raise RuntimeError(f"Expected 4 b_tr, got {len(b_tr_seen)}")
+    if n_matrices != 256:
+        raise RuntimeError(f"Expected 256 matrices, got {n_matrices}")
+
+    return sorted(configs_seen)
+
+
+def main() -> int:
+    """RUN-01: A1 + A2 across all (config, b_tr, b_te).
+
+    Step 1: Verify protocol SHA-256.
+    Step 2: Verify coverage (16 configs × 16 = 256 matrices).
+    Step 3: Compute A1 (distribution) + A2 (PR) for 256 matrices.
+    Step 4: Save JSONs (distributions.json, effective_dim.json).
+    Step 5: Write manifest with SHA-256 + metadata.
+
+    IMPORTANT: No output file is written until steps 1–3 pass.
+    """
+    print("=" * 70)
+    print("RUN-01: Characterize φ (A1 + A2)")
+    print("=" * 70)
+
+    # --- Step 1: Verify protocol ---
+    protocol_sha = _verify_protocol()
+    print(f"✅ Protocol SHA-256 verified: {protocol_sha[:16]}...")
+
+    # --- Step 2: Verify coverage ---
+    configs = _verify_coverage()
+    print(f"✅ Coverage verified: {len(configs)} configs, 256 matrices")
+
+    # --- Step 3: Compute (in memory — no writes yet) ---
+    distributions: dict = {}
+    effective_dims: dict = {}
+
+    for cid in configs:
+        distributions[cid] = {}
+        effective_dims[cid] = {}
+        for b_tr in BASES:
+            distributions[cid][b_tr] = {}
+            effective_dims[cid][b_tr] = {}
+            for b_te in BASES:
+                phi = load_phi(cid, b_tr, b_te)
+                distributions[cid][b_tr][b_te] = distribution(phi)
+                effective_dims[cid][b_tr][b_te] = effective_dimension(phi)
+
+    n_dist = sum(
+        len(distributions[c][b_tr])
+        for c in configs for b_tr in BASES
+    )
+    n_ed = sum(
+        len(effective_dims[c][b_tr])
+        for c in configs for b_tr in BASES
+    )
+    if n_dist != 256 or n_ed != 256:
+        raise RuntimeError(
+            f"Computation incomplete: distributions={n_dist}, "
+            f"effective_dims={n_ed} (expected 256/256)"
+        )
+    print(f"✅ Computation complete: {n_dist} distributions, {n_ed} PR values")
+
+    # --- Step 4: Save JSONs (after all verification passed) ---
+    OUTPUT_DIR = REPO_ROOT / "exp03" / "artifacts"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    dist_path = OUTPUT_DIR / "distributions.json"
+    ed_path = OUTPUT_DIR / "effective_dim.json"
+    manifest_path = OUTPUT_DIR / "run_01_manifest.json"
+
+    dist_path.write_text(json.dumps(distributions, indent=2))
+    ed_path.write_text(json.dumps(effective_dims, indent=2))
+
+    # --- Step 5: Manifest ---
+    manifest = {
+        "run": "RUN-01",
+        "experiment": "EXP-03",
+        "protocol_version": "1.0",
+        "protocol_sha256": protocol_sha,
+        "date_utc": datetime.now(timezone.utc).isoformat(),
+        "configs": configs,
+        "n_configs": len(configs),
+        "n_b_tr": 4,
+        "n_b_te": 4,
+        "n_matrices": 256,
+        "n_distributions": n_dist,
+        "n_effective_dims": n_ed,
+        "n_snapshots_per_matrix": N_SNAPSHOTS,
+        "latent_dim": LATENT_DIM,
+        "analyses": {
+            "A1": "distribution (mean + covariance + n)",
+            "A2": "effective dimension (PR + eigenvalues)",
+        },
+        "not_included": {
+            "C1": "PR vs MSE (deferred — dedicated RUN)",
+        },
+        "files": {
+            "distributions.json": hashlib.sha256(
+                dist_path.read_bytes()
+            ).hexdigest(),
+            "effective_dim.json": hashlib.sha256(
+                ed_path.read_bytes()
+            ).hexdigest(),
+        },
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+
+    print(f"✅ distributions.json: {dist_path}")
+    print(f"✅ effective_dim.json: {ed_path}")
+    print(f"✅ run_01_manifest.json: {manifest_path}")
+    print(f"\n✅ RUN-01 complete: {len(configs)} configs, 256 matrices")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

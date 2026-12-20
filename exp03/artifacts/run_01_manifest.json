@@ -1,0 +1,44 @@
+{
+  "run": "RUN-01",
+  "experiment": "EXP-03",
+  "protocol_version": "1.0",
+  "protocol_sha256": "b6194b454d85d739af8829425aa42f723036f78eaab407b21956cc32c282e159",
+  "date_utc": "2026-12-20T15:04:28.607841+00:00",
+  "configs": [
+    "tfim_0.50",
+    "tfim_0.90",
+    "tfim_1.00",
+    "tfim_1.10",
+    "tfim_1.50",
+    "xxz_0.00",
+    "xxz_0.25",
+    "xxz_0.50",
+    "xxz_0.75",
+    "xxz_1.00",
+    "xxz_1.25",
+    "xxz_1.50",
+    "xxz_1.75",
+    "xxz_2.00",
+    "xxz_2.25",
+    "xxz_2.50"
+  ],
+  "n_configs": 16,
+  "n_b_tr": 4,
+  "n_b_te": 4,
+  "n_matrices": 256,
+  "n_distributions": 256,
+  "n_effective_dims": 256,
+  "n_snapshots_per_matrix": 2000,
+  "latent_dim": 8,
+  "analyses": {
+    "A1": "distribution (mean + covariance + n)",
+    "A2": "effective dimension (PR + eigenvalues)"
+  },
+  "not_included": {
+    "C1": "PR vs MSE (deferred \u2014 dedicated RUN)"
+  },
+  "files": {
+    "distributions.json": "7e7fdd7078230e682d36b777869e5fdaa62555cce4d6baeaafbcee3423804ee0",
+    "effective_dim.json": "73e37652b0851fef025faac6866e45f82af1d705ab6df151ec2d216e9769e089"
+  }
+}
