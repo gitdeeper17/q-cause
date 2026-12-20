@@ -135,7 +135,7 @@ def compute_h3_primary(
 
             # Point estimate: from RUN-04 tau_point.json (NOT mean of delta_dist)
             point_s2t = tau_point["S_to_T"][cid]["tau_test_S_to_T"][b]
-            point_t2t = tau_point["T_to_T"][cid]["tau_test_S_to_T"][b]
+            point_t2t = tau_point["T_to_T"][cid]["tau_test_T_to_T"][b]
             point = float(point_s2t - point_t2t)
 
             # CI from delta_dist

@@ -55,7 +55,7 @@
 - [x] `run_01_generate_all_bases.py` — 64 snapshots
 - [x] `run_02_train_vaes.py` — 8 VAEs
 - [x] `run_03_extract_phi.py` — 64 φ files + manifest (NEW)
-- [ ] `run_04_ridge_mse.py` — MSE grid + τ point estimates
+- [x] `run_04_ridge_mse.py` — MSE grid + τ point estimates (80 MSE, 12 α, 12 probes; 20 tests)
 - [x] `run_05_bootstrap.py` — Bootstrap CIs + Bonferroni
 - [x] `run_06_h3.py` — H3 primary (exploratory deferred)
 

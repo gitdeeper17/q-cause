@@ -264,9 +264,15 @@ def eval_mse_for_condition(
 # τ
 # -----------------------------------------------------------------------------
 
-def compute_taus(mse_grid: dict, heldout_cids: list[str]) -> dict:
+def compute_taus(
+    mse_grid: dict,
+    heldout_cids: list[str],
+    condition: str = "S_to_T",
+) -> dict:
     """Direct call to tau_summary, no re-computation."""
-    return tau_summary(mse_grid, heldout_cids, bases=BASES)
+    return tau_summary(
+        mse_grid, heldout_cids, bases=BASES, condition=condition
+    )
 
 
 # -----------------------------------------------------------------------------
@@ -338,7 +344,9 @@ def main(
         mse_grid = eval_mse_for_condition(probes, phi_all, y_all, heldout_cids, pool_cids)
         all_mse[cond] = mse_grid
 
-        all_tau[cond] = compute_taus(mse_grid, heldout_cids)
+        all_tau[cond] = compute_taus(
+            mse_grid, heldout_cids, condition=cond
+        )
 
     # ---- Save JSONs ----
     output_dir = Path(output_dir)

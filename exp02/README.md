@@ -1,6 +1,6 @@
 # EXP-02 — Measurement-Basis Interventions (COMPLETE)
 
-**Status:** RUN-01..RUN-06 DONE. 216 tests passing (3 deselected end_to_end).
+**Status:** RUN-01..RUN-06 DONE. 219 tests passing.
 **Protocol:** 6-stage pipeline. See `research/runs_log.md`.
 **Design:** `config/exp02_locked.yaml` (frozen, SHA-256 `112fe0ca...`).
 
@@ -100,7 +100,7 @@ exp02/
 │   ├── test_matrix_v1_0.md      ← v1.1
 │   └── splits_table_v0.4.md     ← frozen
 ├── src/                         ← 12 modules
-└── tests/                       ← 11 test files (216 passed)
+└── tests/                       ← 11 test files (219 passed)
 ```
 
 Locked Decisions

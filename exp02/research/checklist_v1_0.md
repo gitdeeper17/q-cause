@@ -14,7 +14,7 @@ before Ridge). No design parameter changed. See `runs_log.md` for the full mappi
 - [x] `run_01_generate_all_bases.py`
 - [x] `run_02_train_vaes.py`
 - [x] `run_03_extract_phi.py`          ← NEW (was not in v1.0)
-- [ ] `run_04_ridge_mse.py`            ← was `run_03_evaluate_i4.py`
+- [x] `run_04_ridge_mse.py`            ← was `run_03_evaluate_i4.py`
 - [x] `run_05_bootstrap.py`            ← was `run_04_analyze_bootstrap.py`
 - [x] `run_06_h3.py`                   ← was `run_05_analyze_h3.py`
 
@@ -22,7 +22,7 @@ before Ridge). No design parameter changed. See `runs_log.md` for the full mappi
 - [x] `test_run_01.py`
 - [x] `test_run_02.py`
 - [x] `test_run_03.py`
-- [ ] `test_run_04.py`
+- [x] `test_run_04.py`
 - [x] `test_run_05.py`
 - [x] `test_run_06.py`
 

@@ -94,6 +94,7 @@ def test_load_tau_point():
     assert "T_to_T" in tp
     # Sample value
     assert "tau_test_S_to_T" in tp["S_to_T"]["xxz_2.25"]
+    assert "tau_test_T_to_T" in tp["T_to_T"]["xxz_2.25"]
 
 
 # -----------------------------------------------------------------------------
@@ -139,7 +140,7 @@ def test_h3_primary_point_from_tau_point():
         for b in BASES:
             expected = (
                 tp["S_to_T"][cid]["tau_test_S_to_T"][b]
-                - tp["T_to_T"][cid]["tau_test_S_to_T"][b]
+                - tp["T_to_T"][cid]["tau_test_T_to_T"][b]
             )
             actual = primary[cid][b]["point"]
             assert actual == pytest.approx(expected, abs=1e-15)

@@ -242,7 +242,7 @@ def compute_all_distributions(
                 dists[cond][cid]["tau_aligned"][b] = dist_aligned
                 np.save(dist_dir / f"{cond}_{cid}_tau_aligned_{b}.npy", dist_aligned)
 
-                # ---- τ_interaction = MSE(Z,Z) − MSE(b,Z) − MSE(Z,b) + MSE(b,b) ----
+                # ---- τ_interaction = MSE(b,Z) + MSE(Z,b) − MSE(Z,Z) − MSE(b,b) ----
                 # Combinatorially: dist_bZ + dist_Zb − dist_ZZ − dist_bb
                 # We have dist_train = MSE(Z,Z)_idx_ZZ − MSE(b,Z)_idx_ZZ
                 #       dist_test  = MSE(Z,Z)_idx_ZZ − MSE(Z,b)_idx_Zb

@@ -52,7 +52,7 @@ seed = sha256("4005:{cid}:{b_te}")[:8] + BASIS_SEED_OFFSET[b_te]
 | τ_test | MSE(Z,Z) − MSE(Z,b) | idx_ZZ / idx_Zb |
 | τ_train | MSE(Z,Z) − MSE(b,Z) | idx_ZZ / idx_ZZ (paired) |
 | τ_aligned | MSE(Z,Z) − MSE(b,b) | idx_ZZ / idx_Zb |
-| τ_interaction | MSE(Z,Z) − MSE(b,Z) − MSE(Z,b) + MSE(b,b) | combined |
+| τ_interaction | MSE(b,Z) + MSE(Z,b) − MSE(Z,Z) − MSE(b,b) | combined |
 
 ### CI
 - `percentile_ci(dist, alpha=0.05)` → unadjusted CI.

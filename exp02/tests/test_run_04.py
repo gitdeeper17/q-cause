@@ -232,13 +232,13 @@ def test_tau_summary_shape():
     probes = {b_tr: train_probe_for_cell(phi_all, y_all, pool, b_tr, 1.0)
               for b_tr in BASES}
     grid = eval_mse_for_condition(probes, phi_all, y_all, held, pool)
-    tau = compute_taus(grid, held)
+    tau = compute_taus(grid, held, condition="S_to_S")
     assert set(tau.keys()) == set(held)
     cid0 = held[0]
     assert set(tau[cid0].keys()) == {
-        "tau_test_S_to_T", "tau_train_S_to_T", "tau_aligned", "tau_interaction"
+        "tau_test_S_to_S", "tau_train_S_to_T", "tau_aligned", "tau_interaction"
     }
-    for est in ("tau_test_S_to_T", "tau_train_S_to_T", "tau_aligned", "tau_interaction"):
+    for est in ("tau_test_S_to_S", "tau_train_S_to_T", "tau_aligned", "tau_interaction"):
         assert set(tau[cid0][est].keys()) == {"X", "Y", "rot"}
 
 
@@ -251,10 +251,10 @@ def test_tau_sign_convention():
     probes = {b_tr: train_probe_for_cell(phi_all, y_all, pool, b_tr, 1.0)
               for b_tr in BASES}
     grid = eval_mse_for_condition(probes, phi_all, y_all, held, pool)
-    tau = compute_taus(grid, held)
+    tau = compute_taus(grid, held, condition="S_to_S")
     cid0 = held[0]
     expected = grid[cid0][("Z", "Z")] - grid[cid0][("Z", "X")]
-    assert tau[cid0]["tau_test_S_to_T"]["X"] == pytest.approx(expected)
+    assert tau[cid0]["tau_test_S_to_S"]["X"] == pytest.approx(expected)
 
 
 # -----------------------------------------------------------------------------
@@ -334,10 +334,15 @@ def test_run_04_end_to_end_80_mse(tmp_path):
         "mse_grid.json", "alpha_selection.json", "tau_point.json"
     }
 
-    # tau_point has all 4 estimands per heldout cid
+    # tau_point has a condition-specific test estimand key.
+    test_keys = {
+        "S_to_S": "tau_test_S_to_S",
+        "S_to_T": "tau_test_S_to_T",
+        "T_to_T": "tau_test_T_to_T",
+    }
     for cond, by_cid in tau.items():
         for cid, ests in by_cid.items():
             assert set(ests.keys()) == {
-                "tau_test_S_to_T", "tau_train_S_to_T",
+                test_keys[cond], "tau_train_S_to_T",
                 "tau_aligned", "tau_interaction"
             }

@@ -175,8 +175,10 @@ def test_primary_secondary_exploratory_classification():
     assert "tau_train_S_to_T" in SECONDARY_ESTIMANDS
     assert "tau_test_S_to_S" in SECONDARY_ESTIMANDS
     assert "tau_test_T_to_T" in SECONDARY_ESTIMANDS
-    assert "tau_aligned" in EXPLORATORY_ESTIMANDS
-    assert "tau_interaction" in EXPLORATORY_ESTIMANDS
+    assert "tau_aligned" in SECONDARY_ESTIMANDS
+    assert "tau_interaction" in SECONDARY_ESTIMANDS
+    assert "tau_aligned" not in EXPLORATORY_ESTIMANDS
+    assert "tau_interaction" not in EXPLORATORY_ESTIMANDS
     # Primary not in secondary
     assert PRIMARY_ESTIMAND not in SECONDARY_ESTIMANDS
     assert PRIMARY_ESTIMAND not in EXPLORATORY_ESTIMANDS
