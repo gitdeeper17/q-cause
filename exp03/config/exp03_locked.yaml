@@ -1,0 +1,375 @@
+# EXP-03 — Locked Protocol (DRAFT)
+# ================================================================
+# Status: LOCKED
+# Date: 2026-12-20
+# Experiment: EXP-03
+# Title: Physical Structure and Measurement Dependence of Frozen
+#        Quantum Latent Representations
+# RQ: What physical structures are encoded in the frozen latent
+#     representation φ, and how do these structures vary across
+#     measurement conditions and co-vary with the observed transfer
+#     performance across quantum Hamiltonian families?
+# ================================================================
+# IMPORTANT:
+# - This file is DRAFT. No analysis has been executed.
+# - No EXP-01 or EXP-02 artifact has been modified.
+# - No new experiment, VAE training, or snapshot generation is
+#   authorized by this protocol.
+# - All analyses listed here are read-only over existing artifacts.
+# ================================================================
+
+experiment: EXP-03
+version: 1.0
+status: LOCKED
+date: 2026-12-20
+
+title: "Physical Structure and Measurement Dependence of Frozen Quantum Latent Representations"
+
+# -----------------------------------------------------------------
+# Research question (inherited from EXP-03 exploration)
+# -----------------------------------------------------------------
+research_question: |
+  What physical structures are encoded in the frozen latent
+  representation φ, and how do these structures vary across
+  measurement conditions and co-vary with the observed transfer
+  performance across quantum Hamiltonian families?
+
+interpretive_frame: |
+  The analysis examines whether physical information retained,
+  attenuated, or absent in φ is diagnostically associated with
+  the observed transfer failure. It does not claim causal
+  identification of the failure mechanism.
+
+# -----------------------------------------------------------------
+# Inherited constraints (from EXP-01, EXP-02, RUN-05 audit)
+# -----------------------------------------------------------------
+inherited_constraints:
+
+  frozen_protocols:
+    exp01_locked_yaml: "exp01/config/exp01_locked.yaml"
+    exp02_locked_yaml: "exp02/config/exp02_locked.yaml"
+    exp02_locked_sha256: "112fe0caae8bbf5068e522e2c7de501a8d4e76e704e2d7ba9bb546c4f79714d0"
+    note: "Not modified. Read-only reference."
+
+  no_new_training:
+    vae_retraining: false
+    snapshot_generation: false
+    ridge_retraining: false
+    bootstrap_recomputation: false
+
+  no_modification:
+    - exp01/artifacts/*
+    - exp02/artifacts/*
+    - exp02/data/*
+    - exp02/research/*
+    - Any v0.2.1 published artifact (Zenodo, GitHub)
+
+  unit_of_analysis:
+    primary: configuration
+    note: |
+      Config-level observables (maf2_ref, energy, zz_nn_ref,
+      magnetization) are scalars per configuration. 2000 snapshots
+      per configuration do NOT constitute 2000 independent physical
+      observations. The independent unit for physical inference is
+      the configuration (5 TFIM + 11 XXZ = 16).
+
+  identifiability:
+    cross_encoder_coordinates: false
+    note: |
+      Latent coordinates cannot be compared across different VAEs
+      (different b_tr → different encoder → different latent space).
+      Valid comparisons: within one NPZ (same encoder), or scalar
+      invariants across encoders.
+
+  snapshot_pairing:
+    cross_basis_pairing: false
+    note: |
+      There is no snapshot-level pairing across bases; the generated
+      samples are produced using distinct RNG seeds. This was verified
+      for all 16 configurations (same_seed = False for all).
+
+  validity_exclusions:
+    tau_train_bootstrap_cis: EXCLUDED
+    tau_interaction_bootstrap_cis: EXCLUDED
+    reason: "RUN-05 audit record (exp02/research/run_05_report.md §Audit Record)"
+
+# -----------------------------------------------------------------
+# Artifacts (read-only inputs)
+# -----------------------------------------------------------------
+artifacts:
+
+  phi:
+    path: "exp02/artifacts/phi/{b_tr}/{family}/{cid}.npz"
+    count: 64
+    matrices_per_npz: 4
+    total_matrices: 256
+    shape: "(2000, 8) float32"
+    definition: |
+      φ is the encoder posterior mean μ for each input snapshot,
+      extracted in eval() mode. Posterior log-variance is not
+      stored.
+
+  snapshots:
+    path: "exp02/data/snapshots/{b_te}/{cid}.npz"
+    count: 64
+    shape: "(2000, 12) int8"
+    values: "{-1, +1}"
+    metadata_consistent: true
+
+  raw_ref:
+    path: "exp01/data/raw_ref/*.npz"
+    count: 16
+    observables: [maf2_ref, energy, zz_nn_ref, magnetization]
+    granularity: "configuration-level scalar"
+
+  mse_grid:
+    path: "exp02/artifacts/tau/mse_grid.json"
+    count: 80
+
+  tau_point:
+    path: "exp02/artifacts/tau/tau_point.json"
+    count: 60
+
+  h3_primary:
+    path: "exp02/artifacts/tau/h3/h3_primary.json"
+    count: 6
+    status: "VALID (independent audit)"
+
+  vae_phi:
+    path: "exp02/artifacts/vae_phi/*.pt"
+    count: 8
+
+# -----------------------------------------------------------------
+# Basis rotation convention (documentation caveat)
+# -----------------------------------------------------------------
+basis_rotation_convention:
+  Z:   {transformation: "Identity",      effective_observable: "Z"}
+  X:   {transformation: "U_Y(π/2)",      effective_observable: "−X"}
+  Y:   {transformation: "U_X(π/2)",      effective_observable: "−Y"}
+  rot: {transformation: "U_Y(π/4)",      effective_observable: "(Z − X)/√2"}
+  note: |
+    Operational convention. The state transformation actually applied
+    in run_01_generate_all_bases.py is U(θ)|ψ⟩, not U†(θ)|ψ⟩.
+    Effective observable: U† Z U = cos θ Z − sin θ X.
+    Sign of X and Y is inverted relative to the documentation in
+    rotation.py. Does not affect EXP-02 numerical results.
+    Affects sign of any observable reconstructed directly from
+    snapshots.
+
+# -----------------------------------------------------------------
+# Definitions
+# -----------------------------------------------------------------
+definitions:
+
+  distribution_of_phi:
+    description: "Per (config, b_tr, b_te), summarize the 2000 encoder
+                  outputs μ by:"
+    statistics:
+      - mean: "(8,) vector — per-dimension mean across snapshots"
+      - covariance: "(8, 8) matrix — sample covariance across snapshots"
+      - n: "2000 (number of snapshots)"
+    note: |
+      These are descriptive statistics of encoder outputs. They are
+      not posterior covariance estimates (logvar is not stored).
+
+  effective_dimension:
+    method: "Participation Ratio (PR) of covariance eigenvalues"
+    formula: "PR = (Σ λ_i)^2 / Σ λ_i^2, i = 1..d, d = 8"
+    range: "1 to 8"
+    interpretation: |
+      PR = 8: variance spread evenly across all 8 dimensions.
+      PR = 1: variance concentrated in 1 dimension.
+    note: |
+      PR is a measure of variance structure in the encoder
+      representation. It is NOT "the number of independent physical
+      dimensions". It is not interpreted as a posterior dimension.
+
+  mi_estimator:
+    method: "Kraskov k-NN"
+    status: "NOT part of EXP-03 v1.0"
+    note: |
+      The MI estimator is mentioned only as a potential methodological
+      option for future exploratory analysis. No specific estimator
+      is selected or locked here. Any future MI analysis would
+      require a separate protocol with appropriate unit of analysis.
+
+# -----------------------------------------------------------------
+# Analysis scope
+# -----------------------------------------------------------------
+analysis_scope:
+
+  # Primary descriptive (LOCKED)
+  primary_descriptive:
+    locked: true
+    analyses:
+      A1:
+        description: "Distribution of φ per (config, b_tr, b_te)"
+        method: "Mean + covariance per (config, b_tr, b_te)"
+        outputs:
+          - mean vector (8,) per (config, b_tr, b_te)
+          - covariance matrix (8, 8) per (config, b_tr, b_te)
+          - n = 2000
+        count: "16 configs × 4 b_tr × 4 b_te = 256 matrices"
+      A2:
+        description: "Effective dimension per (config, b_tr, b_te)"
+        method: "Participation Ratio of covariance eigenvalues"
+        outputs:
+          - PR scalar per (config, b_tr, b_te)
+          - eigenvalues (8,) per (config, b_tr, b_te) (supporting)
+        count: "256 scalar values"
+      B1:
+        description: "Distribution of φ across b_te (within same encoder)"
+        method: "Compare mean + covariance across b_te ∈ {Z, X, Y, rot}
+                 for the same (config, b_tr)"
+        outputs:
+          - per (config, b_tr): four (mean, covariance) pairs
+          - descriptive comparison only
+        count: "16 configs × 4 b_tr = 64 comparison groups"
+      B2:
+        description: "Effective dimension across b_te (within same encoder)"
+        method: "Compare PR across b_te ∈ {Z, X, Y, rot} for the same
+                 (config, b_tr)"
+        outputs:
+          - per (config, b_tr): four PR values
+          - per (config, b_tr): direction and magnitude of change
+        count: "64 comparison groups"
+
+  # Secondary diagnostic (LOCKED, with coverage caveat)
+  secondary_diagnostic:
+    locked: true
+    analyses:
+      C1:
+        description: "Effective dimension vs MSE"
+        method: "Descriptive scatter and co-variation analysis"
+        outputs:
+          - per (config, b_tr, b_te): PR paired with MSE (where available)
+        coverage_caveat: |
+          MSE coverage is NOT uniform. Specifically:
+          - S_to_S: 1 held-out config (tfim_1.50)
+          - S_to_T: 2 held-out configs (xxz_2.25, xxz_2.50)
+          - T_to_T: 2 held-out configs (xxz_2.25, xxz_2.50)
+          The 5 held-out configs across 3 conditions do NOT yield 5
+          independent data points per condition. Statistical tests
+          are NOT claimed. No p-values, no significance claims.
+        note: |
+          C1 is a diagnostic co-variation description, not a
+          confirmatory test. No statistical inference is drawn from
+          the coverage.
+
+  # Exploratory / deferred (NOT LOCKED)
+  exploratory_deferred:
+    locked: false
+    analyses:
+      A3:
+        description: "MI with observables"
+        reason: "16 configs insufficient for high-dimensional MI"
+      C2:
+        description: "MI with ŷ (Ridge predictions)"
+        reason: "Requires definition of y_hat (per-snapshot vs mean)"
+      C3:
+        description: "Distribution of φ vs MSE"
+        reason: "Requires statistic definition"
+
+  # Excluded
+  excluded:
+    N1: "MI(φ, maf2_ref) per snapshot — pseudo-replication"
+    N2: "Compare φ coordinates across b_tr — identifiability"
+    N3: "Compare φ coordinates across families — identifiability"
+    N4: "tau_train bootstrap CIs — invalid (RUN-05 audit)"
+    N5: "tau_interaction bootstrap CIs — invalid (RUN-05 audit)"
+    N6: "S_to_S vs S_to_T — disjoint held-out configs"
+    N7: "S_to_S vs T_to_T — disjoint held-out configs"
+    N8: "Re-train probe for b_te — not in EXP-02"
+    N9: "MI(φ_{b_te}, φ_{b_te'}) — unpaired snapshots (seed differs per b_te)"
+
+# -----------------------------------------------------------------
+# Hypotheses (descriptive)
+# -----------------------------------------------------------------
+hypotheses:
+
+  H1:
+    label: "Measurement dependence"
+    statement: |
+      How does effective dimension vary across b_te ∈ {Z, X, Y, rot},
+      within the same configuration and encoder?
+    type: "descriptive"
+    outputs:
+      - direction and magnitude of PR change across b_te
+      - per (config, b_tr)
+    not: "not a hypothesis test, not a p-value, not a threshold"
+
+  H2:
+    label: "Transfer association"
+    statement: |
+      How does effective dimension co-vary with MSE, across the
+      available (config, b_tr, b_te) combinations?
+    type: "descriptive"
+    outputs:
+      - scatter plots and co-variation description
+      - within actual MSE coverage only
+    not: "not a causal claim, not a predictive claim, not a test"
+
+# -----------------------------------------------------------------
+# Coverage
+# -----------------------------------------------------------------
+coverage:
+
+  configurations:
+    tfim: 5   # h ∈ {0.5, 0.9, 1.0, 1.1, 1.5}
+    xxz: 11   # Δ ∈ {0.0, 0.25, ..., 2.5}
+    total: 16
+
+  phi:
+    b_tr: 4   # Z, X, Y, rot
+    b_te: 4   # Z, X, Y, rot
+    matrices: 256
+    snapshots_per_matrix: 2000
+
+  mse:
+    total_values: 80
+    conditions:
+      S_to_S: {held_out: 1, configs: ["tfim_1.50"]}
+      S_to_T: {held_out: 2, configs: ["xxz_2.25", "xxz_2.50"]}
+      T_to_T: {held_out: 2, configs: ["xxz_2.25", "xxz_2.50"]}
+    note: |
+      MSE coverage is not uniform across conditions. The 5 held-out
+      configs across 3 conditions do not represent 5 independent
+      data points per condition. C1 is diagnostic, not statistical.
+
+  h3_primary:
+    contrasts: 6   # 2 XXZ configs × 3 bases (X, Y, rot)
+    result: "6/6 Positive after Bonferroni"
+    status: "VALID (independent audit)"
+    note: "Not used as input to EXP-03 analyses; contextual reference only."
+
+# -----------------------------------------------------------------
+# Explicit non-commitments
+# -----------------------------------------------------------------
+non_commitments:
+  - No new VAE training.
+  - No new snapshot generation.
+  - No re-training of Ridge probes.
+  - No bootstrap recomputation.
+  - No modification of EXP-01 or EXP-02 frozen artifacts.
+  - No modification of published v0.2.1 artifacts.
+  - No statistical hypothesis tests.
+  - No p-values.
+  - No thresholds.
+  - No causal claims.
+  - No predictive claims.
+  - No cross-encoder coordinate comparison.
+  - No snapshot-level pseudo-replication.
+  - No MI at the locked scope.
+  - No KL or Wasserstein comparison at the locked scope.
+
+# -----------------------------------------------------------------
+# Status
+# -----------------------------------------------------------------
+status_detail:
+  protocol_draft: false
+  protocol_locked: true
+  analyses_executed: false
+  next_step: "LOCKED. Analyses may be executed per locked scope."
+
+
+# END OF exp03_locked.yaml
