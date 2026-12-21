@@ -6,7 +6,7 @@
 
 *A research framework for transferable representations across quantum Hamiltonian families, with frozen protocols, hash-verified artifacts and dual-verdict classification.*
 
-[![Version](https://img.shields.io/badge/Version-0.2.1-brightgreen)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-EXP--01%20%2B%20EXP--02%20%2B%20EXP--03%20closed-brightgreen)](PROJECT.md)
 [![EXP-03](https://img.shields.io/badge/EXP--03-closed%20(57%2F57%20tests)-brightgreen)](exp03/research/run_03_report.md)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25445391-brightgreen)](https://doi.org/10.5281/zenodo.25445391)
@@ -35,7 +35,7 @@
 >
 > - **EXP-01** (cross-family transfer): 16 reference ground states (5 TFIM + 11 XXZ, N = 12) and 90 snapshot datasets (2 arms × 45 configurations). Of 48 gate items, 47 PASS and 1 is BLOCKED (E02, `minimum_sst` unresolved).
 > - **EXP-02** (measurement-basis interventions): 64 snapshots, 8 VAEs, 6 / 6 primary H3 contrasts positive after Bonferroni correction. Corrective patch v0.2.1 published 2026-12-20.
-> - **EXP-03** (v1.0, closed 2026-12-20): physical structure and measurement dependence of frozen quantum latent representations. Five locked analyses (A1, A2, B1, B2, C1), three runs, 57 / 57 tests. Descriptive only, with no statistical inference and no causal claims. **No v0.3.0 release is committed.**
+> - **EXP-03** (v1.0, closed 2026-12-20): physical structure and measurement dependence of frozen quantum latent representations. Five locked analyses (A1, A2, B1, B2, C1), three runs, 57 / 57 tests. Descriptive only, with no statistical inference and no causal claims. **Released as v0.3.0 on PyPI.**
 >
 > **Scientific result of EXP-01: strong negative in both arms.** A VAE trained on TFIM at N = 12 does not transfer to XXZ at N = 12 under the frozen protocol. The baselines `zz_raw` (+0.099) and `symmetry_structure` (+0.041 / +0.220) outperform the frozen VAE representation φ (−0.203 / −0.005).
 >
@@ -117,8 +117,8 @@ It uses a **two-layer verifier**, a Lanczos ED reference (L1) and a frozen-repre
 |---|---|---|---|
 | **v0.1** | EXP-01: 16 references, 90 snapshots, VAE, linear probe, baselines, bootstrap, 198 tests, figures | Previous | [10.5281/zenodo.25371981](https://doi.org/10.5281/zenodo.25371981) |
 | **v0.2** | **EXP-02:** 6-stage pipeline, 64 snapshots, 8 VAEs, 64 φ, 80 MSE, 60 bootstrap distributions, 6 H3 Δ, 216 tests | Previous | [10.5281/zenodo.25418492](https://doi.org/10.5281/zenodo.25418492) |
-| **v0.2.1** | **EXP-02 corrective patch:** condition-specific test estimands, RUN-06 alignment, τ_interaction sign convention, RUN-04 report, 219 tests | **Current** | [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) |
-| **v0.3** | EXP-03 (physical structure and measurement dependence): closed, not released | Deferred | n/a |
+| **v0.2.1** | **EXP-02 corrective patch:** condition-specific test estimands, RUN-06 alignment, τ_interaction sign convention, RUN-04 report, 219 tests | Previous | [10.5281/zenodo.25445391](https://doi.org/10.5281/zenodo.25445391) |
+| **v0.3.0** | EXP-03: physical structure and measurement dependence | **Current** | [PyPI 0.3.0](https://pypi.org/project/q-cause/0.3.0/) |
 
 ---
 
@@ -209,8 +209,9 @@ See `exp02/research/run_05_report.md` and `exp02/research/run_06_report.md` for 
 - No modification of the frozen EXP-01 or EXP-02 artifacts.
 - No statistical hypothesis tests, p-values, significance claims or thresholds.
 - No causal or predictive claims.
-- **Released as v0.3.0 on PyPI.**
 - Exploratory analyses (A3, C2, C3) are deferred; excluded analyses (N1 to N9) are not executed.
+
+**Release:** v0.3.0 on PyPI (2026-12-21).
 
 **Documented process anomaly.** The message of commit `4be00cf` (RUN-02) stated that `runs_log.md` had been updated, but the committed tree showed the file unchanged. It was fixed retroactively in commit `02c23c9` (RUN-03), with no history rewrite, amend or rebase. See the [anomaly section of `run_03_report.md`](exp03/research/run_03_report.md#anomaly--runs_logmd-status).
 
@@ -559,7 +560,7 @@ The following are **independent research opportunities**, not commitments.
 | **OQ-01** | N = 16 sparse ED | Open (future) |
 | **OQ-02** | N = 20 DMRG | Open (future) |
 | **OQ-03** | Phase discrimination (the earlier planning label for EXP-02, which was executed as measurement-basis interventions) | Open (future) |
-| **OQ-04** | EXP-03 (physical structure and measurement dependence) | Closed 2026-12-20 (not released) |
+| **OQ-04** | EXP-03 (physical structure and measurement dependence) | Closed 2026-12-20 (released as v0.3.0) |
 | **OQ-05** | Larger corpus (N = 1000+) | Open (future) |
 | **OQ-06** | Multi-architecture comparison | Open (future) |
 | **OQ-07** | Generalisation beyond N = 12 | Open (future) |
@@ -743,7 +744,7 @@ Q-CAUSE/
 | L9 | EXP-03 | Coverage | C1 uses 3 unique configurations (`tfim_1.50`, `xxz_2.25`, `xxz_2.50`) and 5 condition/config pairs. |
 | L10 | EXP-03 | Non-independence | The 80 C1 rows are not 80 independent observations: PR is shared per `(config, b_tr, b_te)` across conditions. |
 | L11 | EXP-03 | Descriptive only | No statistical tests, p-values, significance claims or thresholds. |
-| L12 | EXP-03 | No release | EXP-03 was closed without a v0.3.0 release commitment. |
+| L12 | EXP-03 | Released | EXP-03 released as v0.3.0 on PyPI (2026-12-21). |
 
 > **Methodological note (EXP01-MF-001).** The EXP-01 analysis path (`train_and_bootstrap_lp()`) selects the Ridge α on the full training Δ grid before leave-one-out cross-validation. The evaluation is therefore not a strict nested LOO-CV. The reported R² values are correct for the α used. See `PROJECT.md`, section "Methodological Findings", for details. EXP-02 does not inherit this issue.
 
