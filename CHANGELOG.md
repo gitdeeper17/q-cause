@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.3.0] — 2026-12-21
+
+### Added
+- **EXP-03**: Physical Structure and Measurement Dependence of Frozen Quantum Latent Representations
+- 5 locked analyses: A1, A2, B1, B2, C1
+- 3 RUNs: RUN-01 (characterize), RUN-02 (compare bases), RUN-03 (PR vs MSE)
+- 57/57 EXP-03 tests (33 test files total across EXP-01/02/03)
+- 80 C1 pairs (5 condition/config × 16 b_tr/b_te)
+- EXP-03 gates: 18/18 PASSED
+
+### Changed
+- README updated: EXP-03 closed, 276/276 tests (219 + 57)
+- Repositories table: real URLs for GitLab/Gitea/Codeberg/Bitbucket
+- Headings: `##` added to Repositories, Repository structure, What this project does not claim, Limitations, Author, License
+- Limitations: H1 → H2, L1-L12 as Markdown tables
+
+### Non-commitments
+- No new VAE training
+- No snapshot generation
+- No modification to EXP-01/EXP-02 frozen artifacts
+- No statistical hypothesis tests, no p-values
+- No causal or predictive claims
+- No thresholds
+
+---
+
+## [0.3.0] — 2026-12-21
+
+### Added
+- **EXP-03**: Physical Structure and Measurement Dependence of Frozen Quantum Latent Representations
+- 5 locked analyses: A1, A2, B1, B2, C1
+- 3 RUNs: RUN-01 (characterize), RUN-02 (compare bases), RUN-03 (PR vs MSE)
+- 57/57 EXP-03 tests
+- 80 C1 pairs (5 condition/config × 16 b_tr/b_te)
+- EXP-03 gates: 18/18 PASSED
+
+### Changed
+- README updated: EXP-03 closed, 276/276 tests (219 + 57)
+- Repositories table: real URLs
+- Headings: `##` added to Repositories, Repository structure, What this project does not claim, Limitations, Author, License
+- Limitations: H1 -> H2, L1-L12 as Markdown tables
+
+### Non-commitments
+- No new VAE training
+- No snapshot generation
+- No modification to EXP-01/EXP-02 frozen artifacts
+- No statistical hypothesis tests, no p-values
+- No causal or predictive claims
+
+---
+
 ## [0.2.1] — 2026-12-20 — EXP-02 corrective patch
 
 ### Fixed

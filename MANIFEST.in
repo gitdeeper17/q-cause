@@ -5,6 +5,9 @@ recursive-include exp02/src *.py
 recursive-include exp02/tests *.py
 recursive-include exp01/config *.yaml
 recursive-include exp02/config *.yaml
+recursive-include exp03/src *.py
+recursive-include exp03/config *.yaml
+recursive-include exp03/research *.md
 recursive-include exp01/research *.md
 recursive-include exp02/research *.md *.json *.sha256
 include exp02/README.md
@@ -12,6 +15,8 @@ prune exp01/data
 prune exp01/artifacts
 prune exp02/data
 prune exp02/artifacts
+prune exp03/data
+prune exp03/artifacts
 prune docs
 prune paper
 prune figures

@@ -209,7 +209,7 @@ See `exp02/research/run_05_report.md` and `exp02/research/run_06_report.md` for 
 - No modification of the frozen EXP-01 or EXP-02 artifacts.
 - No statistical hypothesis tests, p-values, significance claims or thresholds.
 - No causal or predictive claims.
-- **No v0.3.0 release commitment.**
+- **Released as v0.3.0 on PyPI.**
 - Exploratory analyses (A3, C2, C3) are deferred; excluded analyses (N1 to N9) are not executed.
 
 **Documented process anomaly.** The message of commit `4be00cf` (RUN-02) stated that `runs_log.md` had been updated, but the committed tree showed the file unchanged. It was fixed retroactively in commit `02c23c9` (RUN-03), with no history rewrite, amend or rebase. See the [anomaly section of `run_03_report.md`](exp03/research/run_03_report.md#anomaly--runs_logmd-status).
@@ -807,7 +807,7 @@ Alternative DOI (Figshare): <https://doi.org/10.6084/m9.figshare.35401129>
 
 <div align="center">
 
-**Q-CAUSE v0.2.1** (EXP-01 and EXP-02 released; EXP-03 closed): quantum causal attribution under shifting environments.
+**Q-CAUSE v0.3.0** (EXP-01, EXP-02, and EXP-03): quantum causal attribution under shifting environments.
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
