@@ -805,13 +805,3 @@ Alternative DOI (Figshare): <https://doi.org/10.6084/m9.figshare.35401129>
 - **Code (analysis modules, tests):** MIT.
 
 ---
-
-<div align="center">
-
-**Q-CAUSE v0.3.0** (EXP-01, EXP-02, and EXP-03): quantum causal attribution under shifting environments.
-
-© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
-
-DOI: 10.5281/zenodo.25445391 (v0.2.1) · 10.5281/zenodo.25418492 (v0.2.0) · 10.5281/zenodo.25371981 (v0.1.0) · Figshare: 10.6084/m9.figshare.35401129 · OSF: 10.17605/OSF.IO/4M35K · AsPredicted #332897 · PyPI: q-cause · ORCID: 0009-0003-8903-0029
-
-</div>
